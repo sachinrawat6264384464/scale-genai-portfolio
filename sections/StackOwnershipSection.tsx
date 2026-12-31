@@ -24,7 +24,7 @@ export function StackOwnershipSection() {
               </p>
             </div>
 
-            <div className="mt-4 lg:-mt-20 lg:pl-8 flex items-center justify-center">
+            <div className="mt-2 lg:mt-0 lg:pl-14 flex items-center justify-center">
               <StackDiagram3D />
             </div>
           </div>

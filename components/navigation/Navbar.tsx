@@ -114,7 +114,7 @@ export function Navbar({ theme = "dark" }: NavbarProps) {
               href="/"
               onClick={handleClose}
               className="shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-current rounded-[4px]"
-              aria-label="Strata AI Systems Home"
+              aria-label="Kavya AI Solution Home"
             >
               <BrandMark light={isLight} />
             </Link>

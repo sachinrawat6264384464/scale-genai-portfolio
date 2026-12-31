@@ -383,7 +383,7 @@ export const NAVIGATION_DATA: TopNavCategory[] = [
       },
     ],
     banner: {
-      eyebrow: "Strata AI Systems",
+      eyebrow: "Kavya AI Solution",
       title: "Real AI-powered business systems, engineered end-to-end",
       description:
         "We partner directly with leadership and engineering teams to turn complex operational workflows into dependable AI infrastructure.",

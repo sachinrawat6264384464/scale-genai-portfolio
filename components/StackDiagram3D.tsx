@@ -4,9 +4,11 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * True Three.js 3D isometric recreation of the "You own the stack" architecture diagram
- * matching the exact angle, proportions, 3D sinusoidal wave ribbons, and moving hollow
- * triangle arrows seen in the Scale GenAI Portfolio recording.
+ * Refined Three.js 3D isometric recreation of the "You own the stack" architecture diagram:
+ * - Cleanly framed below & right of the heading with zero overlap
+ * - Ground-level outer loop & inner platform loop with flat moving hollow triangle arrows
+ * - Distinct spacing across origin triangle card, 3 parallel cards, 3-node bar, and tall back plate
+ * - Smooth, untangled single-wave S-curves converging through the back focal hub
  */
 export function StackDiagram3D() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -20,7 +22,7 @@ export function StackDiagram3D() {
 
     const scene = new THREE.Scene();
 
-    const frustum = 4.65;
+    const frustum = 5.15;
     const aspect = width / height;
     const camera = new THREE.OrthographicCamera(
       (-frustum * aspect) / 2,
@@ -30,10 +32,8 @@ export function StackDiagram3D() {
       0.1,
       100
     );
-    // Positive-X, Positive-Z octant places Z+ (front-left origin card) at bottom-left
-    // and Z- (tall back plate + 3D wave ribbons) at top-right — matching reference 1:1.
-    camera.position.set(4.85, 3.65, 4.95);
-    camera.lookAt(0, 0.45, 0.05);
+    camera.position.set(5.3, 4.25, 5.15);
+    camera.lookAt(0, 0.38, 0.08);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -51,7 +51,6 @@ export function StackDiagram3D() {
     const root = new THREE.Group();
     scene.add(root);
 
-    // Helper: rounded rectangle points in XZ plane
     function roundedRectXZ(w: number, d: number, r: number, segs = 12) {
       const pts: THREE.Vector3[] = [];
       const hw = w / 2;
@@ -74,7 +73,6 @@ export function StackDiagram3D() {
       return pts;
     }
 
-    // Helper: rounded rectangle points in XY plane (standing upright)
     function roundedRectXY(w: number, h: number, r: number, segs = 10) {
       const pts: THREE.Vector3[] = [];
       const hw = w / 2;
@@ -106,10 +104,9 @@ export function StackDiagram3D() {
     ) {
       const grp = new THREE.Group();
       const pts = roundedRectXY(w, h, r);
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
       grp.add(
         new THREE.Line(
-          lineGeo,
+          new THREE.BufferGeometry().setFromPoints(pts),
           new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity })
         )
       );
@@ -126,10 +123,9 @@ export function StackDiagram3D() {
         shape.quadraticCurveTo(-hw, hh, -hw, hh - r);
         shape.lineTo(-hw, -hh + r);
         shape.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
-        const fillGeo = new THREE.ShapeGeometry(shape);
         grp.add(
           new THREE.Mesh(
-            fillGeo,
+            new THREE.ShapeGeometry(shape),
             new THREE.MeshBasicMaterial({
               color: 0x161616,
               transparent: true,
@@ -143,29 +139,28 @@ export function StackDiagram3D() {
       return grp;
     }
 
-    function makeHollowArrow() {
+    function makeFlatArrowXZ() {
       const grp = new THREE.Group();
       const pts = [
-        new THREE.Vector3(0, 0, 0.095),
-        new THREE.Vector3(-0.06, 0, -0.065),
-        new THREE.Vector3(0.06, 0, -0.065),
-        new THREE.Vector3(0, 0, 0.095),
+        new THREE.Vector3(0, 0, 0.085),
+        new THREE.Vector3(-0.055, 0, -0.055),
+        new THREE.Vector3(0.055, 0, -0.055),
+        new THREE.Vector3(0, 0, 0.085),
       ];
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
       grp.add(
         new THREE.Line(
-          geo,
+          new THREE.BufferGeometry().setFromPoints(pts),
           new THREE.LineBasicMaterial({
             color: 0xffffff,
             transparent: true,
-            opacity: 0.92,
+            opacity: 0.88,
           })
         )
       );
       const shape = new THREE.Shape();
-      shape.moveTo(0, 0.085);
-      shape.lineTo(-0.052, -0.055);
-      shape.lineTo(0.052, -0.055);
+      shape.moveTo(0, 0.075);
+      shape.lineTo(-0.048, -0.048);
+      shape.lineTo(0.048, -0.048);
       shape.closePath();
       const fill = new THREE.Mesh(
         new THREE.ShapeGeometry(shape),
@@ -179,8 +174,8 @@ export function StackDiagram3D() {
       return grp;
     }
 
-    // 1. Outer Base Rounded Loop (Y = 0)
-    const outerPts = roundedRectXZ(2.9, 6.8, 0.25, 14);
+    // 1. Outer Base Rounded Loop on ground plane (Y = 0)
+    const outerPts = roundedRectXZ(3.05, 7.2, 0.28, 14);
     const outerCurve = new THREE.CatmullRomCurve3(outerPts.slice(0, -1), true);
     root.add(
       new THREE.Line(
@@ -188,14 +183,14 @@ export function StackDiagram3D() {
         new THREE.LineBasicMaterial({
           color: 0xd4d4d8,
           transparent: true,
-          opacity: 0.52,
+          opacity: 0.48,
         })
       )
     );
 
-    // 2. Inner Platform Rounded Loop (Y = 0.28, centered around Z = 1.1)
-    const innerPts = roundedRectXZ(2.3, 2.35, 0.2, 12).map(
-      (p) => new THREE.Vector3(p.x, 0.28, p.z + 1.1)
+    // 2. Inner Platform Rounded Loop also on ground plane (Y = 0.01) around middle stages
+    const innerPts = roundedRectXZ(2.35, 2.55, 0.22, 12).map(
+      (p) => new THREE.Vector3(p.x, 0.01, p.z + 1.45)
     );
     const innerCurve = new THREE.CatmullRomCurve3(innerPts.slice(0, -1), true);
     root.add(
@@ -204,21 +199,22 @@ export function StackDiagram3D() {
         new THREE.LineBasicMaterial({
           color: 0xd4d4d8,
           transparent: true,
-          opacity: 0.42,
+          opacity: 0.4,
         })
       )
     );
 
-    // 3. Central Spine Axis running all the way from front card (Z=+3.4) through back plate to back rail (Z=-3.4)
+    // 3. Central Spine Axis running cleanly from front origin card to far back rail
+    const spineY = 0.56;
     const spineCurve = new THREE.LineCurve3(
-      new THREE.Vector3(0, 0.52, 3.4),
-      new THREE.Vector3(0, 0.52, -3.4)
+      new THREE.Vector3(0, spineY, 3.6),
+      new THREE.Vector3(0, spineY, -3.6)
     );
     root.add(
       new THREE.Line(
         new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(0, 0.52, 3.4),
-          new THREE.Vector3(0, 0.52, -3.4),
+          new THREE.Vector3(0, spineY, 3.6),
+          new THREE.Vector3(0, spineY, -3.6),
         ]),
         new THREE.LineBasicMaterial({
           color: 0xd4d4d8,
@@ -228,15 +224,14 @@ export function StackDiagram3D() {
       )
     );
 
-    // 4. Front-Left Origin Card (Z = +3.1) with inner rounded border & bright white triangle
-    const originCard = makePanelXY(1.05, 1.05, 0.14, 0.72, 0.85);
-    originCard.position.set(0, 0.52, 3.1);
-    const innerBox = makePanelXY(0.64, 0.64, 0.09, 0.65, 0);
-    originCard.add(innerBox);
+    // 4. Front-Left Origin Card (Z = +3.35) with inner rounded border & forward-right tilted triangle
+    const originCard = makePanelXY(0.98, 0.98, 0.14, 0.72, 0.88);
+    originCard.position.set(0, spineY, 3.35);
+    originCard.add(makePanelXY(0.6, 0.6, 0.09, 0.62, 0));
     const triShape = new THREE.Shape();
-    triShape.moveTo(0, 0.14);
-    triShape.lineTo(-0.13, -0.1);
-    triShape.lineTo(0.13, -0.1);
+    triShape.moveTo(0.14, 0.02);
+    triShape.lineTo(-0.1, 0.12);
+    triShape.lineTo(-0.08, -0.11);
     triShape.closePath();
     const triMesh = new THREE.Mesh(
       new THREE.ShapeGeometry(triShape),
@@ -246,41 +241,41 @@ export function StackDiagram3D() {
     originCard.add(triMesh);
     root.add(originCard);
 
-    // 5. Three Parallel Middle Vertical Cards side-by-side at Z = +1.75
-    const colXs = [-0.82, 0, 0.82];
+    // 5. Three Parallel Middle Vertical Cards at Z = +2.15
+    const colXs = [-0.88, 0, 0.88];
     colXs.forEach((cx) => {
-      const card = makePanelXY(0.72, 0.82, 0.1, 0.62, 0.65);
-      card.position.set(cx, 0.52, 1.75);
-      const sock = makePanelXY(0.16, 0.16, 0.03, 0.6, 0.9);
+      const card = makePanelXY(0.7, 0.78, 0.1, 0.62, 0.68);
+      card.position.set(cx, spineY, 2.15);
+      const sock = makePanelXY(0.15, 0.15, 0.03, 0.6, 0.9);
       sock.position.z = 0.005;
       card.add(sock);
       root.add(card);
     });
 
-    // 6. Wide 3-Node Horizontal Bar Plate at Z = +0.4
-    const bar = makePanelXY(2.55, 0.76, 0.12, 0.66, 0.55);
-    bar.position.set(0, 0.52, 0.4);
+    // 6. Wide 3-Node Horizontal Bar Plate at Z = +0.75
+    const bar = makePanelXY(2.65, 0.74, 0.12, 0.66, 0.56);
+    bar.position.set(0, spineY, 0.75);
     colXs.forEach((cx) => {
-      const sock = makePanelXY(0.15, 0.15, 0.03, 0.62, 0.9);
+      const sock = makePanelXY(0.14, 0.14, 0.03, 0.62, 0.9);
       sock.position.set(cx, 0, 0.005);
       bar.add(sock);
     });
     root.add(bar);
 
-    // 7. Tall Back Square Plate at Z = -2.25
-    const backPlate = makePanelXY(2.25, 2.05, 0.16, 0.6, 0.12);
-    backPlate.position.set(0, 0.82, -2.25);
+    // 7. Tall Back Square Plate at Z = -2.35
+    const backPlate = makePanelXY(2.35, 2.15, 0.16, 0.58, 0.12);
+    backPlate.position.set(0, 0.94, -2.35);
     root.add(backPlate);
 
-    // 8. Six 3D Sinusoidal Wave Ribbons (from 3 bar nodes at Z=0.4 through focal point on backPlate Z=-2.25 to back rail Z=-3.4)
+    // 8. Six Clean Smooth Single-Wave S-Curves from Bar (Z=+0.75) through Hub (0, 0.92, -2.35) to Back Rail (Z=-3.3)
     const WAVE_PTS = 56;
     const waveConfigs = [
-      { sx: -0.82, ampY: 0.75, ampX: -0.42, phase: 0.0, cycles: 1.35 },
-      { sx: -0.82, ampY: -0.48, ampX: 0.36, phase: 0.9, cycles: 1.25 },
-      { sx: 0.0, ampY: 0.88, ampX: 0.48, phase: 0.5, cycles: 1.5 },
-      { sx: 0.0, ampY: -0.52, ampX: -0.44, phase: 1.7, cycles: 1.4 },
-      { sx: 0.82, ampY: 0.68, ampX: -0.35, phase: 1.1, cycles: 1.3 },
-      { sx: 0.82, ampY: -0.44, ampX: 0.42, phase: 2.4, cycles: 1.45 },
+      { sx: -0.88, ampY: 0.72, ampX: -0.35, phase: 0.0 },
+      { sx: -0.88, ampY: -0.45, ampX: 0.25, phase: 0.8 },
+      { sx: 0.0, ampY: 0.9, ampX: 0.4, phase: 0.4 },
+      { sx: 0.0, ampY: -0.48, ampX: -0.35, phase: 1.5 },
+      { sx: 0.88, ampY: 0.64, ampX: -0.25, phase: 1.0 },
+      { sx: 0.88, ampY: -0.52, ampX: 0.35, phase: 2.1 },
     ];
 
     interface WaveTrack {
@@ -297,33 +292,28 @@ export function StackDiagram3D() {
         new THREE.LineBasicMaterial({
           color: 0xe4e4e7,
           transparent: true,
-          opacity: 0.56,
+          opacity: 0.54,
         })
       );
       root.add(line);
       return { line, positions, cfg };
     });
 
-    // 9. Moving Hollow Triangle Arrowheads
-    const outerArrows = Array.from({ length: 8 }, () => {
-      const a = makeHollowArrow();
+    // 9. Flat Moving Hollow Triangle Arrows ONLY on straight/ground rails (zero crooked floating arrows)
+    const outerArrows = Array.from({ length: 10 }, () => {
+      const a = makeFlatArrowXZ();
       root.add(a);
       return a;
     });
-    const innerArrows = Array.from({ length: 4 }, () => {
-      const a = makeHollowArrow();
+    const innerArrows = Array.from({ length: 5 }, () => {
+      const a = makeFlatArrowXZ();
       root.add(a);
       return a;
     });
     const spineArrows = Array.from({ length: 4 }, () => {
-      const a = makeHollowArrow();
+      const a = makeFlatArrowXZ();
       root.add(a);
       return a;
-    });
-    const waveArrows = Array.from({ length: 4 }, (_, idx) => {
-      const a = makeHollowArrow();
-      root.add(a);
-      return { mesh: a, trackIdx: idx % waveTracks.length, offset: idx * 0.27 };
     });
 
     let targetRotX = 0;
@@ -332,8 +322,8 @@ export function StackDiagram3D() {
       const rect = container.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      targetRotY = nx * 0.14;
-      targetRotX = ny * 0.08;
+      targetRotY = nx * 0.12;
+      targetRotX = ny * 0.06;
     };
     window.addEventListener("pointermove", onPointerMove);
 
@@ -361,36 +351,45 @@ export function StackDiagram3D() {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      root.rotation.y += (targetRotY + Math.sin(t * 0.28) * 0.025 - root.rotation.y) * 0.05;
+      root.rotation.y += (targetRotY + Math.sin(t * 0.25) * 0.02 - root.rotation.y) * 0.05;
       root.rotation.x += (targetRotX - root.rotation.x) * 0.05;
 
-      // Update 3D sinusoidal wave ribbons passing through focal point (0, 0.52, -2.25)
-      const swell = 0.78 + 0.28 * Math.sin(t * 0.95);
+      // Smooth untangled single-arch wave ribbons converging at (0, 0.92, -2.35)
+      const swell = 0.8 + 0.24 * Math.sin(t * 0.85);
       for (const wt of waveTracks) {
-        const { sx, ampY, ampX, phase, cycles } = wt.cfg;
+        const { sx, ampY, ampX, phase } = wt.cfg;
         for (let i = 0; i <= WAVE_PTS; i++) {
-          const u = i / WAVE_PTS; // 0 at Z=0.4, 1 at Z=-2.9
-          const z = 0.4 - u * 3.3;
-          // Envelope peaks between bar and backPlate, pinching smoothly to 0 at focal point u=0.803 (Z=-2.25)
-          const focalU = 0.803;
-          const pinch = Math.sin(((u / focalU) * Math.PI));
-          const env = u < focalU ? Math.pow(Math.max(0, pinch), 0.75) : -Math.sin(((u - focalU) / (1 - focalU)) * Math.PI) * 0.45;
-
+          const u = i / WAVE_PTS; // 0 at Z=0.75, 1 at Z=-3.15
+          const z = 0.75 - u * 3.9;
+          const focalU = 0.795; // Z = -2.35
+          const baseY = spineY + (0.94 - spineY) * Math.min(1, u / focalU);
           const baseX = sx * (1 - Math.min(1, u / focalU));
-          const x = baseX + Math.sin(u * Math.PI * cycles + t * 0.8 + phase) * ampX * env * swell;
-          const y = 0.52 + Math.sin(u * Math.PI * (cycles + 0.35) + t * 1.05 + phase) * ampY * env * swell;
 
-          wt.positions[i * 3] = x;
-          wt.positions[i * 3 + 1] = y;
+          let offsetX = 0;
+          let offsetY = 0;
+          if (u <= focalU) {
+            const k = u / focalU;
+            const env = Math.sin(k * Math.PI);
+            offsetY = Math.sin(k * Math.PI + t * 0.7 + phase) * ampY * env * swell;
+            offsetX = Math.sin(k * Math.PI * 1.2 + phase) * ampX * env * swell;
+          } else {
+            const k = (u - focalU) / (1 - focalU);
+            const env = Math.sin(k * Math.PI);
+            offsetY = -ampY * 0.35 * env * swell;
+            offsetX = -ampX * 0.35 * env * swell;
+          }
+
+          wt.positions[i * 3] = baseX + offsetX;
+          wt.positions[i * 3 + 1] = baseY + offsetY;
           wt.positions[i * 3 + 2] = z;
         }
         wt.line.geometry.attributes.position.needsUpdate = true;
       }
 
-      // Outer perimeter arrows
-      const outerBase = [0.06, 0.11, 0.18, 0.55, 0.6, 0.66, 0.73, 0.8];
+      // Outer perimeter arrows gliding smoothly
+      const outerBase = [0.04, 0.09, 0.16, 0.23, 0.48, 0.54, 0.62, 0.7, 0.78, 0.86];
       outerArrows.forEach((a, i) => {
-        const u = (((outerBase[i] - t * 0.055) % 1) + 1) % 1;
+        const u = (((outerBase[i] - t * 0.05) % 1) + 1) % 1;
         outerCurve.getPointAt(u, tmpPos);
         outerCurve.getTangentAt(u, tmpTan);
         a.position.copy(tmpPos);
@@ -399,9 +398,9 @@ export function StackDiagram3D() {
       });
 
       // Inner platform arrows
-      const innerBase = [0.12, 0.24, 0.62, 0.74];
+      const innerBase = [0.1, 0.22, 0.46, 0.65, 0.82];
       innerArrows.forEach((a, i) => {
-        const u = (((innerBase[i] + t * 0.075) % 1) + 1) % 1;
+        const u = (((innerBase[i] + t * 0.07) % 1) + 1) % 1;
         innerCurve.getPointAt(u, tmpPos);
         innerCurve.getTangentAt(u, tmpTan);
         a.position.copy(tmpPos);
@@ -410,25 +409,13 @@ export function StackDiagram3D() {
       });
 
       // Central spine arrows
-      const spineBase = [0.14, 0.38, 0.62, 0.84];
+      const spineBase = [0.16, 0.38, 0.62, 0.84];
       spineArrows.forEach((a, i) => {
-        const u = (((spineBase[i] + t * 0.095) % 1) + 1) % 1;
+        const u = (((spineBase[i] + t * 0.09) % 1) + 1) % 1;
         spineCurve.getPointAt(u, tmpPos);
         a.position.copy(tmpPos);
         lookTarget.copy(tmpPos).add(new THREE.Vector3(0, 0, -1));
         a.lookAt(lookTarget);
-      });
-
-      // Wave ribbon arrows
-      waveArrows.forEach((wa) => {
-        const wt = waveTracks[wa.trackIdx];
-        const u = (((wa.offset + t * 0.11) % 1) + 1) % 1;
-        const idx = Math.min(WAVE_PTS - 1, Math.floor(u * WAVE_PTS));
-        const p = wt.positions;
-        tmpPos.set(p[idx * 3], p[idx * 3 + 1], p[idx * 3 + 2]);
-        lookTarget.set(p[(idx + 1) * 3], p[(idx + 1) * 3 + 1], p[(idx + 1) * 3 + 2]);
-        wa.mesh.position.copy(tmpPos);
-        wa.mesh.lookAt(lookTarget);
       });
 
       renderer.render(scene, camera);
@@ -446,7 +433,7 @@ export function StackDiagram3D() {
   return (
     <div
       ref={containerRef}
-      className="w-full h-[400px] sm:h-[540px] lg:h-[680px] relative select-none overflow-hidden"
+      className="w-full h-[360px] sm:h-[480px] lg:h-[580px] relative select-none overflow-hidden"
       aria-label="Stack Agnostic Integration 3D Architecture"
     />
   );

@@ -25,11 +25,11 @@ export default async function CompanyDetailPage({
 
   return (
     <TopicPageShell
-      eyebrow="Company · Strata AI Systems"
+      eyebrow="Company · Kavya AI Solution"
       title={entry.label}
       summary={
         entry.description ||
-        `Learn more about ${entry.label} at Strata AI Systems—how we partner with organizations to design, build, and maintain reliable AI software.`
+        `Learn more about ${entry.label} at Kavya AI Solution—how we partner with organizations to design, build, and maintain reliable AI software.`
       }
       highlights={[
         "Engineering-first delivery focused on measurable operational reliability.",
