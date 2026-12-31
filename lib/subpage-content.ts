@@ -1,5 +1,6 @@
 import { NAVIGATION_DATA } from "@/components/navigation/navigation-data";
 import type { HeroVariantKind, HeroConfig } from "@/components/page-builder/HeroVariants";
+import type { ThreeDStyle } from "@/components/page-builder/Hero3DVisual";
 import type {
   ModularPageConfig,
   PageSectionBlock,
@@ -1318,7 +1319,70 @@ function findNavMeta(href: string) {
   return null;
 }
 
+const ROUTE_HERO_VISUALS: Record<
+  string,
+  { image: string; enable3D?: boolean; threeDStyle?: ThreeDStyle }
+> = {
+  // Services
+  "/services/custom-ai-agents": { image: "/images/page-hardware.jpg", enable3D: true, threeDStyle: "data-ribbon" },
+  "/services/multi-agent-systems": { image: "/images/page-hero-night.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/services/agentic-ai-solutions": { image: "/images/page-servers.jpg", enable3D: true, threeDStyle: "orbital-core" },
+  "/services/ai-assistants": { image: "/images/page-glass-studio.jpg" },
+  "/services/business-process-automation": { image: "/images/page-collab-1.jpg", enable3D: true, threeDStyle: "orbital-core" },
+  "/services/workflow-automation": { image: "/images/page-servers.jpg", enable3D: true, threeDStyle: "data-ribbon" },
+  "/services/intelligent-process-automation": { image: "/images/page-telemetry.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/services/retrieval-augmented-generation": { image: "/images/page-telemetry.jpg", enable3D: true, threeDStyle: "data-ribbon" },
+  "/services/enterprise-knowledge-assistants": { image: "/images/page-collab-1.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/services/semantic-hybrid-search": { image: "/images/nav-services.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/services/document-intelligence": { image: "/images/page-laptop.jpg" },
+  "/services/custom-ai-applications": { image: "/images/page-collab-2.jpg", enable3D: true, threeDStyle: "orbital-core" },
+  "/services/ai-powered-web-applications": { image: "/images/page-glass-studio.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/services/backend-api-development": { image: "/images/page-servers.jpg", enable3D: true, threeDStyle: "orbital-core" },
+  "/services/customer-support-chatbots": { image: "/images/page-collab-2.jpg" },
+  "/services/conversational-ai": { image: "/images/page-collab-1.jpg", enable3D: true, threeDStyle: "orbital-core" },
+  "/services/internal-ai-assistants": { image: "/images/page-laptop.jpg" },
+  "/services/llm-integration": { image: "/images/page-hardware.jpg", enable3D: true, threeDStyle: "orbital-core" },
+  "/services/third-party-api-integration": { image: "/images/nav-solutions.jpg", enable3D: true, threeDStyle: "data-ribbon" },
+  "/services/database-ai-integration": { image: "/images/page-telemetry.jpg", enable3D: true, threeDStyle: "data-ribbon" },
+
+  // Solutions
+  "/solutions/business-process-automation": { image: "/images/page-laptop.jpg", enable3D: true, threeDStyle: "orbital-core" },
+  "/solutions/sales-lead-automation": { image: "/images/page-glass-studio.jpg" },
+  "/solutions/ai-customer-support": { image: "/images/page-collab-2.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/solutions/enterprise-knowledge-assistant": { image: "/images/page-hardware.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/solutions/document-processing-automation": { image: "/images/page-collab-1.jpg" },
+  "/solutions/ai-powered-business-systems": { image: "/images/page-servers.jpg", enable3D: true, threeDStyle: "orbital-core" },
+
+  // Industries
+  "/industries/healthcare-pharmacy": { image: "/images/page-telemetry.jpg", enable3D: true, threeDStyle: "data-ribbon" },
+  "/industries/ecommerce-retail": { image: "/images/nav-industries.jpg" },
+  "/industries/technology-saas": { image: "/images/page-hardware.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/industries/professional-services": { image: "/images/page-glass-studio.jpg" },
+  "/industries/education": { image: "/images/page-collab-1.jpg", enable3D: true, threeDStyle: "orbital-core" },
+
+  // Resources
+  "/resources/blog-insights": { image: "/images/page-laptop.jpg" },
+  "/resources/ai-guides": { image: "/images/nav-services.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/resources/case-studies": { image: "/images/page-collab-2.jpg" },
+  "/resources/technical-articles": { image: "/images/page-servers.jpg", enable3D: true, threeDStyle: "data-ribbon" },
+  "/resources/documentation": { image: "/images/page-telemetry.jpg" },
+  "/resources/faqs": { image: "/images/page-glass-studio.jpg" },
+
+  // Company
+  "/company/about-us": { image: "/images/page-hero-night.jpg", enable3D: true, threeDStyle: "orbital-core" },
+  "/company/our-approach": { image: "/images/page-hardware.jpg", enable3D: true, threeDStyle: "neural-network" },
+  "/company/how-we-work": { image: "/images/page-servers.jpg", enable3D: true, threeDStyle: "data-ribbon" },
+  "/company/partnerships": { image: "/images/page-collab-1.jpg" },
+  "/company/careers": { image: "/images/page-collab-2.jpg", enable3D: true, threeDStyle: "neural-network" },
+};
+
 function buildHero(recipe: RouteRecipe): HeroConfig {
+  const visual = ROUTE_HERO_VISUALS[recipe.href] || {
+    image: recipe.heroImage || "/images/page-hero-night.jpg",
+    enable3D: true,
+    threeDStyle: "orbital-core" as ThreeDStyle,
+  };
+
   return {
     variant: recipe.heroVariant,
     eyebrow: recipe.eyebrow,
@@ -1329,7 +1393,9 @@ function buildHero(recipe: RouteRecipe): HeroConfig {
     secondaryLabel: "How We Work",
     secondaryHref: "/company/how-we-work",
     accentHex: recipe.accentHex,
-    image: recipe.heroImage || "/images/page-hero-night.jpg",
+    image: visual.image,
+    enable3D: visual.enable3D,
+    threeDStyle: visual.threeDStyle,
     pillars: [
       {
         title: "Production Hardened",

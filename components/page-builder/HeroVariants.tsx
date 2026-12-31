@@ -14,10 +14,8 @@ import {
   Terminal,
   Workflow,
 } from "lucide-react";
-import {
-  HeroCircuitDiagram,
-  SplitCtaButton,
-} from "@/components/templates/TemplateShared";
+import { SplitCtaButton } from "@/components/templates/TemplateShared";
+import { Hero3DVisual, ThreeDStyle } from "./Hero3DVisual";
 
 export type HeroVariantKind =
   | "split-3d-circuit"
@@ -39,8 +37,10 @@ export interface HeroConfig {
   secondaryLabel?: string;
   secondaryHref?: string;
   accentHex?: string;
-  image?: string;
+  image: string;
   secondaryImage?: string;
+  enable3D?: boolean;
+  threeDStyle?: ThreeDStyle;
   pillars?: { title: string; description: string }[];
   stackBadges?: string[];
   terminalTabs?: {
@@ -78,18 +78,28 @@ export function HeroRenderer({ hero }: { hero: HeroConfig }) {
   }
 }
 
-/* 1. Black Split Hero + Isometric 3D Circuit + 3 Numbered Pillars */
+/* 1. Black Split Hero + Framed Atmospheric Photo + Live Three.js 3D Mesh + 3 Pillars */
 function HeroSplitCircuit({ hero }: { hero: HeroConfig }) {
   const pillars = hero.pillars || [
-    { title: "Schema-Validated", description: "Strict typed contracts around every autonomous action." },
-    { title: "Targeted at Bottlenecks", description: "Engineered around measurable manual workflow steps." },
-    { title: "Full Code Ownership", description: "Deploy inside your own cloud without vendor lock-in." },
+    {
+      title: "Schema-Validated",
+      description: "Strict typed contracts around every autonomous action.",
+    },
+    {
+      title: "Targeted at Bottlenecks",
+      description: "Engineered around measurable manual workflow steps.",
+    },
+    {
+      title: "Full Code Ownership",
+      description: "Deploy inside your own cloud without vendor lock-in.",
+    },
   ];
+  const accent = hero.accentHex || "#8BA2B7";
 
   return (
     <section className="bg-black text-white pt-10 pb-16 lg:pt-14 lg:pb-24">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6">
             <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-400 mb-4">
               {hero.eyebrow}
@@ -108,8 +118,27 @@ function HeroSplitCircuit({ hero }: { hero: HeroConfig }) {
               />
             </div>
           </div>
+
+          {/* Right Framed Image + Interactive 3D WebGL Overlay */}
           <div className="lg:col-span-6">
-            <HeroCircuitDiagram />
+            <div className="relative rounded-[16px] overflow-hidden border border-white/15 bg-[#090C11] aspect-[4/3] shadow-2xl">
+              <img
+                src={hero.image}
+                alt={hero.title}
+                className="absolute inset-0 w-full h-full object-cover opacity-55"
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-black/80 via-black/35 to-transparent" />
+              <div className="absolute inset-0 z-10">
+                <Hero3DVisual
+                  styleType={hero.threeDStyle || "orbital-core"}
+                  accentHex={accent}
+                />
+              </div>
+              <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between px-3.5 py-2 rounded-lg bg-black/65 backdrop-blur-md border border-white/10 font-mono text-[10.5px] text-neutral-300">
+                <span>KAVYA 3D TOPOLOGY VIEW</span>
+                <span style={{ color: accent }}>INTERACTIVE WEBGL</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -133,20 +162,31 @@ function HeroSplitCircuit({ hero }: { hero: HeroConfig }) {
   );
 }
 
-/* 2. Full-Width Rounded Atmospheric Photo Bleed */
+/* 2. Full-Width Rounded Atmospheric Photo Bleed (+ Optional 3D Depth Mesh) */
 function HeroRoundedPhotoBleed({ hero }: { hero: HeroConfig }) {
+  const accent = hero.accentHex || "#A38F7A";
+
   return (
     <section className="bg-white px-4 sm:px-6 lg:px-8 pt-4 pb-12">
       <div className="max-w-[1320px] mx-auto">
         <div className="relative rounded-[16px] overflow-hidden bg-[#0A0C0E] min-h-[500px] sm:min-h-[560px] lg:min-h-[600px] flex items-end">
           <img
-            src={hero.image || "/images/page-hero-night.jpg"}
+            src={hero.image}
             alt={hero.title}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/25" />
 
-          <div className="relative z-10 w-full p-8 sm:p-12 lg:p-16 max-w-[840px]">
+          {hero.enable3D && (
+            <div className="hidden lg:block absolute right-6 top-6 bottom-6 w-[440px] z-10 opacity-90 pointer-events-none">
+              <Hero3DVisual
+                styleType={hero.threeDStyle || "neural-network"}
+                accentHex={accent}
+              />
+            </div>
+          )}
+
+          <div className="relative z-20 w-full p-8 sm:p-12 lg:p-16 max-w-[820px]">
             <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-300 mb-3">
               {hero.eyebrow}
             </div>
@@ -170,7 +210,7 @@ function HeroRoundedPhotoBleed({ hero }: { hero: HeroConfig }) {
   );
 }
 
-/* 3. Rounded Tactical Telemetry Hero + Protocol Stack Strip */
+/* 3. Rounded Tactical Telemetry Photo Hero (+ Optional 3D Wave Ribbon) + Protocol Strip */
 function HeroTacticalTopography({ hero }: { hero: HeroConfig }) {
   const badges = hero.stackBadges || [
     "POSTGRES + PGVECTOR",
@@ -178,18 +218,29 @@ function HeroTacticalTopography({ hero }: { hero: HeroConfig }) {
     "STRUCTURED JSON",
     "OPENTELEMETRY",
   ];
+  const accent = hero.accentHex || "#8299AE";
+
   return (
     <section className="bg-white px-4 sm:px-6 lg:px-8 pt-4">
       <div className="max-w-[1320px] mx-auto">
-        <div className="relative rounded-[16px] overflow-hidden bg-[#030508] min-h-[470px] sm:min-h-[530px] lg:min-h-[560px] flex items-end">
+        <div className="relative rounded-[16px] overflow-hidden bg-[#030508] min-h-[480px] sm:min-h-[540px] lg:min-h-[560px] flex items-end">
           <img
-            src={hero.image || "/images/page-telemetry.jpg"}
+            src={hero.image}
             alt={hero.title}
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-90"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/20" />
 
-          <div className="relative z-10 w-full p-8 sm:p-12 lg:p-16 max-w-[780px]">
+          {hero.enable3D && (
+            <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-[520px] z-10 opacity-85 pointer-events-none">
+              <Hero3DVisual
+                styleType={hero.threeDStyle || "data-ribbon"}
+                accentHex={accent}
+              />
+            </div>
+          )}
+
+          <div className="relative z-20 w-full p-8 sm:p-12 lg:p-16 max-w-[780px]">
             <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-300 mb-3">
               {hero.eyebrow}
             </div>
@@ -235,7 +286,7 @@ function HeroTacticalTopography({ hero }: { hero: HeroConfig }) {
   );
 }
 
-/* 4. Centered Dark Headline + Interactive Live Multi-Tab Execution Terminal */
+/* 4. Centered Dark Backdrop Image + Optional 3D Wave + Elevated Terminal Console */
 function HeroCenteredTerminal({ hero }: { hero: HeroConfig }) {
   const tabs = hero.terminalTabs || [
     {
@@ -249,19 +300,6 @@ function HeroCenteredTerminal({ hero }: { hero: HeroConfig }) {
       ],
       status: "200 OK · DETERMINISTIC",
     },
-    {
-      label: "guardrails.json",
-      command: "kavya check --evals regression-suite.yaml",
-      lines: [
-        "{",
-        '  "policy_gate": "enforced",',
-        '  "max_tool_depth": 12,',
-        '  "human_escalation_threshold": 0.85,',
-        '  "pii_redaction": "active"',
-        "}",
-      ],
-      status: "GUARDRAILS VERIFIED",
-    },
   ];
   const [tabIdx, setTabIdx] = useState(0);
   const active = tabs[tabIdx] || tabs[0];
@@ -269,14 +307,30 @@ function HeroCenteredTerminal({ hero }: { hero: HeroConfig }) {
 
   return (
     <section className="relative bg-[#05070B] text-white pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
+      {/* Subtle full-bleed atmospheric backdrop image */}
+      <img
+        src={hero.image}
+        alt={hero.title}
+        className="absolute inset-0 w-full h-full object-cover opacity-30"
+      />
       <div
-        className="absolute inset-0 pointer-events-none opacity-35"
+        className="absolute inset-0"
         style={{
-          backgroundImage: `radial-gradient(circle at 50% 0%, ${accent}33, transparent 58%)`,
+          background: `radial-gradient(circle at 50% 18%, ${accent}22, rgba(5,7,11,0.88) 65%, #05070B 100%)`,
         }}
       />
+
+      {hero.enable3D && (
+        <div className="hidden lg:block absolute inset-x-0 top-0 h-[440px] opacity-60 pointer-events-none">
+          <Hero3DVisual
+            styleType={hero.threeDStyle || "data-ribbon"}
+            accentHex={accent}
+          />
+        </div>
+      )}
+
       <div className="relative z-10 max-w-[1160px] mx-auto px-6 lg:px-10 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-white/[0.04] font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-300 mb-6">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-black/55 backdrop-blur-md font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-200 mb-6">
           <Terminal className="w-3.5 h-3.5" style={{ color: accent }} />
           <span>{hero.eyebrow}</span>
         </div>
@@ -284,7 +338,7 @@ function HeroCenteredTerminal({ hero }: { hero: HeroConfig }) {
         <h1 className="text-[40px] sm:text-[54px] lg:text-[64px] font-normal leading-[1.05] tracking-[-0.03em] text-white max-w-[880px] mx-auto">
           {hero.title}
         </h1>
-        <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.6] text-neutral-300 max-w-[680px] mx-auto">
+        <p className="mt-5 text-[16px] sm:text-[18px] leading-[1.6] text-neutral-200 max-w-[680px] mx-auto">
           {hero.subtitle}
         </p>
 
@@ -297,15 +351,20 @@ function HeroCenteredTerminal({ hero }: { hero: HeroConfig }) {
           {hero.secondaryLabel && (
             <Link
               href={hero.secondaryHref || "/company/how-we-work"}
-              className="px-5 py-3 rounded-[10px] border border-white/20 text-[13.5px] font-medium text-neutral-200 hover:bg-white/10 transition-colors"
+              className="px-5 py-3 rounded-[10px] border border-white/25 bg-black/40 backdrop-blur-sm text-[13.5px] font-medium text-neutral-100 hover:bg-white/15 transition-colors"
             >
               {hero.secondaryLabel}
             </Link>
           )}
         </div>
 
-        {/* Interactive Console Window */}
-        <div className="mt-12 rounded-[16px] border border-white/15 bg-[#0C1018] text-left shadow-2xl overflow-hidden max-w-[920px] mx-auto">
+        {/* 3D-elevated Interactive Console Window */}
+        <div
+          className="mt-12 rounded-[16px] border border-white/20 bg-[#0C1018]/92 backdrop-blur-xl text-left shadow-[0_32px_90px_rgba(0,0,0,0.75)] overflow-hidden max-w-[920px] mx-auto transition-transform duration-500 hover:-translate-y-0.5"
+          style={{
+            transform: "perspective(1200px) rotateX(2deg)",
+          }}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-[#121722]">
             <div className="flex items-center gap-2">
               {tabs.map((tab, idx) => (
@@ -351,20 +410,20 @@ function HeroCenteredTerminal({ hero }: { hero: HeroConfig }) {
   );
 }
 
-/* 5. Warm Alabaster Editorial Asymmetric Split + Specification Dossier Card */
+/* 5. Warm Alabaster Editorial Split + Crisp Visual Photo Card & Specification Strip */
 function HeroEditorialAsymmetric({ hero }: { hero: HeroConfig }) {
   const accent = hero.accentHex || "#3D5A52";
   const stats = hero.dossierStats || [
-    { label: "Architecture", value: "API-First", note: "Zero brittle UI scraping or fragile scripts" },
-    { label: "Verification", value: "Typed Schemas", note: "Deterministic validation prior to state commit" },
-    { label: "Deployment", value: "Your Cloud", note: "Full codebase and data pipeline ownership" },
+    { label: "Architecture", value: "API-First", note: "Zero brittle scraping" },
+    { label: "Verification", value: "Typed Schemas", note: "Deterministic validation" },
+    { label: "Deployment", value: "Your Cloud", note: "Full IP ownership" },
   ];
 
   return (
     <section className="bg-[#F6F4EF] text-[#111111] pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-black/10">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-between py-2">
+          <div className="lg:col-span-6 flex flex-col justify-between py-2">
             <div>
               <div
                 className="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-3 py-1 rounded-md mb-6"
@@ -372,10 +431,10 @@ function HeroEditorialAsymmetric({ hero }: { hero: HeroConfig }) {
               >
                 {hero.eyebrow}
               </div>
-              <h1 className="text-[42px] sm:text-[54px] lg:text-[62px] font-normal leading-[1.04] tracking-[-0.03em] text-[#111111]">
+              <h1 className="text-[42px] sm:text-[52px] lg:text-[60px] font-normal leading-[1.04] tracking-[-0.03em] text-[#111111]">
                 {hero.title}
               </h1>
-              <p className="mt-6 text-[17px] leading-[1.6] text-neutral-700 max-w-[580px]">
+              <p className="mt-6 text-[16.5px] leading-[1.6] text-neutral-700 max-w-[560px]">
                 {hero.subtitle}
               </p>
             </div>
@@ -396,38 +455,46 @@ function HeroEditorialAsymmetric({ hero }: { hero: HeroConfig }) {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div
-              className="h-full rounded-[16px] p-8 sm:p-10 text-white flex flex-col justify-between"
-              style={{ backgroundColor: accent }}
-            >
-              <div>
-                <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/75 mb-6">
+          {/* Right Split Visual: Framed Hero Image + Live Spec Brief */}
+          <div className="lg:col-span-6">
+            <div className="h-full rounded-[16px] overflow-hidden border border-black/10 bg-white shadow-lg flex flex-col justify-between">
+              <div className="relative h-[260px] sm:h-[300px] bg-[#0B0E14] overflow-hidden">
+                <img
+                  src={hero.image}
+                  alt={hero.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+                {hero.enable3D && (
+                  <div className="absolute inset-0 opacity-85">
+                    <Hero3DVisual
+                      styleType={hero.threeDStyle || "orbital-core"}
+                      accentHex={accent}
+                    />
+                  </div>
+                )}
+                <div className="absolute bottom-4 left-5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/90">
                   SYSTEM SPECIFICATION BRIEF
-                </div>
-                <div className="space-y-6">
-                  {stats.map((st, idx) => (
-                    <div
-                      key={st.label}
-                      className={idx > 0 ? "pt-6 border-t border-white/15" : ""}
-                    >
-                      <div className="font-mono text-[10.5px] uppercase tracking-wider text-white/70">
-                        {st.label}
-                      </div>
-                      <div className="text-[24px] font-normal text-white mt-1">
-                        {st.value}
-                      </div>
-                      <div className="text-[13px] text-white/85 mt-1 leading-relaxed">
-                        {st.note}
-                      </div>
-                    </div>
-                  ))}
                 </div>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-white/15 flex items-center justify-between text-[12px] font-mono text-white/80">
-                <span>KAVYA AI SOLUTION</span>
-                <span>PRODUCTION GRADE</span>
+              <div
+                className="p-6 sm:p-7 text-white grid grid-cols-1 sm:grid-cols-3 gap-5 flex-1 items-center"
+                style={{ backgroundColor: accent }}
+              >
+                {stats.map((st) => (
+                  <div key={st.label}>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-white/75">
+                      {st.label}
+                    </div>
+                    <div className="text-[20px] font-normal text-white mt-1">
+                      {st.value}
+                    </div>
+                    <div className="text-[12px] text-white/80 mt-1 leading-snug">
+                      {st.note}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -437,18 +504,14 @@ function HeroEditorialAsymmetric({ hero }: { hero: HeroConfig }) {
   );
 }
 
-/* 6. Obsidian Split Hero + Interactive Right Conversation / Tool-Call Simulator */
+/* 6. Obsidian Image Backdrop + Live 3D Simulator Card */
 function HeroInteractiveSplitCanvas({ hero }: { hero: HeroConfig }) {
   const prompts = hero.chatPrompts || [
     {
       user: "Check account #4821 order status and issue shipping update.",
-      steps: ["Auth token verified", "ERP order lookup -> Shipped", "Tracking link formatted"],
-      reply: "Order #4821 departed on carrier route #77A. Tracking details dispatched and ticket status updated.",
-    },
-    {
-      user: "Summarize open escalation tickets requiring engineering review.",
-      steps: ["Filter SLA > 4h", "Cluster root causes", "Prepare structured digest"],
-      reply: "3 high-priority items identified across Webhook Sync & Auth Refresh—ranked checklist attached for on-call review.",
+      steps: ["Auth verified", "ERP lookup -> Shipped", "Tracking link ready"],
+      reply:
+        "Order #4821 departed on carrier route #77A. Tracking details dispatched and ticket status updated.",
     },
   ];
   const [selectedPrompt, setSelectedPrompt] = useState(0);
@@ -456,17 +519,24 @@ function HeroInteractiveSplitCanvas({ hero }: { hero: HeroConfig }) {
   const accent = hero.accentHex || "#8BA2B7";
 
   return (
-    <section className="bg-[#0B0D12] text-white pt-12 pb-20 lg:pt-16 lg:pb-24">
-      <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
+    <section className="relative bg-[#0B0D12] text-white pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
+      <img
+        src={hero.image}
+        alt={hero.title}
+        className="absolute inset-0 w-full h-full object-cover opacity-35"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/95 via-[#080A0F]/82 to-[#080A0F]/70" />
+
+      <div className="relative z-10 max-w-[1320px] mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6">
-            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-400 mb-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-300 mb-4">
               {hero.eyebrow}
             </div>
             <h1 className="text-[40px] sm:text-[50px] lg:text-[58px] font-normal leading-[1.06] tracking-[-0.025em] text-white">
               {hero.title}
             </h1>
-            <p className="mt-5 text-[16px] leading-[1.6] text-neutral-300 max-w-[530px]">
+            <p className="mt-5 text-[16px] leading-[1.6] text-neutral-200 max-w-[530px]">
               {hero.subtitle}
             </p>
             <div className="mt-8">
@@ -478,9 +548,11 @@ function HeroInteractiveSplitCanvas({ hero }: { hero: HeroConfig }) {
             </div>
           </div>
 
-          {/* Right Live Assistant Simulation Card */}
           <div className="lg:col-span-6">
-            <div className="rounded-[16px] border border-white/15 bg-[#12161F] p-6 sm:p-7 shadow-2xl">
+            <div
+              className="rounded-[16px] border border-white/20 bg-[#12161F]/90 backdrop-blur-xl p-6 sm:p-7 shadow-[0_28px_70px_rgba(0,0,0,0.65)]"
+              style={{ transform: "perspective(1200px) rotateY(-2deg)" }}
+            >
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
                   <div
@@ -501,7 +573,6 @@ function HeroInteractiveSplitCanvas({ hero }: { hero: HeroConfig }) {
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
               </div>
 
-              {/* Scenario switcher */}
               <div className="mt-4 flex flex-wrap gap-2">
                 {prompts.map((p, idx) => (
                   <button
@@ -555,7 +626,7 @@ function HeroInteractiveSplitCanvas({ hero }: { hero: HeroConfig }) {
   );
 }
 
-/* 7. Clean White Top Copy + 4-Tile Asymmetric Bento Mosaic Hero */
+/* 7. Clean White Top Copy + Photo & Live 3D Bento Mosaic */
 function HeroBentoGridMosaic({ hero }: { hero: HeroConfig }) {
   const accent = hero.accentHex || "#1E293B";
   return (
@@ -582,37 +653,61 @@ function HeroBentoGridMosaic({ hero }: { hero: HeroConfig }) {
           </div>
         </div>
 
-        {/* 4-tile asymmetric mosaic */}
+        {/* 3-tile asymmetric mosaic with primary hero image + interactive 3D core / photo tile */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-5">
-          <div className="md:col-span-6 rounded-[16px] overflow-hidden relative min-h-[280px] bg-neutral-900">
+          <div className="md:col-span-6 rounded-[16px] overflow-hidden relative min-h-[290px] bg-neutral-900">
             <img
-              src={hero.image || "/images/page-collab-1.jpg"}
+              src={hero.image}
               alt={hero.title}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-6">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
               <span className="text-white text-[14px] font-medium">
                 Production UI & Real-Time Streaming Workflows
               </span>
             </div>
           </div>
 
-          <div
-            className="md:col-span-3 rounded-[16px] p-7 text-white flex flex-col justify-between min-h-[280px]"
-            style={{ backgroundColor: accent }}
-          >
-            <Layers className="w-6 h-6 opacity-80" />
-            <div>
-              <div className="font-mono text-[10.5px] uppercase tracking-wider text-white/70 mb-2">
-                ARCHITECTURE
+          {hero.enable3D ? (
+            <div
+              className="md:col-span-3 rounded-[16px] relative overflow-hidden text-white flex flex-col justify-between min-h-[290px] bg-[#080B12]"
+            >
+              <div className="absolute inset-0">
+                <Hero3DVisual
+                  styleType={hero.threeDStyle || "neural-network"}
+                  accentHex="#93C5FD"
+                />
               </div>
-              <div className="text-[20px] font-normal leading-snug">
-                Full-Stack TypeScript, Python & Relational Data
+              <div className="relative z-10 p-6 flex flex-col justify-between h-full pointer-events-none">
+                <Layers className="w-5 h-5 text-white/80" />
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-300 mb-1">
+                    3D RUNTIME MESH
+                  </div>
+                  <div className="text-[18px] font-normal leading-snug text-white">
+                    Modular Architecture & Telemetry
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          ) : (
+            <div
+              className="md:col-span-3 rounded-[16px] p-7 text-white flex flex-col justify-between min-h-[290px]"
+              style={{ backgroundColor: accent }}
+            >
+              <Layers className="w-6 h-6 opacity-80" />
+              <div>
+                <div className="font-mono text-[10.5px] uppercase tracking-wider text-white/70 mb-2">
+                  ARCHITECTURE
+                </div>
+                <div className="text-[20px] font-normal leading-snug">
+                  Full-Stack TypeScript, Python & Relational Data
+                </div>
+              </div>
+            </div>
+          )}
 
-          <div className="md:col-span-3 rounded-[16px] overflow-hidden relative min-h-[280px] bg-[#F3F4F6] border border-neutral-200 p-7 flex flex-col justify-between">
+          <div className="md:col-span-3 rounded-[16px] overflow-hidden relative min-h-[290px] bg-[#F3F4F6] border border-neutral-200 p-7 flex flex-col justify-between">
             <Sparkles className="w-6 h-6 text-[#111111]" />
             <div>
               <div className="font-mono text-[10.5px] uppercase tracking-wider text-neutral-500 mb-2">
@@ -629,7 +724,7 @@ function HeroBentoGridMosaic({ hero }: { hero: HeroConfig }) {
   );
 }
 
-/* 8. Architectural Blueprint Grid Hero + Horizontal System Flow Strip */
+/* 8. Architectural Blueprint Grid + Split Image/3D Panel + Horizontal Flow Strip */
 function HeroBlueprintGrid({ hero }: { hero: HeroConfig }) {
   const accent = hero.accentHex || "#7DD3FC";
   const nodes = hero.stackBadges || [
@@ -649,23 +744,21 @@ function HeroBlueprintGrid({ hero }: { hero: HeroConfig }) {
       }}
     >
       <div className="max-w-[1320px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
             <div
               className="font-mono text-[11px] uppercase tracking-[0.14em] mb-4"
               style={{ color: accent }}
             >
               {hero.eyebrow}
             </div>
-            <h1 className="text-[40px] sm:text-[52px] lg:text-[62px] font-normal leading-[1.05] tracking-[-0.025em] text-white">
+            <h1 className="text-[40px] sm:text-[52px] lg:text-[60px] font-normal leading-[1.05] tracking-[-0.025em] text-white">
               {hero.title}
             </h1>
-          </div>
-          <div className="lg:col-span-4">
-            <p className="text-[15.5px] leading-[1.6] text-neutral-300">
+            <p className="mt-5 text-[16px] leading-[1.6] text-neutral-300 max-w-[560px]">
               {hero.subtitle}
             </p>
-            <div className="mt-6">
+            <div className="mt-8">
               <SplitCtaButton
                 label={hero.ctaLabel}
                 href={hero.ctaHref || "/demo"}
@@ -673,10 +766,29 @@ function HeroBlueprintGrid({ hero }: { hero: HeroConfig }) {
               />
             </div>
           </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative rounded-[16px] overflow-hidden border border-white/15 bg-[#070B14] aspect-[16/11] shadow-2xl">
+              <img
+                src={hero.image}
+                alt={hero.title}
+                className="w-full h-full object-cover opacity-65"
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#0C121D]/90 via-transparent to-transparent" />
+              {hero.enable3D && (
+                <div className="absolute inset-0 z-10">
+                  <Hero3DVisual
+                    styleType={hero.threeDStyle || "orbital-core"}
+                    accentHex={accent}
+                  />
+                </div>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Horizontal connected blueprint pipeline */}
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {nodes.map((node, idx) => {
             const icons = [Database, Cpu, Workflow, Layers];
             const Icon = icons[idx % icons.length];
