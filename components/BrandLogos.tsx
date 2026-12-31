@@ -149,7 +149,7 @@ export function PartnerLogoMarquee() {
           "linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%)",
       }}
     >
-      <div className="animate-marquee items-center gap-10 text-neutral-200">
+      <div className="animate-marquee items-center gap-10 text-white/90">
         <div className="flex items-center gap-10 shrink-0">{logos}</div>
         <div className="flex items-center gap-10 shrink-0" aria-hidden="true">
           {logos}
