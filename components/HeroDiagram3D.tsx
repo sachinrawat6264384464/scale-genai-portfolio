@@ -4,13 +4,10 @@ import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * Exact Three.js recreation of the Scale GenAI Portfolio Hero 3D diagram
- * observed in the 01-03-52.mp4 recording and close-up reference frames:
- * - Tall rounded 3-layer wireframe cage (top wireframe, bright middle glass plane, bottom wireframe)
- * - 16 live drifting data nodes whose top flat triangles, upper vertical dashed conduits,
- *   middle-plane rounded-square badges (coral-peach & periwinkle triangles), and lower solid
- *   Bezier curves (with sweeping arcs/loops) deform dynamically in real time
- * - 7 multi-dash parallel dock pads along the front-bottom edge
+ * Pixel-matched Three.js recreation of the Scale GenAI Portfolio Hero 3D cage
+ * matching the exact camera angle (long axis sloping up-right, short axis down-right),
+ * vertical upper dashed conduits, gliding middle-plane rounded badges,
+ * vertical-drop -> flat bottom S-loop curves, and 7 front-edge multi-dash dock pads.
  */
 export function HeroDiagram3D() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -20,11 +17,11 @@ export function HeroDiagram3D() {
     if (!container) return;
 
     const width = container.clientWidth || 720;
-    const height = container.clientHeight || 660;
+    const height = container.clientHeight || 670;
 
     const scene = new THREE.Scene();
 
-    const frustum = 5.35;
+    const frustum = 5.4;
     const aspect = width / height;
     const camera = new THREE.OrthographicCamera(
       (-frustum * aspect) / 2,
@@ -34,8 +31,10 @@ export function HeroDiagram3D() {
       0.1,
       100
     );
-    camera.position.set(4.8, 3.35, 6.4);
-    camera.lookAt(0, 0.02, 0);
+    // Negative-X, Positive-Z octant places the short edge on the left (sloping down-right)
+    // and the long edge going up-right — matching the exact reference orientation.
+    camera.position.set(-3.75, 3.05, 6.75);
+    camera.lookAt(0, 0.04, 0);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -51,14 +50,13 @@ export function HeroDiagram3D() {
     container.appendChild(renderer.domElement);
 
     const root = new THREE.Group();
-    root.rotation.y = -0.14;
     scene.add(root);
 
-    const W = 4.25;
+    const W = 4.35;
     const D = 2.35;
     const R = 0.28;
-    const TOP_Y = 1.82;
-    const MID_Y = 0.16;
+    const TOP_Y = 1.84;
+    const MID_Y = 0.14;
     const BOT_Y = -1.72;
 
     function roundedRectPoints(w: number, d: number, r: number, segs = 14) {
@@ -137,10 +135,10 @@ export function HeroDiagram3D() {
     }
 
     // Top, Middle, and Bottom rounded wireframe frames
-    root.add(createRoundedLoop(W, D, R, TOP_Y, 0x9ca3af, 0.52));
-    root.add(createRoundedLoop(W, D, R, MID_Y, 0xffffff, 0.92));
+    root.add(createRoundedLoop(W, D, R, TOP_Y, 0x9ca3af, 0.42));
+    root.add(createRoundedLoop(W, D, R, MID_Y, 0xffffff, 0.94));
 
-    // Middle subtle translucent glass surface
+    // Middle glass subtle translucent plane
     const midShape = new THREE.Shape();
     const mw = W / 2;
     const md = D / 2;
@@ -160,18 +158,18 @@ export function HeroDiagram3D() {
       new THREE.MeshBasicMaterial({
         color: 0xffffff,
         transparent: true,
-        opacity: 0.028,
+        opacity: 0.025,
         side: THREE.DoubleSide,
       })
     );
     midFill.position.y = MID_Y;
     root.add(midFill);
 
-    root.add(createRoundedLoop(W, D, R, BOT_Y, 0x71717a, 0.34));
+    root.add(createRoundedLoop(W, D, R, BOT_Y, 0x71717a, 0.28));
 
     // 4 Corner vertical dashed edges
-    const cornerX = W / 2 - R * 0.32;
-    const cornerZ = D / 2 - R * 0.32;
+    const cornerX = W / 2 - R * 0.3;
+    const cornerZ = D / 2 - R * 0.3;
     [
       [-cornerX, -cornerZ],
       [cornerX, -cornerZ],
@@ -184,27 +182,27 @@ export function HeroDiagram3D() {
       ]);
       const mat = new THREE.LineDashedMaterial({
         color: 0x9ca3af,
-        dashSize: 0.04,
-        gapSize: 0.05,
+        dashSize: 0.036,
+        gapSize: 0.044,
         transparent: true,
-        opacity: 0.38,
+        opacity: 0.36,
       });
       const line = new THREE.Line(geo, mat);
       line.computeLineDistances();
       root.add(line);
     });
 
-    // 7 Bottom Dock Pads (multi-dash micro-arrays along front edge)
-    const dockPositions = [-1.58, -1.06, -0.54, -0.02, 0.5, 1.02, 1.54];
-    dockPositions.forEach((dx) => {
-      const dz = D / 2 - 0.36;
+    // 7 Bottom Dock Pads (3 parallel lanes of crisp micro-dashes along front long edge)
+    const dockXs = [-1.62, -1.08, -0.54, 0.0, 0.54, 1.08, 1.62];
+    const dockZ = D / 2 - 0.38;
+    dockXs.forEach((dx) => {
       for (let lane = -1; lane <= 1; lane++) {
-        for (let seg = 0; seg < 6; seg++) {
-          const sx = dx + lane * 0.055;
-          const sz = dz + seg * 0.045;
+        for (let seg = 0; seg < 8; seg++) {
+          const sx = dx + lane * 0.048;
+          const sz = dockZ + seg * 0.036;
           const tickGeo = new THREE.BufferGeometry().setFromPoints([
             new THREE.Vector3(sx, BOT_Y + 0.002, sz),
-            new THREE.Vector3(sx + 0.018, BOT_Y + 0.002, sz + 0.026),
+            new THREE.Vector3(sx + 0.012, BOT_Y + 0.002, sz + 0.022),
           ]);
           root.add(
             new THREE.Line(
@@ -212,7 +210,7 @@ export function HeroDiagram3D() {
               new THREE.LineBasicMaterial({
                 color: 0xd4d4d8,
                 transparent: true,
-                opacity: 0.52,
+                opacity: 0.48,
               })
             )
           );
@@ -221,7 +219,7 @@ export function HeroDiagram3D() {
     });
 
     // 16 Dynamic drifting pipelines
-    const CURVE_POINTS = 32;
+    const CURVE_POINTS = 40;
     interface PipelineNode {
       baseX: number;
       baseZ: number;
@@ -232,7 +230,8 @@ export function HeroDiagram3D() {
       phase: number;
       dockX: number;
       dockZ: number;
-      loopBias: number;
+      curlX: number;
+      curlZ: number;
       hasBadge: boolean;
       topTri: THREE.Line;
       vLine: THREE.Line;
@@ -247,29 +246,28 @@ export function HeroDiagram3D() {
     const LAVENDER = 0x9aa4ec;
 
     const specs = [
-      { bx: -1.52, bz: -0.55, ax: 0.25, az: 0.42, fx: 0.32, fz: 0.24, ph: 0.2, dock: 0, badge: true, col: PEACH, loop: 0.22 },
-      { bx: -1.25, bz: 0.38, ax: 0.35, az: 0.32, fx: 0.28, fz: 0.35, ph: 1.4, dock: 0, badge: true, col: PEACH, loop: -0.18 },
-      { bx: -1.05, bz: -0.25, ax: 0.32, az: 0.48, fx: 0.22, fz: 0.29, ph: 2.6, dock: 1, badge: false, col: LAVENDER, loop: 0.28 },
-      { bx: -0.82, bz: 0.15, ax: 0.42, az: 0.44, fx: 0.25, fz: 0.31, ph: 3.1, dock: 1, badge: true, col: LAVENDER, loop: -0.26 },
-      { bx: -0.55, bz: -0.62, ax: 0.36, az: 0.36, fx: 0.34, fz: 0.22, ph: 0.9, dock: 2, badge: true, col: PEACH, loop: 0.24 },
-      { bx: -0.35, bz: 0.48, ax: 0.28, az: 0.38, fx: 0.26, fz: 0.36, ph: 4.2, dock: 2, badge: false, col: PEACH, loop: -0.22 },
-      { bx: -0.12, bz: -0.15, ax: 0.45, az: 0.46, fx: 0.21, fz: 0.27, ph: 1.9, dock: 3, badge: true, col: LAVENDER, loop: 0.3 },
-      { bx: 0.08, bz: 0.28, ax: 0.38, az: 0.4, fx: 0.31, fz: 0.25, ph: 5.0, dock: 3, badge: false, col: PEACH, loop: -0.25 },
-      { bx: 0.32, bz: -0.52, ax: 0.34, az: 0.44, fx: 0.24, fz: 0.33, ph: 2.2, dock: 3, badge: false, col: LAVENDER, loop: 0.2 },
-      { bx: 0.55, bz: 0.05, ax: 0.4, az: 0.46, fx: 0.29, fz: 0.23, ph: 3.8, dock: 4, badge: true, col: PEACH, loop: -0.28 },
-      { bx: 0.78, bz: -0.32, ax: 0.32, az: 0.4, fx: 0.35, fz: 0.28, ph: 0.5, dock: 4, badge: false, col: LAVENDER, loop: 0.26 },
-      { bx: 0.95, bz: 0.45, ax: 0.36, az: 0.34, fx: 0.23, fz: 0.34, ph: 4.7, dock: 5, badge: true, col: LAVENDER, loop: -0.2 },
-      { bx: 1.15, bz: -0.45, ax: 0.28, az: 0.42, fx: 0.27, fz: 0.26, ph: 1.1, dock: 5, badge: false, col: PEACH, loop: 0.24 },
-      { bx: 1.38, bz: 0.12, ax: 0.26, az: 0.45, fx: 0.33, fz: 0.22, ph: 2.9, dock: 6, badge: true, col: LAVENDER, loop: -0.24 },
-      { bx: 1.54, bz: -0.22, ax: 0.22, az: 0.38, fx: 0.26, fz: 0.3, ph: 5.5, dock: 6, badge: false, col: PEACH, loop: 0.18 },
-      { bx: -0.68, bz: -0.02, ax: 0.38, az: 0.48, fx: 0.2, fz: 0.29, ph: 4.0, dock: 2, badge: false, col: LAVENDER, loop: 0.22 },
+      { bx: -1.6, bz: 0.25, ax: 0.28, az: 0.42, fx: 0.26, fz: 0.22, ph: 0.2, dock: 0, badge: true, col: PEACH, cx: -0.25, cz: -0.55 },
+      { bx: -1.42, bz: -0.42, ax: 0.32, az: 0.38, fx: 0.22, fz: 0.28, ph: 1.4, dock: 0, badge: true, col: PEACH, cx: 0.22, cz: -0.45 },
+      { bx: -1.15, bz: 0.05, ax: 0.34, az: 0.48, fx: 0.2, fz: 0.25, ph: 2.6, dock: 1, badge: true, col: LAVENDER, cx: -0.28, cz: -0.62 },
+      { bx: -0.92, bz: -0.38, ax: 0.38, az: 0.42, fx: 0.24, fz: 0.31, ph: 3.3, dock: 1, badge: true, col: PEACH, cx: 0.32, cz: -0.5 },
+      { bx: -0.62, bz: 0.42, ax: 0.34, az: 0.38, fx: 0.28, fz: 0.2, ph: 0.9, dock: 2, badge: false, col: PEACH, cx: -0.3, cz: -0.58 },
+      { bx: -0.42, bz: -0.25, ax: 0.32, az: 0.44, fx: 0.23, fz: 0.32, ph: 4.2, dock: 2, badge: false, col: LAVENDER, cx: 0.28, cz: -0.48 },
+      { bx: -0.15, bz: 0.12, ax: 0.42, az: 0.46, fx: 0.19, fz: 0.26, ph: 1.9, dock: 3, badge: false, col: LAVENDER, cx: -0.26, cz: -0.65 },
+      { bx: 0.12, bz: -0.48, ax: 0.36, az: 0.4, fx: 0.27, fz: 0.24, ph: 5.0, dock: 3, badge: false, col: PEACH, cx: 0.34, cz: -0.52 },
+      { bx: 0.38, bz: 0.08, ax: 0.34, az: 0.44, fx: 0.22, fz: 0.3, ph: 2.2, dock: 4, badge: true, col: PEACH, cx: -0.25, cz: -0.6 },
+      { bx: 0.62, bz: -0.35, ax: 0.36, az: 0.46, fx: 0.26, fz: 0.22, ph: 3.8, dock: 4, badge: false, col: LAVENDER, cx: 0.3, cz: -0.48 },
+      { bx: 0.88, bz: 0.35, ax: 0.3, az: 0.38, fx: 0.29, fz: 0.25, ph: 0.5, dock: 5, badge: true, col: LAVENDER, cx: -0.28, cz: -0.55 },
+      { bx: 1.12, bz: -0.18, ax: 0.32, az: 0.4, fx: 0.21, fz: 0.31, ph: 4.7, dock: 5, badge: false, col: PEACH, cx: 0.26, cz: -0.5 },
+      { bx: 1.32, bz: 0.15, ax: 0.26, az: 0.42, fx: 0.25, fz: 0.24, ph: 1.1, dock: 6, badge: true, col: LAVENDER, cx: -0.24, cz: -0.58 },
+      { bx: 1.56, bz: -0.28, ax: 0.22, az: 0.42, fx: 0.28, fz: 0.21, ph: 2.9, dock: 6, badge: false, col: PEACH, cx: 0.2, cz: -0.45 },
+      { bx: -0.75, bz: 0.18, ax: 0.35, az: 0.42, fx: 0.2, fz: 0.27, ph: 4.0, dock: 2, badge: false, col: LAVENDER, cx: -0.22, cz: -0.52 },
+      { bx: 0.25, bz: 0.45, ax: 0.34, az: 0.34, fx: 0.24, fz: 0.29, ph: 5.6, dock: 3, badge: false, col: PEACH, cx: 0.24, cz: -0.56 },
     ];
 
     specs.forEach((s) => {
-      const topTri = createWireTriangle(0.08, 0xd4d4d8, 0.78);
+      const topTri = createWireTriangle(0.08, 0xd4d4d8, 0.72);
       root.add(topTri);
 
-      // Dashed vertical line from TOP_Y to MID_Y (with 14 intermediate vertices for dashed look)
       const vSegs = 22;
       const vPositions = new Float32Array((vSegs + 1) * 3);
       const vGeo = new THREE.BufferGeometry();
@@ -279,7 +277,7 @@ export function HeroDiagram3D() {
         dashSize: 0.036,
         gapSize: 0.038,
         transparent: true,
-        opacity: s.badge ? 0.75 : 0.42,
+        opacity: s.badge ? 0.72 : 0.38,
       });
       const vLine = new THREE.Line(vGeo, vMat);
       root.add(vLine);
@@ -287,14 +285,28 @@ export function HeroDiagram3D() {
       let badgeGroup: THREE.Group | undefined;
       if (s.badge) {
         badgeGroup = new THREE.Group();
-        badgeGroup.add(createRoundedLoop(0.36, 0.26, 0.055, 0.008, 0xffffff, 0.92));
+        badgeGroup.add(createRoundedLoop(0.36, 0.27, 0.055, 0.008, 0xffffff, 0.92));
+
+        // Subtle translucent fill inside badge
+        const fillGeo = new THREE.PlaneGeometry(0.3, 0.2);
+        fillGeo.rotateX(-Math.PI / 2);
+        const fillMesh = new THREE.Mesh(
+          fillGeo,
+          new THREE.MeshBasicMaterial({
+            color: s.col,
+            transparent: true,
+            opacity: 0.08,
+          })
+        );
+        fillMesh.position.y = 0.004;
+        badgeGroup.add(fillMesh);
+
         const tri = createFilledTriangle(0.062, s.col, 0.95);
         tri.position.y = 0.012;
         badgeGroup.add(tri);
         root.add(badgeGroup);
       }
 
-      // Solid flowing curve from MID_Y down to BOT_Y dock
       const curvePositions = new Float32Array((CURVE_POINTS + 1) * 3);
       const curveGeo = new THREE.BufferGeometry();
       curveGeo.setAttribute(
@@ -306,7 +318,7 @@ export function HeroDiagram3D() {
         new THREE.LineBasicMaterial({
           color: 0xd4d4d8,
           transparent: true,
-          opacity: s.badge ? 0.62 : 0.36,
+          opacity: s.badge ? 0.56 : 0.32,
         })
       );
       root.add(curveLine);
@@ -319,9 +331,10 @@ export function HeroDiagram3D() {
         freqX: s.fx,
         freqZ: s.fz,
         phase: s.ph,
-        dockX: dockPositions[s.dock],
-        dockZ: D / 2 - 0.36,
-        loopBias: s.loop,
+        dockX: dockXs[s.dock],
+        dockZ,
+        curlX: s.cx,
+        curlZ: s.cz,
         hasBadge: s.badge,
         topTri,
         vLine,
@@ -333,12 +346,12 @@ export function HeroDiagram3D() {
     });
 
     let targetRotX = 0;
-    let targetRotY = -0.14;
+    let targetRotY = 0;
     const onPointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      targetRotY = -0.14 + nx * 0.14;
+      targetRotY = nx * 0.12;
       targetRotX = ny * 0.06;
     };
     window.addEventListener("pointermove", onPointerMove);
@@ -346,7 +359,7 @@ export function HeroDiagram3D() {
     const onResize = () => {
       if (!container) return;
       const w = container.clientWidth || 720;
-      const h = container.clientHeight || 660;
+      const h = container.clientHeight || 670;
       const asp = w / h;
       camera.left = (-frustum * asp) / 2;
       camera.right = (frustum * asp) / 2;
@@ -360,28 +373,29 @@ export function HeroDiagram3D() {
     let rafId = 0;
     const clock = new THREE.Clock();
 
-    const p0 = new THREE.Vector3();
-    const p1 = new THREE.Vector3();
-    const p2 = new THREE.Vector3();
-    const p3 = new THREE.Vector3();
-    const tmp = new THREE.Vector3();
+    // 5-waypoint Catmull-Rom curve produces crisp vertical drop followed by graceful bottom S-loop
+    const cp0 = new THREE.Vector3();
+    const cp1 = new THREE.Vector3();
+    const cp2 = new THREE.Vector3();
+    const cp3 = new THREE.Vector3();
+    const cp4 = new THREE.Vector3();
+    const spline = new THREE.CatmullRomCurve3([cp0, cp1, cp2, cp3, cp4]);
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
 
-      root.rotation.y +=
-        (targetRotY + Math.sin(t * 0.32) * 0.025 - root.rotation.y) * 0.05;
+      root.rotation.y += (targetRotY + Math.sin(t * 0.3) * 0.02 - root.rotation.y) * 0.05;
       root.rotation.x += (targetRotX - root.rotation.x) * 0.05;
 
       for (const n of nodes) {
         const x = Math.max(
-          -W / 2 + 0.34,
-          Math.min(W / 2 - 0.34, n.baseX + Math.sin(t * n.freqX + n.phase) * n.ampX)
+          -W / 2 + 0.36,
+          Math.min(W / 2 - 0.36, n.baseX + Math.sin(t * n.freqX + n.phase) * n.ampX)
         );
         const z = Math.max(
-          -D / 2 + 0.32,
-          Math.min(D / 2 - 0.32, n.baseZ + Math.cos(t * n.freqZ + n.phase * 1.3) * n.ampZ)
+          -D / 2 + 0.34,
+          Math.min(D / 2 - 0.34, n.baseZ + Math.cos(t * n.freqZ + n.phase * 1.25) * n.ampZ)
         );
 
         n.topTri.position.set(x, TOP_Y + 0.004, z);
@@ -389,7 +403,7 @@ export function HeroDiagram3D() {
           n.badgeGroup.position.set(x, MID_Y, z);
         }
 
-        // Update vertical dashed line (TOP_Y -> MID_Y)
+        // Upper vertical dashed drop (TOP_Y -> MID_Y)
         const vCount = n.vPositions.length / 3;
         for (let i = 0; i < vCount; i++) {
           const frac = i / (vCount - 1);
@@ -400,29 +414,27 @@ export function HeroDiagram3D() {
         n.vLine.geometry.attributes.position.needsUpdate = true;
         n.vLine.computeLineDistances();
 
-        // Update lower flowing Cubic Bezier curve (MID_Y -> BOT_Y dock)
-        // Drops vertically out of MID_Y, arcs sideways/loops gently near BOT_Y, lands at dock
-        p0.set(x, MID_Y, z);
-        p1.set(x, MID_Y - 1.15, z);
-        p2.set(
-          n.dockX + n.loopBias + Math.sin(t * 0.5 + n.phase) * 0.14,
-          BOT_Y + 0.12,
-          n.dockZ - 0.65 - Math.abs(n.loopBias) * 0.9
+        // Lower curve: vertical drop from MID_Y down to near BOT_Y, then sweeping loop on BOT_Y to dock
+        const driftLoop = Math.sin(t * 0.45 + n.phase) * 0.12;
+        cp0.set(x, MID_Y, z);
+        cp1.set(x, BOT_Y + 0.62, z);
+        cp2.set(
+          x + n.curlX + driftLoop,
+          BOT_Y + 0.04,
+          Math.min(D / 2 - 0.42, z + 0.12)
         );
-        p3.set(n.dockX, BOT_Y + 0.005, n.dockZ);
+        cp3.set(
+          n.dockX - n.curlX * 0.55,
+          BOT_Y + 0.01,
+          n.dockZ + n.curlZ
+        );
+        cp4.set(n.dockX, BOT_Y + 0.003, n.dockZ);
 
+        const pts = spline.getPoints(CURVE_POINTS);
         for (let i = 0; i <= CURVE_POINTS; i++) {
-          const u = i / CURVE_POINTS;
-          const inv = 1 - u;
-          tmp
-            .set(0, 0, 0)
-            .addScaledVector(p0, inv * inv * inv)
-            .addScaledVector(p1, 3 * inv * inv * u)
-            .addScaledVector(p2, 3 * inv * u * u)
-            .addScaledVector(p3, u * u * u);
-          n.curvePositions[i * 3] = tmp.x;
-          n.curvePositions[i * 3 + 1] = tmp.y;
-          n.curvePositions[i * 3 + 2] = tmp.z;
+          n.curvePositions[i * 3] = pts[i].x;
+          n.curvePositions[i * 3 + 1] = pts[i].y;
+          n.curvePositions[i * 3 + 2] = pts[i].z;
         }
         n.curveLine.geometry.attributes.position.needsUpdate = true;
       }
