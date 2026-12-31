@@ -1,1021 +1,1305 @@
 import { NAVIGATION_DATA } from "@/components/navigation/navigation-data";
+import type { HeroVariantKind, HeroConfig } from "@/components/page-builder/HeroVariants";
+import type {
+  ModularPageConfig,
+  PageSectionBlock,
+} from "@/components/page-builder/ModularPageRenderer";
 
-export type PageTemplateKind = "template-a" | "template-b" | "template-c";
+type SectionKind = PageSectionBlock["kind"];
 
-export interface TemplateACard {
-  eyebrow: string;
-  title: string;
-  description: string;
-  linkLabel?: string;
-  href?: string;
-}
-
-export interface TemplateAGroup {
-  id: string;
-  anchorLabel: string;
-  title: string;
-  description: string;
-  ctaLabel?: string;
-  cards: TemplateACard[];
-}
-
-export interface TemplateAContent {
-  template: "template-a";
-  eyebrow: string;
-  heroTitle: string;
-  heroSubtitle: string;
-  heroCtaLabel: string;
-  heroPillars: { title: string; description: string }[];
-  catalogGroups: TemplateAGroup[];
-  formHeading: string;
-  formDescription: string;
-}
-
-export interface TemplateBFeatureRow {
-  title: string;
-  summary: string;
-  bulletGroups: { heading: string; items: string[] }[];
-}
-
-export interface TemplateBEnvironmentRow {
-  monoTag: string;
-  title: string;
-  summary: string;
-  specs: string[];
-  stackNote: string;
-}
-
-export interface TemplateBContent {
-  template: "template-b";
-  eyebrow: string;
-  heroTitle: string;
-  heroSubtitle: string;
-  heroCtaLabel: string;
+interface RouteRecipe {
+  href: string;
+  navbarTheme: "dark" | "light";
+  heroVariant: HeroVariantKind;
+  accentHex: string;
   heroImage?: string;
-  taupeHeading: string;
-  taupeCards: { title: string; description: string }[];
-  featureSectionHeading: string;
-  featureRows: TemplateBFeatureRow[];
-  metricsHeading: string;
-  metrics: { value: string; label: string }[];
-  environmentsHeading: string;
-  environmentRows: TemplateBEnvironmentRow[];
-  bottomCtaTitle: string;
-  bottomCtaLabel: string;
-}
-
-export interface TemplateCContent {
-  template: "template-c";
   eyebrow: string;
-  heroTitle: string;
-  heroSubtitle: string;
-  heroCtaLabel: string;
-  heroImage?: string;
-  stackBadges: string[];
-  overviewHeading: string;
-  overviewSubtitle: string;
-  overviewItems: { title: string; description: string }[];
-  architectureHeading: string;
-  architectureSubtitle: string;
-  architectureSteps: { title: string; description: string }[];
-  principleStatement: string;
-  principleAuthor: string;
-  principleRole: string;
-  walkthroughHeading: string;
-  walkthroughs: {
-    tag: string;
-    title: string;
-    stages: { label: string; detail: string }[];
-    traceOutput: string;
-  }[];
-  relatedCards: {
-    badge: string;
-    systemPair: string;
-    category: string;
-    title: string;
-    href: string;
-  }[];
-  bottomCtaTitle: string;
-  bottomCtaLabel: string;
-}
-
-export type SubpageConfig =
-  | TemplateAContent
-  | TemplateBContent
-  | TemplateCContent;
-
-interface RouteOverride {
-  template: PageTemplateKind;
-  eyebrow: string;
-  heroTitle: string;
-  heroSubtitle: string;
-  primaryCta: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
   domainNoun: string;
-  workflowFocus: string;
-  capabilities: [string, string, string];
   stack: string[];
-  metrics: [{ value: string; label: string }, { value: string; label: string }, { value: string; label: string }];
+  pillars: [string, string, string];
+  metrics: [
+    { value: string; label: string },
+    { value: string; label: string },
+    { value: string; label: string }
+  ];
+  sectionSequence: SectionKind[];
 }
 
-const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
-  // ── SERVICES: AI AGENTS & SYSTEMS ──────────────────────────────────────
-  "/services/custom-ai-agents": {
-    template: "template-b",
+/**
+ * Every single one of the 42 navbar routes uses a deliberately different
+ * Hero architecture + Accent palette + Sequence of domain-relevant sections
+ * and interactive widgets so no two sibling routes feel identical.
+ */
+const ROUTE_RECIPES: RouteRecipe[] = [
+  // ── SERVICES: AI AGENTS & SYSTEMS (4 distinct architectures) ────────────
+  {
+    href: "/services/custom-ai-agents",
+    navbarTheme: "dark",
+    heroVariant: "centered-terminal",
+    accentHex: "#60A5FA",
     eyebrow: "Services · AI Agents & Systems",
-    heroTitle: "Custom AI Agents. Built for Real Workflows.",
-    heroSubtitle:
-      "Production-grade autonomous agents engineered to plan, invoke typed APIs, verify outputs, and resolve multi-step operational work.",
-    primaryCta: "Scope Custom Agent",
-    domainNoun: "agentic workflow orchestration",
-    workflowFocus: "deterministic tool-calling, state recovery, and human escalation",
-    capabilities: [
-      "Goal-driven planning loops with strict JSON schema tool contracts",
-      "Isolated execution sandboxes for SQL, CRM, ERP, and webhook actions",
-      "Full trace observability with token cost, latency, and approval gates",
+    title: "Custom AI Agents Built for Production Control.",
+    subtitle:
+      "Autonomous tool-calling agents engineered around strict TypeScript/Python contracts, isolated sandboxes, and real-time step verification.",
+    ctaLabel: "Scope Custom Agent",
+    domainNoun: "autonomous agent execution",
+    stack: ["TypeScript", "Python", "Tool Schemas", "Postgres", "OpenTelemetry"],
+    pillars: [
+      "Deterministic JSON tool contracts with strict runtime validation",
+      "Isolated execution wrappers protecting CRM, ERP, and billing APIs",
+      "Full trace visibility across planning steps, latency, and escalations",
     ],
-    stack: ["TypeScript", "Python", "Tool Calling", "Postgres", "OpenTelemetry"],
     metrics: [
       { value: "100%", label: "Schema-Validated Tool Calls" },
-      { value: "<200ms", label: "Orchestration Routing Overhead" },
-      { value: "24/7", label: "Audited Autonomous Execution" },
+      { value: "<200ms", label: "Routing & Guardrail Latency" },
+      { value: "24/7", label: "Audited Autonomous Runs" },
+    ],
+    sectionSequence: [
+      "interactive-pipeline",
+      "split-comparison",
+      "metrics-banner",
+      "accordion-specs",
+      "motion-cta",
     ],
   },
-  "/services/multi-agent-systems": {
-    template: "template-b",
+  {
+    href: "/services/multi-agent-systems",
+    navbarTheme: "light",
+    heroVariant: "rounded-photo-bleed",
+    accentHex: "#A38F7A",
+    heroImage: "/images/page-hero-night.jpg",
     eyebrow: "Services · AI Agents & Systems",
-    heroTitle: "Multi-Agent Systems for Complex Operations.",
-    heroSubtitle:
-      "Coordinated specialist agents collaborating across research, verification, data mutation, and quality gates with shared memory.",
-    primaryCta: "Design Multi-Agent System",
-    domainNoun: "multi-agent coordination",
-    workflowFocus: "supervisor routing, bounded handoffs, and state persistence",
-    capabilities: [
-      "Supervisor and specialist agent topologies with explicit delegation contracts",
-      "Shared stateful scratchpads and conflict detection across concurrent tasks",
-      "Automated evaluator agents that verify formatting and policy compliance",
+    title: "Coordinated Multi-Agent Topologies.",
+    subtitle:
+      "Specialist planner, retriever, executor, and verifier agents collaborating through typed handoffs and persistent shared memory.",
+    ctaLabel: "Design Agent Topology",
+    domainNoun: "multi-agent orchestration",
+    stack: ["State Machines", "Redis / Postgres", "MCP Connectors", "Next.js"],
+    pillars: [
+      "Bounded supervisor-worker delegation preventing runaway agent loops",
+      "Shared stateful scratchpads and conflict checks across parallel tasks",
+      "Dedicated verifier agents auditing outputs prior to external writes",
     ],
-    stack: ["Graph State Machines", "Redis / Postgres", "MCP Tools", "Next.js"],
     metrics: [
-      { value: "Multi-Step", label: "Bounded Agent Handoffs" },
-      { value: "Zero", label: "Silent Failure Swallowing" },
-      { value: "Full", label: "Replayable Step Traces" },
+      { value: "Bounded", label: "Supervisor Loop Depth" },
+      { value: "Parallel", label: "Specialist Task Execution" },
+      { value: "Replayable", label: "State Transitions" },
+    ],
+    sectionSequence: [
+      "taupe-cards",
+      "architecture-loop",
+      "alternating-showcase",
+      "bento-capabilities",
+      "inline-form",
     ],
   },
-  "/services/agentic-ai-solutions": {
-    template: "template-a",
+  {
+    href: "/services/agentic-ai-solutions",
+    navbarTheme: "dark",
+    heroVariant: "split-3d-circuit",
+    accentHex: "#8BA2B7",
     eyebrow: "Services · AI Agents & Systems",
-    heroTitle: "Agentic AI Systems. Ready for Enterprise.",
-    heroSubtitle:
+    title: "Agentic AI Systems. Ready for Enterprise.",
+    subtitle:
       "Modular agent architectures designed for real business bottlenecks—engineered with permissions, guardrails, and clean API integration.",
-    primaryCta: "Explore Agentic Modules",
-    domainNoun: "agentic capability suites",
-    workflowFocus: "end-to-end process ownership across internal tools",
-    capabilities: [
+    ctaLabel: "Explore Agentic Modules",
+    domainNoun: "agentic enterprise automation",
+    stack: ["REST & GraphQL", "Webhook Workers", "Typed Outputs", "RBAC"],
+    pillars: [
       "Event-driven intake triage and contextual decision routing",
-      "Cross-system reconciliation across billing, support, and operations tools",
-      "Human-in-the-loop review queues for high-impact mutations",
+      "Cross-system reconciliation across billing, support, and ops tools",
+      "Human-in-the-loop review queues for high-impact state writes",
     ],
-    stack: ["REST & GraphQL", "Webhook Workers", "Structured Outputs", "RBAC"],
     metrics: [
       { value: "Typed", label: "Action Contracts" },
       { value: "Scoped", label: "Role Permissions" },
       { value: "Live", label: "Audit Telemetry" },
     ],
-  },
-  "/services/ai-assistants": {
-    template: "template-c",
-    eyebrow: "Services · AI Agents & Systems",
-    heroTitle: "Enterprise AI Assistants Engine",
-    heroSubtitle:
-      "Role-aware operational assistants embedded directly inside your internal portals, CRM workflows, and engineering tooling.",
-    primaryCta: "Book Architecture Demo",
-    domainNoun: "enterprise assistant runtime",
-    workflowFocus: "secure action execution grounded in company systems",
-    capabilities: [
-      "Unified conversational interface wired to live company databases",
-      "Citation-backed answers with source deep-links and access enforcement",
-      "One-click draft approvals and background task execution",
+    sectionSequence: [
+      "sticky-catalog",
+      "walkthrough-stage",
+      "statement-card",
+      "inline-form",
     ],
-    stack: ["Next.js", "Streaming SSE", "pgvector", "OAuth / RBAC", "Webhooks"],
+  },
+  {
+    href: "/services/ai-assistants",
+    navbarTheme: "dark",
+    heroVariant: "interactive-split-canvas",
+    accentHex: "#7DD3FC",
+    eyebrow: "Services · AI Agents & Systems",
+    title: "Operational AI Assistants Embedded in Your Stack.",
+    subtitle:
+      "Role-aware assistants wired directly into internal portals, CRMs, and operations consoles with instant citation grounding.",
+    ctaLabel: "Try Live Walkthrough",
+    domainNoun: "embedded operational assistants",
+    stack: ["Next.js", "Streaming SSE", "pgvector", "OAuth RBAC", "Webhooks"],
+    pillars: [
+      "Unified conversational interface wired to live company databases",
+      "Citation-backed answers with source deep-links and ACL filtering",
+      "One-click draft approvals and background action triggers",
+    ],
     metrics: [
-      { value: "Role-Scoped", label: "Access Control" },
+      { value: "Role-Scoped", label: "Data Permissions" },
       { value: "Cited", label: "Source Verification" },
-      { value: "Modular", label: "Provider Routing" },
+      { value: "Real-Time", label: "Streaming Responses" },
+    ],
+    sectionSequence: [
+      "bento-capabilities",
+      "interactive-chat-preview",
+      "timeline-roadmap",
+      "related-cards",
+      "motion-cta",
     ],
   },
 
-  // ── SERVICES: AI AUTOMATION ─────────────────────────────────────────────
-  "/services/business-process-automation": {
-    template: "template-c",
+  // ── SERVICES: AI AUTOMATION (3 distinct architectures) ──────────────────
+  {
+    href: "/services/business-process-automation",
+    navbarTheme: "light",
+    heroVariant: "editorial-asymmetric",
+    accentHex: "#3D5A52",
     eyebrow: "Services · AI Automation",
-    heroTitle: "Business Process Automation Engine",
-    heroSubtitle:
-      "Replace brittle manual handoffs with resilient AI pipelines that classify inputs, extract structured records, and update downstream software.",
-    primaryCta: "Book Process Audit",
+    title: "Resilient Business Process Automation.",
+    subtitle:
+      "Replace fragile manual handoffs with observable AI pipelines that classify requests, validate structured payloads, and sync downstream ERPs.",
+    ctaLabel: "Scope Process Automation",
     domainNoun: "end-to-end process automation",
-    workflowFocus: "structured intake, validation rules, and ERP/CRM sync",
-    capabilities: [
-      "Automated email, form, and webhook ingestion with schema validation",
-      "Exception queues for low-confidence edge cases instead of silent errors",
+    stack: ["Durable Queues", "Python / Node", "PostgreSQL", "Webhook Sync"],
+    pillars: [
+      "Automated email, form, and webhook ingestion with typed validation",
+      "Human exception queues instead of silent automation failures",
       "Idempotent synchronization into accounting, CRM, and fulfillment APIs",
     ],
-    stack: ["Event Queues", "Python / Node", "Postgres", "Webhook Connectors"],
     metrics: [
-      { value: "Idempotent", label: "Safe Retries" },
-      { value: "Audited", label: "Every State Change" },
-      { value: "24/7", label: "Continuous Processing" },
+      { value: "Idempotent", label: "Safe Retry Engine" },
+      { value: "Audited", label: "Every State Transition" },
+      { value: "Zero-Drop", label: "Dead-Letter Queues" },
+    ],
+    sectionSequence: [
+      "interactive-pipeline",
+      "alternating-showcase",
+      "accordion-specs",
+      "motion-cta",
     ],
   },
-  "/services/workflow-automation": {
-    template: "template-a",
+  {
+    href: "/services/workflow-automation",
+    navbarTheme: "dark",
+    heroVariant: "blueprint-grid",
+    accentHex: "#7DD3FC",
     eyebrow: "Services · AI Automation",
-    heroTitle: "Intelligent Workflow Automation. Engineered cleanly.",
-    heroSubtitle:
-      "Durable event-driven workflows combining deterministic business logic with specialized LLM reasoning steps.",
-    primaryCta: "Request Workflow Scope",
-    domainNoun: "durable workflow automation",
-    workflowFocus: "hybrid rules engines paired with LLM classification and extraction",
-    capabilities: [
-      "Trigger-to-action orchestration across Slack, email, sheets, and databases",
-      "Deterministic validation gates between AI reasoning and external API calls",
-      "Dead-letter recovery and operator alerting on upstream outages",
+    title: "Durable Event-Driven Workflow Automation.",
+    subtitle:
+      "Combine deterministic business rules with specialized LLM classification, extraction, and routing inside traceable queues.",
+    ctaLabel: "Architect Your Workflows",
+    domainNoun: "workflow orchestration",
+    stack: ["Event Queues", "Webhook Bridges", "TypeScript", "Zod Schemas"],
+    pillars: [
+      "Trigger-to-action orchestration across messaging, sheets, and databases",
+      "Deterministic validation gates between AI inference and API writes",
+      "Automatic circuit breakers and alerting during upstream API outages",
     ],
-    stack: ["Queues", "REST Webhooks", "TypeScript", "Structured JSON"],
     metrics: [
       { value: "Hybrid", label: "Rules + AI Routing" },
-      { value: "Observable", label: "Step-by-Step Logs" },
-      { value: "Modular", label: "Zero Vendor Lock-in" },
+      { value: "Observable", label: "Step Tracing" },
+      { value: "Modular", label: "Queue Workers" },
+    ],
+    sectionSequence: [
+      "split-comparison",
+      "sticky-catalog",
+      "metrics-banner",
+      "inline-form",
     ],
   },
-  "/services/intelligent-process-automation": {
-    template: "template-b",
+  {
+    href: "/services/intelligent-process-automation",
+    navbarTheme: "light",
+    heroVariant: "tactical-topography",
+    accentHex: "#8299AE",
+    heroImage: "/images/page-telemetry.jpg",
     eyebrow: "Services · AI Automation",
-    heroTitle: "Intelligent Process Automation at Scale.",
-    heroSubtitle:
-      "Go beyond fixed RPA scripts with context-aware automation that handles unstructured documents, judgment calls, and exception recovery.",
-    primaryCta: "Plan Automation Build",
-    domainNoun: "intelligent operations pipelines",
-    workflowFocus: "unstructured input understanding mapped to deterministic execution",
-    capabilities: [
-      "Unstructured PDF, email, and ticket normalization into clean relational rows",
-      "Confidence thresholds with instant routing to human reviewers",
+    title: "Intelligent Process Automation Engine",
+    subtitle:
+      "Move beyond brittle UI macros with context-aware pipelines handling unstructured attachments, policy logic, and verification.",
+    ctaLabel: "Book IPA Assessment",
+    domainNoun: "intelligent process pipelines",
+    stack: ["Layout OCR", "LLM Extraction", "SQL Pipelines", "Audit Logs"],
+    pillars: [
+      "Unstructured PDF, email, and ticket normalization into clean tables",
+      "Confidence thresholds with instant routing to human approvers",
       "Closed-loop execution metrics for cycle time and error reduction",
     ],
-    stack: ["Document Parsers", "LLM Extraction", "SQL Pipelines", "Audit Logs"],
     metrics: [
-      { value: "Zero-RPA", label: "Fragility" },
-      { value: "Confidence", label: "Gated Escalation" },
-      { value: "API-First", label: "System Writes" },
+      { value: "Zero-RPA", label: "UI Brittleness" },
+      { value: "Gated", label: "Confidence Routing" },
+      { value: "API-First", label: "Direct Sync" },
+    ],
+    sectionSequence: [
+      "architecture-loop",
+      "walkthrough-stage",
+      "statement-card",
+      "bento-capabilities",
+      "motion-cta",
     ],
   },
 
-  // ── SERVICES: RAG & KNOWLEDGE SYSTEMS ───────────────────────────────────
-  "/services/retrieval-augmented-generation": {
-    template: "template-c",
+  // ── SERVICES: RAG & KNOWLEDGE SYSTEMS (4 distinct architectures) ──────────
+  {
+    href: "/services/retrieval-augmented-generation",
+    navbarTheme: "light",
+    heroVariant: "tactical-topography",
+    accentHex: "#8299AE",
+    heroImage: "/images/page-telemetry.jpg",
     eyebrow: "Services · RAG & Knowledge Systems",
-    heroTitle: "Production RAG & Knowledge Engine",
-    heroSubtitle:
+    title: "Production RAG & Knowledge Engine",
+    subtitle:
       "Accurate, citation-grounded retrieval systems over internal documentation, policies, catalogs, and technical repositories.",
-    primaryCta: "Book RAG Review",
+    ctaLabel: "Book RAG Review",
     domainNoun: "retrieval-augmented generation",
-    workflowFocus: "hybrid vector + keyword search, reranking, and strict grounding",
-    capabilities: [
-      "Layout-aware document chunking preserving tables, headings, and clauses",
-      "Hybrid BM25 + dense vector retrieval with cross-encoder reranking",
-      "Inline citation verification so every answer links back to source passages",
+    stack: ["pgvector", "Hybrid BM25", "Rerankers", "ACL Filters", "Eval Harness"],
+    pillars: [
+      "Layout-aware chunking preserving tables, clauses, and hierarchy",
+      "Hybrid lexical + vector retrieval fused with cross-encoder reranking",
+      "Inline citation verification so every claim links to source passages",
     ],
-    stack: ["pgvector", "Hybrid BM25", "Rerankers", "ACL Filtering", "Eval Harness"],
     metrics: [
       { value: "100%", label: "Passage Citations" },
-      { value: "ACL-First", label: "Document Permissions" },
-      { value: "Hybrid", label: "Lexical + Vector" },
+      { value: "ACL-First", label: "Permission Filtering" },
+      { value: "Hybrid", label: "BM25 + Dense Search" },
+    ],
+    sectionSequence: [
+      "interactive-rag-sandbox",
+      "architecture-loop",
+      "statement-card",
+      "walkthrough-stage",
+      "related-cards",
+      "motion-cta",
     ],
   },
-  "/services/enterprise-knowledge-assistants": {
-    template: "template-b",
+  {
+    href: "/services/enterprise-knowledge-assistants",
+    navbarTheme: "light",
+    heroVariant: "bento-grid-mosaic",
+    accentHex: "#1E293B",
+    heroImage: "/images/page-collab-1.jpg",
     eyebrow: "Services · RAG & Knowledge Systems",
-    heroTitle: "Enterprise Knowledge Assistants.",
-    heroSubtitle:
-      "Turn scattered SOPs, engineering docs, contracts, and wikis into a fast, permission-aware institutional memory.",
-    primaryCta: "Scope Knowledge Assistant",
-    domainNoun: "institutional knowledge retrieval",
-    workflowFocus: "cross-repository indexing with live incremental sync",
-    capabilities: [
-      "Automated connectors for Notion, Confluence, Google Drive, and Git repos",
-      "Document-level permission mirroring respecting team roles",
-      "Freshness tracking so superseded policies never leak into answers",
+    title: "Permission-Safe Institutional Memory.",
+    subtitle:
+      "Unify scattered SOPs, engineering specs, contracts, and help centers into one instant knowledge assistant respecting team ACLs.",
+    ctaLabel: "Scope Knowledge Hub",
+    domainNoun: "enterprise knowledge search",
+    stack: ["Incremental Sync", "Vector Index", "RBAC Mirroring", "Next.js UI"],
+    pillars: [
+      "Automated connectors for Notion, Drive, Confluence, and Git",
+      "Document-level access control enforcement per user identity",
+      "Freshness tracking so deprecated policies never surface in answers",
     ],
-    stack: ["Incremental Sync", "Vector DB", "RBAC Filters", "Next.js UI"],
     metrics: [
-      { value: "Real-Time", label: "Index Syncing" },
-      { value: "Role-Safe", label: "Query Isolation" },
-      { value: "Verified", label: "Source Snippets" },
+      { value: "Real-Time", label: "Index Refresh" },
+      { value: "Role-Safe", label: "Query Scoping" },
+      { value: "Verified", label: "Inline Snippets" },
+    ],
+    sectionSequence: [
+      "taupe-cards",
+      "interactive-rag-sandbox",
+      "split-comparison",
+      "accordion-specs",
+      "inline-form",
     ],
   },
-  "/services/semantic-hybrid-search": {
-    template: "template-a",
+  {
+    href: "/services/semantic-hybrid-search",
+    navbarTheme: "dark",
+    heroVariant: "centered-terminal",
+    accentHex: "#34D399",
     eyebrow: "Services · RAG & Knowledge Systems",
-    heroTitle: "Semantic & Hybrid Search Architecture.",
-    heroSubtitle:
-      "Search pipelines engineered to understand domain intent, exact SKUs, technical terminology, and structured metadata filters.",
-    primaryCta: "Design Search Pipeline",
+    title: "Precision Hybrid & Semantic Search.",
+    subtitle:
+      "Search pipelines built to resolve exact SKU codes, domain jargon, and broad natural-language intent in sub-150ms.",
+    ctaLabel: "Tune Search Pipeline",
     domainNoun: "hybrid search infrastructure",
-    workflowFocus: "combining lexical precision with semantic recall and faceted filters",
-    capabilities: [
-      "Reciprocal rank fusion combining exact keyword matches with embeddings",
-      "Metadata pre-filtering for tenant, date range, status, and category",
-      "Query expansion and evaluation harnesses for precision/recall tuning",
+    stack: ["pgvector / Qdrant", "FTS / BM25", "Reranking", "Facet Filters"],
+    pillars: [
+      "Reciprocal rank fusion combining exact token hits with semantic embeddings",
+      "Pre-filtered SQL metadata predicates for tenant, region, and status",
+      "Automated recall@K evaluation harnesses before index rollout",
     ],
-    stack: ["pgvector / Qdrant", "FTS / BM25", "Cross-Encoder", "Faceted Filters"],
     metrics: [
-      { value: "Sub-150ms", label: "Retrieval Target" },
-      { value: "Hybrid", label: "Dense + Sparse" },
-      { value: "Evaluated", label: "Recall Metrics" },
+      { value: "<150ms", label: "Query Latency Target" },
+      { value: "Hybrid", label: "Lexical + Vector" },
+      { value: "Evaluated", label: "Recall Benchmarks" },
+    ],
+    sectionSequence: [
+      "interactive-rag-sandbox",
+      "bento-capabilities",
+      "timeline-roadmap",
+      "motion-cta",
     ],
   },
-  "/services/document-intelligence": {
-    template: "template-c",
+  {
+    href: "/services/document-intelligence",
+    navbarTheme: "light",
+    heroVariant: "editorial-asymmetric",
+    accentHex: "#4F46E5",
     eyebrow: "Services · RAG & Knowledge Systems",
-    heroTitle: "Document Intelligence & Extraction",
-    heroSubtitle:
-      "Extract structured JSON records from complex invoices, compliance filings, clinical forms, and multi-page contracts with validation.",
-    primaryCta: "Test Document Pipeline",
-    domainNoun: "structured document parsing",
-    workflowFocus: "OCR, table reconstruction, schema validation, and line-item checks",
-    capabilities: [
-      "Multi-column PDF, table, and scanned attachment extraction",
-      "Cross-field math and business-rule checks before downstream sync",
-      "Side-by-side bounding-box verification UI for rapid exception review",
+    title: "Structured Document Extraction at Scale.",
+    subtitle:
+      "Extract typed JSON from complex invoices, regulatory filings, onboarding packets, and scanned multi-page contracts.",
+    ctaLabel: "Test Document Pipeline",
+    domainNoun: "document parsing & validation",
+    stack: ["Vision Models", "Table OCR", "Zod / Pydantic", "Review Workbench"],
+    pillars: [
+      "Multi-column PDF, nested table, and scanned attachment extraction",
+      "Cross-field arithmetic and business-rule checks before DB writes",
+      "Side-by-side confidence review queue for edge exceptions",
     ],
-    stack: ["Vision Models", "Layout OCR", "Zod / Pydantic", "Review Queue"],
     metrics: [
-      { value: "Typed", label: "JSON Outputs" },
-      { value: "Cross-Checked", label: "Validation Rules" },
+      { value: "Typed", label: "JSON Output" },
+      { value: "Cross-Checked", label: "Math & Rules" },
       { value: "Auditable", label: "Field Lineage" },
+    ],
+    sectionSequence: [
+      "interactive-pipeline",
+      "alternating-showcase",
+      "metrics-banner",
+      "accordion-specs",
+      "inline-form",
     ],
   },
 
-  // ── SERVICES: CUSTOM AI DEVELOPMENT & CHATBOTS & INTEGRATION ────────────
-  "/services/custom-ai-applications": {
-    template: "template-b",
+  // ── SERVICES: CUSTOM AI DEVELOPMENT (3 distinct architectures) ──────────
+  {
+    href: "/services/custom-ai-applications",
+    navbarTheme: "light",
+    heroVariant: "bento-grid-mosaic",
+    accentHex: "#0F172A",
+    heroImage: "/images/page-collab-2.jpg",
     eyebrow: "Services · Custom AI Development",
-    heroTitle: "Custom AI Software Engineered to Own.",
-    heroSubtitle:
-      "Full-stack AI applications tailored around your proprietary workflows, UI requirements, and infrastructure stack.",
-    primaryCta: "Start Custom Build",
-    domainNoun: "bespoke AI application engineering",
-    workflowFocus: "production web apps, background workers, and evaluation tooling",
-    capabilities: [
-      "Clean Next.js / TypeScript frontends paired with resilient Python or Node backends",
+    title: "Custom AI Software Engineered to Own.",
+    subtitle:
+      "Full-stack AI web platforms and background worker systems tailored cleanly around your proprietary workflows and cloud.",
+    ctaLabel: "Start Custom Build",
+    domainNoun: "custom AI product engineering",
+    stack: ["Next.js", "TypeScript", "Python / FastAPI", "PostgreSQL", "Vercel"],
+    pillars: [
+      "Clean App Router frontends paired with resilient Python or Node backends",
       "Streaming UI states, optimistic actions, and human review consoles",
-      "Full IP ownership, CI/CD pipelines, and comprehensive technical documentation",
+      "Complete Git repository ownership and CI/CD test pipelines",
     ],
-    stack: ["Next.js", "TypeScript", "Python / FastAPI", "Postgres", "Vercel / Cloud"],
     metrics: [
-      { value: "100%", label: "Code & IP Ownership" },
+      { value: "100%", label: "Client IP Ownership" },
       { value: "Streaming", label: "Responsive UX" },
-      { value: "Production", label: "CI/CD Hardened" },
+      { value: "Tested", label: "CI/CD Pipelines" },
+    ],
+    sectionSequence: [
+      "timeline-roadmap",
+      "bento-capabilities",
+      "alternating-showcase",
+      "statement-card",
+      "motion-cta",
     ],
   },
-  "/services/ai-powered-web-applications": {
-    template: "template-a",
+  {
+    href: "/services/ai-powered-web-applications",
+    navbarTheme: "dark",
+    heroVariant: "split-3d-circuit",
+    accentHex: "#8BA2B7",
     eyebrow: "Services · Custom AI Development",
-    heroTitle: "AI-Powered Web Applications.",
-    heroSubtitle:
-      "Interactive SaaS products and internal web portals where generative interfaces, live telemetry, and structured workflows work as one.",
-    primaryCta: "Scope Web Platform",
-    domainNoun: "generative web interfaces",
-    workflowFocus: "interactive canvases, copilot sidebars, and real-time API integration",
-    capabilities: [
+    title: "AI-Native Web Applications & Copilots.",
+    subtitle:
+      "Interactive SaaS products and internal web portals where generative interfaces, live telemetry, and structured workflows operate as one.",
+    ctaLabel: "Scope Web Platform",
+    domainNoun: "generative web platforms",
+    stack: ["React / Next.js", "Tailwind CSS", "Streaming SSE", "Relational DB"],
+    pillars: [
       "Generative UI components rendering structured cards, tables, and charts",
       "Low-latency streaming responses with resumable task state",
-      "Multi-tenant authentication, billing hooks, and usage metering",
+      "Multi-tenant workspace isolation, role permissions, and metering",
     ],
-    stack: ["React / Next.js", "Tailwind CSS", "Streaming SSE", "Relational DB"],
     metrics: [
-      { value: "Responsive", label: "App Router UX" },
+      { value: "App Router", label: "Modern Stack" },
       { value: "Multi-Tenant", label: "Clean Isolation" },
-      { value: "Metered", label: "Token Telemetry" },
+      { value: "Metered", label: "Usage Telemetry" },
+    ],
+    sectionSequence: [
+      "interactive-chat-preview",
+      "sticky-catalog",
+      "split-comparison",
+      "inline-form",
     ],
   },
-  "/services/backend-api-development": {
-    template: "template-c",
+  {
+    href: "/services/backend-api-development",
+    navbarTheme: "dark",
+    heroVariant: "blueprint-grid",
+    accentHex: "#A78BFA",
     eyebrow: "Services · Custom AI Development",
-    heroTitle: "AI Backend & API Architecture",
-    heroSubtitle:
-      "High-throughput APIs, background job queues, model routers, and telemetry services engineered for demanding production traffic.",
-    primaryCta: "Review Backend Specs",
-    domainNoun: "AI service backend infrastructure",
-    workflowFocus: "rate limiting, provider fallbacks, caching, and observability",
-    capabilities: [
-      "Multi-provider LLM gateways with automatic failover and cost tracking",
-      "Durable job queues for long-running document and agent pipelines",
-      "OpenAPI contracts, automated integration tests, and structured logging",
-    ],
+    title: "High-Throughput AI Backend & API Systems.",
+    subtitle:
+      "Resilient API gateways, durable job queues, multi-model routers, and observability pipelines built for demanding production loads.",
+    ctaLabel: "Review Backend Architecture",
+    domainNoun: "AI backend infrastructure",
     stack: ["FastAPI / Node", "Redis Queues", "Postgres", "Docker", "OpenAPI"],
+    pillars: [
+      "Multi-provider LLM gateways with automatic failover and cost tracking",
+      "Durable background workers for long-running agent and ingestion jobs",
+      "Typed OpenAPI specs, integration tests, and structured telemetry",
+    ],
     metrics: [
-      { value: "Multi-LLM", label: "Gateway Failover" },
-      { value: "Async", label: "Durable Queues" },
-      { value: "Strict", label: "API Contracts" },
+      { value: "Multi-LLM", label: "Failover Routing" },
+      { value: "Async", label: "Durable Workers" },
+      { value: "Typed", label: "OpenAPI Contracts" },
+    ],
+    sectionSequence: [
+      "interactive-pipeline",
+      "metrics-banner",
+      "architecture-loop",
+      "accordion-specs",
+      "motion-cta",
     ],
   },
-  "/services/customer-support-chatbots": {
-    template: "template-b",
+
+  // ── SERVICES: AI CHATBOTS & ASSISTANTS (3 distinct architectures) ───────
+  {
+    href: "/services/customer-support-chatbots",
+    navbarTheme: "dark",
+    heroVariant: "interactive-split-canvas",
+    accentHex: "#A38F7A",
     eyebrow: "Services · AI Chatbots & Assistants",
-    heroTitle: "Autonomous Support Systems That Resolve.",
-    heroSubtitle:
-      "Policy-grounded support assistants that authenticate users, inspect live order or account data, execute safe actions, and hand off seamlessly.",
-    primaryCta: "Build Support System",
-    domainNoun: "customer support resolution",
-    workflowFocus: "live API lookups, policy boundaries, and warm agent handoff",
-    capabilities: [
-      "Direct integration with ticketing queues, order APIs, and help centers",
-      "Strict hallucination guardrails preventing unauthorized commitments",
-      "Full context summary passed automatically on human escalation",
+    title: "Support Agents That Verify and Resolve.",
+    subtitle:
+      "Policy-grounded support systems wired into live order data, ticketing queues, and escalation handoffs—not canned FAQ trees.",
+    ctaLabel: "Build Support System",
+    domainNoun: "automated customer support",
+    stack: ["Helpdesk APIs", "Policy RAG", "Action Guards", "Web / Messaging"],
+    pillars: [
+      "Direct lookups against ticketing, shipping, and account state",
+      "Strict brand tone and refund/policy boundary enforcement",
+      "Full structured conversation summary passed on human handoff",
     ],
-    stack: ["Helpdesk APIs", "RAG Grounding", "Action Guards", "Web / Widget"],
     metrics: [
       { value: "Instant", label: "First Response" },
       { value: "Grounded", label: "Policy Checks" },
-      { value: "Seamless", label: "Human Handoff" },
+      { value: "Warm", label: "Human Escalation" },
+    ],
+    sectionSequence: [
+      "interactive-chat-preview",
+      "taupe-cards",
+      "split-comparison",
+      "metrics-banner",
+      "motion-cta",
     ],
   },
-  "/services/conversational-ai": {
-    template: "template-a",
+  {
+    href: "/services/conversational-ai",
+    navbarTheme: "light",
+    heroVariant: "rounded-photo-bleed",
+    accentHex: "#3B5B8C",
+    heroImage: "/images/page-collab-1.jpg",
     eyebrow: "Services · AI Chatbots & Assistants",
-    heroTitle: "Conversational AI Across Channels.",
-    heroSubtitle:
-      "Context-retaining dialogue systems deployed cleanly across web portals, messaging channels, and voice-adjacent operational flows.",
-    primaryCta: "Explore Channels",
-    domainNoun: "multi-channel conversational workflows",
-    workflowFocus: "slot filling, clarification loops, and transactional execution",
-    capabilities: [
+    title: "Stateful Conversational AI Across Channels.",
+    subtitle:
+      "Context-retaining dialogue systems deployed across web portals, messaging channels, and operational workflows with slot verification.",
+    ctaLabel: "Explore Channel Flows",
+    domainNoun: "multi-channel conversational flows",
+    stack: ["State Machines", "Messaging Webhooks", "Typed Intents", "Memory"],
+    pillars: [
       "Multi-turn state tracking across web chat, WhatsApp, and internal tools",
-      "Clarifying question flows instead of guessing missing parameters",
+      "Targeted clarification loops instead of guessing missing parameters",
       "Real-time webhook triggers for booking, quoting, and status updates",
     ],
-    stack: ["State Machines", "Messaging APIs", "Typed Intents", "Memory Store"],
     metrics: [
       { value: "Stateful", label: "Multi-Turn Memory" },
       { value: "Omnichannel", label: "Unified Core" },
-      { value: "Verified", label: "Slot Validation" },
+      { value: "Verified", label: "Slot Checks" },
+    ],
+    sectionSequence: [
+      "interactive-chat-preview",
+      "alternating-showcase",
+      "bento-capabilities",
+      "inline-form",
     ],
   },
-  "/services/internal-ai-assistants": {
-    template: "template-c",
+  {
+    href: "/services/internal-ai-assistants",
+    navbarTheme: "light",
+    heroVariant: "editorial-asymmetric",
+    accentHex: "#1E3A5F",
     eyebrow: "Services · AI Chatbots & Assistants",
-    heroTitle: "Internal Copilots for Every Team",
-    heroSubtitle:
-      "Empower sales, operations, finance, and engineering teams with a single secure interface to query internal tools and trigger workflows.",
-    primaryCta: "Demo Internal Copilot",
-    domainNoun: "internal employee copilots",
-    workflowFocus: "unified search and action execution across enterprise SaaS tools",
-    capabilities: [
-      "Read and write connectors respecting user OAuth scopes and permissions",
-      "Department-specific skills for operations, legal review, and reporting",
-      "Prompt governance and centralized cost/usage visibility",
+    title: "Secure Internal Copilots for Every Team.",
+    subtitle:
+      "Give operations, finance, sales, and engineering one governed workspace to query records, synthesize briefs, and trigger workflows.",
+    ctaLabel: "Plan Internal Copilot",
+    domainNoun: "internal team copilots",
+    stack: ["Slack / Web UI", "SSO / RBAC", "SQL Read-Only", "MCP Tools"],
+    pillars: [
+      "Read and write connectors strictly honoring employee OAuth scopes",
+      "Department workflows for ops triage, contract review, and reporting",
+      "Centralized token governance, cost telemetry, and audit logs",
     ],
-    stack: ["Slack / Web", "SSO / RBAC", "SQL Read-Only", "MCP Integrations"],
     metrics: [
-      { value: "Zero-Leak", label: "Permission Respect" },
+      { value: "Zero-Leak", label: "ACL Enforcement" },
       { value: "Governed", label: "Model Routing" },
-      { value: "Actionable", label: "Tool Execution" },
+      { value: "Actionable", label: "Tool Connectors" },
+    ],
+    sectionSequence: [
+      "architecture-loop",
+      "walkthrough-stage",
+      "accordion-specs",
+      "motion-cta",
     ],
   },
-  "/services/llm-integration": {
-    template: "template-a",
+
+  // ── SERVICES: AI INTEGRATION (3 distinct architectures) ─────────────────
+  {
+    href: "/services/llm-integration",
+    navbarTheme: "dark",
+    heroVariant: "centered-terminal",
+    accentHex: "#F59E0B",
     eyebrow: "Services · AI Integration",
-    heroTitle: "Seamless LLM Integration Into Production.",
-    heroSubtitle:
-      "Add reliable foundation model capabilities to existing software with unified SDK abstractions, caching, evaluation suites, and fallback routing.",
-    primaryCta: "Integrate LLMs Cleanly",
-    domainNoun: "model orchestration & routing",
-    workflowFocus: "provider abstraction, prompt versioning, and regression evals",
-    capabilities: [
-      "Unified gateway across frontier commercial and open-weight models",
-      "Versioned prompts paired with automated CI evaluation datasets",
-      "Semantic caching and token-budget controls per tenant or feature",
+    title: "Production LLM Gateway & SDK Integration.",
+    subtitle:
+      "Embed commercial and open-weight foundation models into existing applications with unified routing, caching, and CI evaluations.",
+    ctaLabel: "Integrate LLMs Cleanly",
+    domainNoun: "LLM routing & reliability",
+    stack: ["AI Gateway", "Multi-Provider SDK", "Eval Suite", "Telemetry"],
+    pillars: [
+      "Unified SDK layer supporting seamless fallback across providers",
+      "Prompt version control tied to automated CI regression evals",
+      "Semantic caching and per-tenant token budget enforcement",
     ],
-    stack: ["AI Gateway", "OpenAI / Anthropic / Gemini", "Eval Harness", "Telemetry"],
     metrics: [
-      { value: "Multi-Provider", label: "Zero Lock-In" },
+      { value: "Multi-Model", label: "Failover Gateway" },
       { value: "CI-Gated", label: "Prompt Evals" },
-      { value: "Metered", label: "Cost Controls" },
+      { value: "Metered", label: "Budget Controls" },
+    ],
+    sectionSequence: [
+      "split-comparison",
+      "bento-capabilities",
+      "sticky-catalog",
+      "inline-form",
     ],
   },
-  "/services/third-party-api-integration": {
-    template: "template-c",
+  {
+    href: "/services/third-party-api-integration",
+    navbarTheme: "dark",
+    heroVariant: "blueprint-grid",
+    accentHex: "#38BDF8",
     eyebrow: "Services · AI Integration",
-    heroTitle: "Third-Party API & Tool Orchestration",
-    heroSubtitle:
-      "Connect AI agents safely to CRMs, ERPs, payment gateways, and legacy REST/SOAP APIs with retries, rate-limit handling, and schema wrappers.",
-    primaryCta: "Map Your Integrations",
-    domainNoun: "API middleware & connectors",
-    workflowFocus: "safe tool wrappers, webhook reliability, and credential isolation",
-    capabilities: [
-      "Typed wrapper layer protecting legacy APIs from malformed AI parameters",
-      "OAuth token refresh, signature verification, and exponential backoff",
-      "Dry-run preview mode for testing integrations before production activation",
-    ],
+    title: "Resilient Third-Party API & Tool Bridges.",
+    subtitle:
+      "Connect AI agents safely to CRMs, ERPs, payment systems, and legacy REST/SOAP endpoints with retries and schema validation.",
+    ctaLabel: "Map Your Integrations",
+    domainNoun: "API bridge engineering",
     stack: ["REST / GraphQL", "Webhooks", "OAuth2 Vault", "Circuit Breakers"],
+    pillars: [
+      "Typed adapter layers shielding downstream APIs from malformed arguments",
+      "HMAC signature verification, OAuth refresh, and exponential backoff",
+      "Dry-run staging previews before mutating production records",
+    ],
     metrics: [
       { value: "Typed", label: "Safe Wrappers" },
-      { value: "Resilient", label: "Rate-Limit Queues" },
+      { value: "Queued", label: "Rate-Limit Protection" },
       { value: "Audited", label: "Outbound Payloads" },
     ],
-  },
-  "/services/database-ai-integration": {
-    template: "template-b",
-    eyebrow: "Services · AI Integration",
-    heroTitle: "Database & AI Pipeline Integration.",
-    heroSubtitle:
-      "Combine PostgreSQL, warehouses, and vector indexes so AI systems query live structured data and unstructured context accurately.",
-    primaryCta: "Connect Data Layer",
-    domainNoun: "hybrid database & AI connectivity",
-    workflowFocus: "text-to-SQL with schema scoping, vector indexing, and row-level security",
-    capabilities: [
-      "Permission-scoped natural language to parameterized SQL execution",
-      "Automated embedding pipelines synced via database change-data-capture",
-      "Read-only replica routing and query timeout safeguards",
+    sectionSequence: [
+      "interactive-pipeline",
+      "architecture-loop",
+      "accordion-specs",
+      "motion-cta",
     ],
+  },
+  {
+    href: "/services/database-ai-integration",
+    navbarTheme: "light",
+    heroVariant: "tactical-topography",
+    accentHex: "#3D5A52",
+    heroImage: "/images/page-telemetry.jpg",
+    eyebrow: "Services · AI Integration",
+    title: "Database & Vector Sync Infrastructure",
+    subtitle:
+      "Bridge PostgreSQL, data warehouses, and pgvector indexes so AI systems reason over fresh relational state and unstructured context.",
+    ctaLabel: "Connect Your Data Layer",
+    domainNoun: "database & vector synchronization",
     stack: ["PostgreSQL", "pgvector", "Read Replicas", "CDC Sync", "SQL Guards"],
+    pillars: [
+      "Permission-scoped natural language to parameterized SQL templates",
+      "Automated embedding pipelines synced via change-data-capture",
+      "Read-replica query routing with strict row limits and timeouts",
+    ],
     metrics: [
-      { value: "Parameterized", label: "Safe Queries" },
-      { value: "Live Sync", label: "CDC Embeddings" },
-      { value: "Row-Scoped", label: "Tenant Security" },
+      { value: "Parameterized", label: "SQL Security" },
+      { value: "Live Sync", label: "CDC Indexing" },
+      { value: "Row-Scoped", label: "Tenant Isolation" },
+    ],
+    sectionSequence: [
+      "interactive-rag-sandbox",
+      "taupe-cards",
+      "metrics-banner",
+      "related-cards",
+      "motion-cta",
     ],
   },
 
-  // ── SOLUTIONS (6) ───────────────────────────────────────────────────────
-  "/solutions/business-process-automation": {
-    template: "template-c",
+  // ── SOLUTIONS (6 distinct architectures) ─────────────────────────────────
+  {
+    href: "/solutions/business-process-automation",
+    navbarTheme: "light",
+    heroVariant: "bento-grid-mosaic",
+    accentHex: "#1E293B",
+    heroImage: "/images/page-laptop.jpg",
     eyebrow: "Solutions · Operational Automation",
-    heroTitle: "End-to-End Process Automation",
-    heroSubtitle:
-      "Automate repetitive cross-department operations from initial intake through verification, approvals, and system-of-record updates.",
-    primaryCta: "Book Solution Demo",
-    domainNoun: "operational workflow automation",
-    workflowFocus: "connecting email, documents, approvals, and ERP databases",
-    capabilities: [
-      "Automated triage and classification of incoming operational requests",
-      "Structured data extraction matched against vendor and client records",
-      "Manager approval flows with full audit history",
+    title: "End-to-End Business Operations Automation.",
+    subtitle:
+      "Eliminate manual copy-paste triage across inboxes, spreadsheets, approvals, and ERP databases with observable AI workflows.",
+    ctaLabel: "Book Operations Demo",
+    domainNoun: "cross-team operational automation",
+    stack: ["Durable Queues", "OCR + LLMs", "ERP APIs", "Approval UI"],
+    pillars: [
+      "Automated classification and normalization of incoming operational tickets",
+      "Validation against master vendor, SKU, and customer tables",
+      "One-click exception approvals with complete step audit trails",
     ],
-    stack: ["Queues", "OCR + LLMs", "ERP APIs", "Slack / Email"],
     metrics: [
       { value: "End-to-End", label: "Trigger to Write" },
-      { value: "Human-Gated", label: "High-Risk Steps" },
-      { value: "Auditable", label: "Full Logs" },
+      { value: "Human-Gated", label: "Exception Handling" },
+      { value: "Audited", label: "Full History" },
+    ],
+    sectionSequence: [
+      "interactive-pipeline",
+      "taupe-cards",
+      "walkthrough-stage",
+      "motion-cta",
     ],
   },
-  "/solutions/sales-lead-automation": {
-    template: "template-b",
+  {
+    href: "/solutions/sales-lead-automation",
+    navbarTheme: "dark",
+    heroVariant: "interactive-split-canvas",
+    accentHex: "#34D399",
     eyebrow: "Solutions · Revenue Systems",
-    heroTitle: "Intelligent Sales & Lead Automation.",
-    heroSubtitle:
-      "Qualify inbound prospects immediately, enrich company context, draft personalized responses, and keep CRM records spotless.",
-    primaryCta: "Automate Sales Ops",
-    domainNoun: "revenue & lead orchestration",
-    workflowFocus: "instant lead enrichment, qualification scoring, and CRM hygiene",
-    capabilities: [
-      "Real-time inbound lead scoring against ideal customer criteria",
-      "Context-aware follow-up drafts grounded in your real service catalog",
-      "Bi-directional HubSpot / Salesforce sync with zero duplicate entries",
+    title: "Intelligent Sales & Lead Qualification Systems.",
+    subtitle:
+      "Enrich inbound inquiries in seconds, route priority accounts accurately, and draft tailored responses synced cleanly with your CRM.",
+    ctaLabel: "Automate Sales Ops",
+    domainNoun: "lead triage & CRM automation",
+    stack: ["CRM Webhooks", "Enrichment APIs", "Scoring Engine", "Calendar Sync"],
+    pillars: [
+      "Instant inbound qualification scored against structured territory rules",
+      "Drafted follow-ups grounded strictly in real product documentation",
+      "Deduplicated two-way sync across CRM stages and activity logs",
     ],
-    stack: ["CRM APIs", "Enrichment Pipes", "Lead Scoring", "Calendar Sync"],
     metrics: [
-      { value: "< 60s", label: "Qualification Latency" },
-      { value: "Clean", label: "CRM Syncing" },
-      { value: "Contextual", label: "Draft Responses" },
+      { value: "<60s", label: "Qualification Routing" },
+      { value: "Clean", label: "Zero CRM Duplicates" },
+      { value: "Grounded", label: "Outreach Drafts" },
+    ],
+    sectionSequence: [
+      "split-comparison",
+      "bento-capabilities",
+      "timeline-roadmap",
+      "inline-form",
     ],
   },
-  "/solutions/ai-customer-support": {
-    template: "template-c",
+  {
+    href: "/solutions/ai-customer-support",
+    navbarTheme: "light",
+    heroVariant: "rounded-photo-bleed",
+    accentHex: "#8BA2B7",
+    heroImage: "/images/page-collab-2.jpg",
     eyebrow: "Solutions · Customer Operations",
-    heroTitle: "AI Customer Support Systems",
-    heroSubtitle:
-      "Deliver instant, accurate resolutions connected to live order status, billing policies, and help documentation—with seamless human handoff.",
-    primaryCta: "Explore Support Engine",
-    domainNoun: "intelligent customer resolution",
-    workflowFocus: "policy-verified answers plus safe account actions",
-    capabilities: [
-      "Instant lookup of account entitlements, orders, and subscription state",
-      "Strict brand tone and escalation boundaries per ticket category",
-      "Automated QA summarization on resolved customer conversations",
+    title: "Autonomous Resolution With Seamless Escalation.",
+    subtitle:
+      "Deliver fast, accurate resolutions connected to live order status, policy manuals, and billing rules without hallucinated promises.",
+    ctaLabel: "Explore Support Architecture",
+    domainNoun: "customer support operations",
+    stack: ["Helpdesk Sync", "Policy RAG", "Guardrails", "Analytics"],
+    pillars: [
+      "Authenticated lookup of entitlements, orders, and account history",
+      "Configurable refund, SLA, and escalation boundaries per queue",
+      "Structured QA summaries generated automatically at ticket close",
     ],
-    stack: ["Ticketing APIs", "Policy RAG", "Action Guardrails", "Analytics"],
     metrics: [
-      { value: "24/7", label: "Coverage" },
-      { value: "Grounded", label: "Policy Adherence" },
-      { value: "Zero-Drop", label: "Agent Escalation" },
+      { value: "24/7", label: "Availability" },
+      { value: "Grounded", label: "Policy Verification" },
+      { value: "Zero-Drop", label: "Handoff Context" },
+    ],
+    sectionSequence: [
+      "interactive-chat-preview",
+      "architecture-loop",
+      "statement-card",
+      "motion-cta",
     ],
   },
-  "/solutions/enterprise-knowledge-assistant": {
-    template: "template-a",
+  {
+    href: "/solutions/enterprise-knowledge-assistant",
+    navbarTheme: "dark",
+    heroVariant: "split-3d-circuit",
+    accentHex: "#7DD3FC",
     eyebrow: "Solutions · Knowledge Systems",
-    heroTitle: "Enterprise Knowledge Assistant.",
-    heroSubtitle:
-      "Give every team instant, cited answers across SOPs, engineering specs, contracts, and historical project records.",
-    primaryCta: "Deploy Knowledge Base",
-    domainNoun: "organization-wide knowledge retrieval",
-    workflowFocus: "hybrid indexing with strict access control lists",
-    capabilities: [
-      "Unified search across wikis, PDFs, tickets, and spreadsheets",
-      "Inline citations linking straight to the authoritative section",
-      "Role-aware visibility so sensitive records stay compartmentalized",
+    title: "Unified Enterprise Knowledge Assistant.",
+    subtitle:
+      "Give every department instant, citation-verified answers across internal wikis, PDFs, contracts, and engineering repositories.",
+    ctaLabel: "Deploy Knowledge System",
+    domainNoun: "organizational search & Q&A",
+    stack: ["Hybrid Search", "Document Parsers", "RBAC ACLs", "Web Console"],
+    pillars: [
+      "Unified retrieval across wikis, spreadsheets, PDFs, and tickets",
+      "Inline citations jumping straight to verified source paragraphs",
+      "Permission inheritance keeping restricted records isolated",
     ],
-    stack: ["Hybrid Search", "Document Parsers", "RBAC Mirroring", "Web UI"],
     metrics: [
-      { value: "Cited", label: "Every Claim" },
-      { value: "Scoped", label: "Team Permissions" },
-      { value: "Fresh", label: "Incremental Sync" },
+      { value: "Cited", label: "Every Response" },
+      { value: "Scoped", label: "User Permissions" },
+      { value: "Synced", label: "Live Connectors" },
+    ],
+    sectionSequence: [
+      "interactive-rag-sandbox",
+      "sticky-catalog",
+      "accordion-specs",
+      "inline-form",
     ],
   },
-  "/solutions/document-processing-automation": {
-    template: "template-b",
+  {
+    href: "/solutions/document-processing-automation",
+    navbarTheme: "light",
+    heroVariant: "editorial-asymmetric",
+    accentHex: "#A38F7A",
     eyebrow: "Solutions · Document Pipelines",
-    heroTitle: "Document Processing Automation.",
-    heroSubtitle:
-      "Turn invoices, onboarding packets, contracts, and scanned tables into validated structured records ready for your database.",
-    primaryCta: "Streamline Documents",
-    domainNoun: "automated document extraction",
-    workflowFocus: "high-accuracy field extraction and line-item reconciliation",
-    capabilities: [
-      "Multi-layout PDF parsing across varying vendor templates",
-      "Automated totals, tax, and duplicate checking before DB commit",
-      "Exception review workbench highlighting low-confidence fields",
+    title: "High-Precision Document Processing Pipelines.",
+    subtitle:
+      "Convert multi-format invoices, intake packets, and scanned tables into validated database records with human exception checks.",
+    ctaLabel: "Scope Document Automation",
+    domainNoun: "document extraction automation",
+    stack: ["Multimodal OCR", "Zod / Pydantic", "Verification UI", "Webhooks"],
+    pillars: [
+      "Multi-layout PDF parsing across varying supplier and client templates",
+      "Deterministic line-item totals and tax checks prior to commit",
+      "Side-by-side reviewer UI flagging low-confidence fields",
     ],
-    stack: ["Multimodal OCR", "Schema Validation", "Review UI", "API Webhooks"],
     metrics: [
-      { value: "Typed", label: "Clean JSON" },
-      { value: "Reconciled", label: "Rule Checks" },
+      { value: "Typed", label: "JSON Extraction" },
+      { value: "Verified", label: "Rule Checks" },
       { value: "Flagged", label: "Edge Exceptions" },
     ],
-  },
-  "/solutions/ai-powered-business-systems": {
-    template: "template-a",
-    eyebrow: "Solutions · Core Software",
-    heroTitle: "AI-Powered Business Systems.",
-    heroSubtitle:
-      "Bespoke operational platforms combining relational databases, role-based portals, and embedded AI automation built around how your business runs.",
-    primaryCta: "Architect Your System",
-    domainNoun: "custom AI business platforms",
-    workflowFocus: "replacing scattered spreadsheets with cohesive intelligent software",
-    capabilities: [
-      "Custom dashboards with embedded copilots and automated triage queues",
-      "Unified audit trails linking human decisions and AI recommendations",
-      "Modular architecture built for long-term engineering maintainability",
+    sectionSequence: [
+      "interactive-pipeline",
+      "alternating-showcase",
+      "metrics-banner",
+      "related-cards",
+      "motion-cta",
     ],
-    stack: ["Next.js", "PostgreSQL", "AI Workers", "Role Access", "REST APIs"],
+  },
+  {
+    href: "/solutions/ai-powered-business-systems",
+    navbarTheme: "dark",
+    heroVariant: "blueprint-grid",
+    accentHex: "#8BA2B7",
+    eyebrow: "Solutions · Core Software",
+    title: "Bespoke AI-Powered Business Platforms.",
+    subtitle:
+      "Replace fragmented spreadsheets and glue scripts with unified full-stack software embedding agents, search, and audit trails.",
+    ctaLabel: "Architect Your Platform",
+    domainNoun: "bespoke operational platforms",
+    stack: ["Next.js", "PostgreSQL", "AI Workers", "RBAC", "REST APIs"],
+    pillars: [
+      "Role-based web applications with embedded copilots and triage queues",
+      "Unified relational ledger tracking human actions and AI outputs",
+      "Maintainable modular codebase ready for internal engineering teams",
+    ],
     metrics: [
       { value: "Custom", label: "Workflow Fit" },
-      { value: "Unified", label: "Data + AI Layer" },
-      { value: "Maintainable", label: "Clean Codebase" },
+      { value: "Unified", label: "Data + AI Core" },
+      { value: "Owned", label: "Clean Source" },
+    ],
+    sectionSequence: [
+      "bento-capabilities",
+      "timeline-roadmap",
+      "walkthrough-stage",
+      "inline-form",
     ],
   },
 
-  // ── INDUSTRIES (5) ──────────────────────────────────────────────────────
-  "/industries/healthcare-pharmacy": {
-    template: "template-c",
+  // ── INDUSTRIES (5 completely different sector designs) ──────────────────
+  {
+    href: "/industries/healthcare-pharmacy",
+    navbarTheme: "light",
+    heroVariant: "tactical-topography",
+    accentHex: "#0F766E",
+    heroImage: "/images/page-telemetry.jpg",
     eyebrow: "Industries · Healthcare & Pharmacy",
-    heroTitle: "Healthcare & Pharmacy AI Systems",
-    heroSubtitle:
-      "Privacy-first document workflows, inventory intelligence, clinical scheduling assistants, and policy-grounded support systems.",
-    primaryCta: "Discuss Healthcare Scope",
-    domainNoun: "healthcare operational workflows",
-    workflowFocus: "strict data isolation, intake parsing, and verification safeguards",
-    capabilities: [
-      "Structured extraction from referral packets, lab reports, and intake forms",
-      "Pharmacy catalog & inventory query assistants grounded in approved formularies",
-      "Zero external training retention guarantees and full audit logging",
+    title: "Privacy-First Healthcare & Pharmacy AI",
+    subtitle:
+      "Isolated intake document parsing, formulary-grounded lookup assistants, and verifiable operational automation built with strict data boundaries.",
+    ctaLabel: "Discuss Healthcare Scope",
+    domainNoun: "healthcare operational systems",
+    stack: ["Isolated VPC", "Zero-Retention API", "OCR Parsing", "RBAC"],
+    pillars: [
+      "Structured extraction from referral packets, lab PDFs, and intake forms",
+      "Pharmacy inventory & policy lookup constrained strictly to approved docs",
+      "Zero external model training exposure and full access logging",
     ],
-    stack: ["Isolated VPC / DB", "Zero-Retention API", "OCR Extraction", "RBAC"],
     metrics: [
       { value: "Isolated", label: "Data Boundaries" },
-      { value: "Audited", label: "Access Trails" },
-      { value: "Verified", label: "Formularies & SOPs" },
+      { value: "Zero-Retention", label: "Model Inference" },
+      { value: "Verified", label: "Formulary RAG" },
+    ],
+    sectionSequence: [
+      "architecture-loop",
+      "interactive-rag-sandbox",
+      "statement-card",
+      "accordion-specs",
+      "motion-cta",
     ],
   },
-  "/industries/ecommerce-retail": {
-    template: "template-b",
+  {
+    href: "/industries/ecommerce-retail",
+    navbarTheme: "dark",
+    heroVariant: "interactive-split-canvas",
+    accentHex: "#F59E0B",
     eyebrow: "Industries · E-Commerce & Retail",
-    heroTitle: "Commerce AI Systems Built to Convert.",
-    heroSubtitle:
-      "Semantic product discovery, live order-aware support agents, and catalog enrichment pipelines engineered for modern retail.",
-    primaryCta: "Scale Retail AI",
-    domainNoun: "commerce & catalog intelligence",
-    workflowFocus: "natural-language search, post-purchase support, and catalog ops",
-    capabilities: [
-      "Hybrid catalog search understanding intent, attributes, and sizing",
-      "Support agents wired to live order tracking, returns, and exchanges",
-      "Automated SKU attribute normalization and multi-channel catalog sync",
+    title: "Intelligent Commerce Discovery & Post-Purchase AI.",
+    subtitle:
+      "Hybrid catalog search that converts natural intent, order-aware support automation, and clean multi-channel SKU normalization.",
+    ctaLabel: "Scale Retail Systems",
+    domainNoun: "retail & catalog intelligence",
+    stack: ["Storefront APIs", "Vector Catalog", "Order Lookup", "Sync Pipes"],
+    pillars: [
+      "Semantic product search handling sizing, compatibility, and attributes",
+      "Support assistants wired directly to tracking, returns, and exchanges",
+      "Automated catalog tagging and missing-attribute normalization",
     ],
-    stack: ["Storefront APIs", "Vector Catalog", "Support Agents", "Sync Pipes"],
     metrics: [
-      { value: "Real-Time", label: "Order Context" },
-      { value: "Semantic", label: "SKU Discovery" },
-      { value: "Automated", label: "Catalog Enrichment" },
+      { value: "Live", label: "Order Context" },
+      { value: "Hybrid", label: "Catalog Search" },
+      { value: "Automated", label: "SKU Enrichment" },
+    ],
+    sectionSequence: [
+      "interactive-chat-preview",
+      "bento-capabilities",
+      "taupe-cards",
+      "inline-form",
     ],
   },
-  "/industries/technology-saas": {
-    template: "template-a",
+  {
+    href: "/industries/technology-saas",
+    navbarTheme: "dark",
+    heroVariant: "centered-terminal",
+    accentHex: "#60A5FA",
     eyebrow: "Industries · Technology & SaaS",
-    heroTitle: "AI Features & Copilots for SaaS Teams.",
-    heroSubtitle:
-      "Ship production agentic workflows, customer-facing copilots, and onboarding automation directly inside your SaaS platform.",
-    primaryCta: "Ship SaaS AI Faster",
-    domainNoun: "embedded SaaS AI capabilities",
-    workflowFocus: "multi-tenant isolation, streaming UX, and usage metering",
-    capabilities: [
-      "Tenant-isolated vector indexes and strict permission checks per workspace",
-      "In-app copilot interfaces wired cleanly to your existing backend actions",
-      "Evaluation harnesses preventing regressions across model updates",
+    title: "Ship Production AI Capabilities Inside Your SaaS.",
+    subtitle:
+      "Multi-tenant copilots, workspace-isolated vector search, and agentic workflow automation built natively into modern B2B products.",
+    ctaLabel: "Scope SaaS Integration",
+    domainNoun: "multi-tenant SaaS AI",
+    stack: ["Next.js / React", "Tenant Vector DB", "Streaming UX", "CI Evals"],
+    pillars: [
+      "Strict workspace-level tenant isolation across embeddings and caches",
+      "Embedded action copilots wired cleanly to your existing backend APIs",
+      "CI evaluation harnesses preventing silent accuracy regressions",
     ],
-    stack: ["Next.js / React", "Multi-Tenant Vector", "Streaming", "CI Evals"],
     metrics: [
       { value: "Tenant-Safe", label: "Workspace Isolation" },
-      { value: "Eval-Backed", label: "Model Updates" },
-      { value: "Low-Latency", label: "Streaming UX" },
+      { value: "Eval-Gated", label: "Releases" },
+      { value: "Streaming", label: "Native UI" },
+    ],
+    sectionSequence: [
+      "split-comparison",
+      "sticky-catalog",
+      "walkthrough-stage",
+      "motion-cta",
     ],
   },
-  "/industries/professional-services": {
-    template: "template-c",
+  {
+    href: "/industries/professional-services",
+    navbarTheme: "light",
+    heroVariant: "editorial-asymmetric",
+    accentHex: "#3B5B8C",
     eyebrow: "Industries · Professional Services",
-    heroTitle: "Knowledge & Delivery Systems for Firms",
-    heroSubtitle:
-      "Accelerate proposal drafting, contract review, engagement research, and institutional knowledge lookup with full citation traceability.",
-    primaryCta: "Explore Firm Systems",
-    domainNoun: "firm knowledge & document automation",
-    workflowFocus: "citation-backed drafting and precedent retrieval across matter files",
-    capabilities: [
+    title: "Matter Knowledge & Review Systems for Firms.",
+    subtitle:
+      "Accelerate proposal assembly, obligation checking, and precedent discovery with clause-level citations and strict workspace boundaries.",
+    ctaLabel: "Explore Firm Systems",
+    domainNoun: "firm knowledge workflows",
+    stack: ["Clause RAG", "Structured Diffs", "Matter Permissions", "Audit Logs"],
+    pillars: [
       "Clause comparison and obligation extraction across client agreements",
-      "Citation-grounded precedent search across anonymized prior engagements",
-      "Automated timesheet, intake, and engagement kickoff workflows",
+      "Citation-grounded precedent search across anonymized project history",
+      "Automated client intake, scoping briefs, and review checklists",
     ],
-    stack: ["Document RAG", "Redline Diffs", "Matter Permissions", "Audit Logs"],
     metrics: [
-      { value: "Traceable", label: "Clause Citations" },
-      { value: "Scoped", label: "Matter Isolation" },
-      { value: "Consistent", label: "Review Checklists" },
+      { value: "Cited", label: "Clause Precision" },
+      { value: "Matter-Scoped", label: "Permissions" },
+      { value: "Consistent", label: "QA Checklists" },
+    ],
+    sectionSequence: [
+      "interactive-rag-sandbox",
+      "alternating-showcase",
+      "timeline-roadmap",
+      "inline-form",
     ],
   },
-  "/industries/education": {
-    template: "template-b",
+  {
+    href: "/industries/education",
+    navbarTheme: "light",
+    heroVariant: "bento-grid-mosaic",
+    accentHex: "#4F46E5",
+    heroImage: "/images/page-collab-1.jpg",
     eyebrow: "Industries · Education & EdTech",
-    heroTitle: "Curriculum-Grounded Learning Systems.",
-    heroSubtitle:
-      "Build adaptive tutoring assistants, curriculum search platforms, and admissions workflow automation grounded strictly in approved material.",
-    primaryCta: "Scope EdTech Build",
-    domainNoun: "grounded educational AI systems",
-    workflowFocus: "syllabus-locked retrieval, Socratic guidance, and administrative automation",
-    capabilities: [
-      "Assistants constrained strictly to verified textbooks and course syllabi",
-      "Automated student admissions triage, document checks, and FAQ handling",
-      "Guardrails promoting step-by-step understanding rather than shortcut answers",
+    title: "Syllabus-Locked Learning & Admissions Systems.",
+    subtitle:
+      "Grounded study assistants restricted strictly to approved course materials alongside automated student admissions workflows.",
+    ctaLabel: "Scope EdTech Platform",
+    domainNoun: "grounded educational systems",
+    stack: ["Curriculum RAG", "Safety Guards", "LMS Webhooks", "Telemetry"],
+    pillars: [
+      "Assistants constrained strictly to verified textbooks and syllabi",
+      "Automated admissions triage, transcript parsing, and FAQ handling",
+      "Configurable pedagogical guardrails guiding step-by-step reasoning",
     ],
-    stack: ["Curriculum RAG", "Pedagogy Guards", "LMS APIs", "Usage Analytics"],
     metrics: [
-      { value: "Syllabus-Only", label: "Grounding" },
+      { value: "Syllabus-Only", label: "Strict Grounding" },
       { value: "Safe-Mode", label: "Content Guardrails" },
       { value: "LMS-Ready", label: "API Sync" },
     ],
+    sectionSequence: [
+      "taupe-cards",
+      "interactive-chat-preview",
+      "metrics-banner",
+      "motion-cta",
+    ],
   },
 
-  // ── RESOURCES (6) ───────────────────────────────────────────────────────
-  "/resources/blog-insights": {
-    template: "template-a",
-    eyebrow: "Resources · Blog & Insights",
-    heroTitle: "Engineering Insights on Production AI.",
-    heroSubtitle:
-      "Practical field notes from building multi-agent workflows, hybrid RAG architectures, and reliable AI business software.",
-    primaryCta: "Request Briefing",
-    domainNoun: "architecture notes and engineering lessons",
-    workflowFocus: "lessons learned moving AI from fragile notebooks to production systems",
-    capabilities: [
-      "Why deterministic validation gates matter more than prompt tweaks",
-      "Designing human escalation flows for autonomous business agents",
-      "Cost and latency patterns across multi-model routing gateways",
+  // ── RESOURCES (6 distinct editorial/knowledge architectures) ─────────────
+  {
+    href: "/resources/blog-insights",
+    navbarTheme: "light",
+    heroVariant: "bento-grid-mosaic",
+    accentHex: "#111111",
+    heroImage: "/images/page-laptop.jpg",
+    eyebrow: "Resources · Engineering Blog & Insights",
+    title: "Field Notes on Production AI Architecture.",
+    subtitle:
+      "Practical engineering perspectives on deterministic agent orchestration, hybrid RAG tuning, and reliable business automation.",
+    ctaLabel: "Discuss an Architecture Topic",
+    domainNoun: "engineering field notes",
+    stack: ["Agent Patterns", "Hybrid RAG", "Observability", "System Design"],
+    pillars: [
+      "Why typed boundaries outperform fragile prompt-chaining alone",
+      "Designing practical human escalation lanes into automated workflows",
+      "Managing token cost and tail latency with multi-provider routing",
     ],
-    stack: ["Architecture", "Observability", "Evals", "Workflow Design"],
     metrics: [
-      { value: "Practical", label: "Field Notes" },
-      { value: "Zero-Hype", label: "Systems Focus" },
-      { value: "Engineering", label: "Firsthand Patterns" },
+      { value: "Systems", label: "First Focus" },
+      { value: "Zero-Hype", label: "Practical Guides" },
+      { value: "Code-Level", label: "Architecture Notes" },
+    ],
+    sectionSequence: [
+      "sticky-catalog",
+      "statement-card",
+      "related-cards",
+      "motion-cta",
     ],
   },
-  "/resources/ai-guides": {
-    template: "template-a",
-    eyebrow: "Resources · AI Implementation Guides",
-    heroTitle: "Technical Playbooks for AI Systems.",
-    heroSubtitle:
-      "Structured architecture guides covering agent planning loops, hybrid retrieval tuning, security boundaries, and API integration.",
-    primaryCta: "Ask for Playbook Session",
-    domainNoun: "implementation blueprints",
-    workflowFocus: "decision frameworks for selecting the right AI pattern per workload",
-    capabilities: [
-      "Choosing between fixed DAG workflows and autonomous agent loops",
-      "Chunking strategies for tables, technical docs, and policy manuals",
-      "Building lightweight evaluation datasets before writing production prompts",
+  {
+    href: "/resources/ai-guides",
+    navbarTheme: "dark",
+    heroVariant: "blueprint-grid",
+    accentHex: "#34D399",
+    eyebrow: "Resources · Implementation Playbooks",
+    title: "Practical AI Implementation Playbooks.",
+    subtitle:
+      "Structured decision frameworks helping technical teams pick the right agent, RAG, and workflow patterns for each workload.",
+    ctaLabel: "Request Playbook Session",
+    domainNoun: "implementation playbooks",
+    stack: ["Decision Trees", "RAG Tuning", "Agent Topologies", "Eval Setup"],
+    pillars: [
+      "When to pick fixed DAG workflows versus bounded autonomous loops",
+      "Chunking benchmarks for complex tables, PDFs, and policy manuals",
+      "Building realistic regression eval suites early in delivery",
     ],
-    stack: ["Playbooks", "RAG Tuning", "Agent Topologies", "Eval Setup"],
     metrics: [
-      { value: "Clear", label: "Decision Trees" },
-      { value: "Actionable", label: "Specs & Patterns" },
-      { value: "Maintained", label: "Modern Stacks" },
+      { value: "Clear", label: "Pattern Matrix" },
+      { value: "Actionable", label: "System Specs" },
+      { value: "Modern", label: "Stack Coverage" },
+    ],
+    sectionSequence: [
+      "split-comparison",
+      "timeline-roadmap",
+      "accordion-specs",
+      "inline-form",
     ],
   },
-  "/resources/case-studies": {
-    template: "template-b",
-    eyebrow: "Resources · Solution Blueprints",
-    heroTitle: "How Real Business Workflows Are Automated.",
-    heroSubtitle:
-      "Detailed architectural breakdowns showing how Kavya AI Solution engineers agents, RAG search, and workflow automation for core operations.",
-    primaryCta: "Walk Through a Blueprint",
-    domainNoun: "system blueprints",
-    workflowFocus: "problem framing, system topology, and verification safeguards",
-    capabilities: [
-      "Intake triage + ERP sync automation blueprints",
-      "Permission-aware knowledge assistant system diagrams",
-      "Multi-step document validation and exception queue designs",
+  {
+    href: "/resources/case-studies",
+    navbarTheme: "light",
+    heroVariant: "rounded-photo-bleed",
+    accentHex: "#A38F7A",
+    heroImage: "/images/page-collab-2.jpg",
+    eyebrow: "Resources · Reference Blueprints",
+    title: "Architectural Blueprints Across Key Workloads.",
+    subtitle:
+      "Reference system topologies illustrating how agents, hybrid search, validation gates, and ERP connectors compose cleanly.",
+    ctaLabel: "Walk Through a Blueprint",
+    domainNoun: "reference architecture blueprints",
+    stack: ["Topology Maps", "Validation Gates", "Telemetry", "API Connectors"],
+    pillars: [
+      "Intake classification + ERP verification automation topologies",
+      "Role-aware internal knowledge assistant pipeline architectures",
+      "Multi-step document validation and exception workbench layouts",
     ],
-    stack: ["Blueprints", "Topology Diagrams", "Guardrail Design", "Metrics"],
     metrics: [
-      { value: "End-to-End", label: "System Maps" },
-      { value: "Transparent", label: "Trade-Offs" },
-      { value: "Reproducible", label: "Clean Patterns" },
+      { value: "End-to-End", label: "System Topologies" },
+      { value: "Transparent", label: "Trade-Off Analysis" },
+      { value: "Modular", label: "Design Patterns" },
+    ],
+    sectionSequence: [
+      "alternating-showcase",
+      "walkthrough-stage",
+      "bento-capabilities",
+      "motion-cta",
     ],
   },
-  "/resources/technical-articles": {
-    template: "template-a",
+  {
+    href: "/resources/technical-articles",
+    navbarTheme: "dark",
+    heroVariant: "centered-terminal",
+    accentHex: "#38BDF8",
     eyebrow: "Resources · Technical Deep Dives",
-    heroTitle: "Deep Dives Into Agentic Architecture.",
-    heroSubtitle:
-      "Code-level examinations of tool schema enforcement, hybrid vector search scoring, streaming UX, and database integration.",
-    primaryCta: "Connect With Engineering",
-    domainNoun: "technical architecture briefs",
-    workflowFocus: "reliability, structured outputs, and error handling patterns",
-    capabilities: [
-      "Typed tool execution and idempotent mutation design",
-      "Reciprocal rank fusion and cross-encoder latency budgets",
-      "Tracing multi-turn agent memory without context window bloat",
-    ],
+    title: "Deep Dives Into Agent & Retrieval Mechanics.",
+    subtitle:
+      "Architectural breakdowns covering schema-enforced tool calls, reciprocal rank fusion, streaming UI states, and SQL safety.",
+    ctaLabel: "Connect With Engineering",
+    domainNoun: "technical architecture articles",
     stack: ["TypeScript", "Python", "PostgreSQL", "OpenTelemetry"],
+    pillars: [
+      "Idempotent mutation tokens preventing duplicate API writes",
+      "Hybrid BM25 + vector fusion with latency-budgeted reranking",
+      "Compacting long multi-turn state without losing critical facts",
+    ],
     metrics: [
-      { value: "Code-First", label: "Discussions" },
-      { value: "Rigorous", label: "Failure Analysis" },
+      { value: "Code-First", label: "Walkthroughs" },
+      { value: "Failure-Aware", label: "Pattern Design" },
       { value: "Direct", label: "Engineer Notes" },
     ],
-  },
-  "/resources/documentation": {
-    template: "template-c",
-    eyebrow: "Resources · Documentation",
-    heroTitle: "Integration & Architecture Reference",
-    heroSubtitle:
-      "Technical overview of how we structure API contracts, webhook payloads, authentication boundaries, and deployment handoff docs.",
-    primaryCta: "Request Technical Specs",
-    domainNoun: "integration documentation standards",
-    workflowFocus: "clear API schemas, runbooks, and environment configurations",
-    capabilities: [
-      "OpenAPI endpoint specifications and webhook retry guarantees",
-      "Environment variable manifests and secrets management checklists",
-      "Operator runbooks for monitoring, log inspection, and key rotation",
+    sectionSequence: [
+      "interactive-pipeline",
+      "interactive-rag-sandbox",
+      "related-cards",
+      "motion-cta",
     ],
-    stack: ["OpenAPI 3.1", "Webhook HMAC", "Runbooks", "CI/CD Guides"],
+  },
+  {
+    href: "/resources/documentation",
+    navbarTheme: "light",
+    heroVariant: "tactical-topography",
+    accentHex: "#3B5B8C",
+    heroImage: "/images/page-telemetry.jpg",
+    eyebrow: "Resources · Engineering Documentation",
+    title: "Integration & Handover Standards",
+    subtitle:
+      "How every Kavya AI Solution system is documented with OpenAPI schemas, webhook verification specs, and operator runbooks.",
+    ctaLabel: "Request Sample Docs",
+    domainNoun: "API & runbook documentation",
+    stack: ["OpenAPI 3.1", "Webhook HMAC", "Runbooks", "CI/CD Manifests"],
+    pillars: [
+      "Complete endpoint contracts and retry/backoff specifications",
+      "Environment variable manifests and scoped secret checklists",
+      "Operator playbooks for log tracing, alerts, and key rotation",
+    ],
     metrics: [
-      { value: "Documented", label: "Every Endpoint" },
-      { value: "Handover", label: "Operator Runbooks" },
-      { value: "Testable", label: "Local & Staging" },
+      { value: "OpenAPI", label: "Typed Contracts" },
+      { value: "Runbooks", label: "Team Handover" },
+      { value: "Testable", label: "Staging Parity" },
+    ],
+    sectionSequence: [
+      "accordion-specs",
+      "architecture-loop",
+      "walkthrough-stage",
+      "inline-form",
     ],
   },
-  "/resources/faqs": {
-    template: "template-a",
+  {
+    href: "/resources/faqs",
+    navbarTheme: "light",
+    heroVariant: "editorial-asymmetric",
+    accentHex: "#1E293B",
     eyebrow: "Resources · Frequently Asked Questions",
-    heroTitle: "Clear Answers on Scope, Ownership & Security.",
-    heroSubtitle:
-      "Straightforward answers about how Kavya AI Solution scopes engagements, deploys into your cloud, and transfers full codebase ownership.",
-    primaryCta: "Ask a Specific Question",
+    title: "Clear Answers on Delivery, Cloud & Ownership.",
+    subtitle:
+      "Direct answers on codebase IP ownership, private cloud deployment, model flexibility, security boundaries, and maintenance.",
+    ctaLabel: "Ask a Specific Question",
     domainNoun: "engagement & technical FAQs",
-    workflowFocus: "deployment models, model privacy, timelines, and code ownership",
-    capabilities: [
-      "You retain 100% ownership of source code, prompts, and vector indexes",
-      "Deployable in your AWS, GCP, Azure, Vercel, or private cloud environment",
-      "Model-agnostic architecture supporting commercial and open-weight LLMs",
+    stack: ["Your Cloud", "100% IP Ownership", "Model Agnostic", "Clean Repos"],
+    pillars: [
+      "You keep 100% ownership of source repositories, prompts, and indexes",
+      "Deployable cleanly inside your AWS, GCP, Azure, or Vercel stack",
+      "Model-agnostic gateways supporting Frontier commercial and open models",
     ],
-    stack: ["Your Cloud", "Zero Lock-In", "Private Data", "Full Repo Access"],
     metrics: [
-      { value: "100%", label: "Client Code IP" },
-      { value: "Private", label: "Data Handling" },
-      { value: "Transparent", label: "Milestone Delivery" },
+      { value: "100%", label: "Code Ownership" },
+      { value: "Private", label: "Data Isolation" },
+      { value: "Clear", label: "Milestone Cadence" },
+    ],
+    sectionSequence: [
+      "accordion-specs",
+      "taupe-cards",
+      "inline-form",
     ],
   },
 
-  // ── COMPANY (5) ─────────────────────────────────────────────────────────
-  "/company/about-us": {
-    template: "template-c",
+  // ── COMPANY (5 completely distinct identity/process layouts) ──────────────
+  {
+    href: "/company/about-us",
+    navbarTheme: "light",
+    heroVariant: "rounded-photo-bleed",
+    accentHex: "#111111",
+    heroImage: "/images/page-hero-night.jpg",
     eyebrow: "Company · Kavya AI Solution",
-    heroTitle: "Innovate. Automate. Grow.",
-    heroSubtitle:
-      "Kavya AI Solution is an AI Systems & Automation company engineering dependable agents, RAG platforms, and intelligent software for modern businesses.",
-    primaryCta: "Start a Conversation",
+    title: "Innovate. Automate. Grow.",
+    subtitle:
+      "We are an AI Systems & Automation company engineering dependable agents, grounded RAG software, and bespoke business platforms.",
+    ctaLabel: "Start a Conversation",
     domainNoun: "AI systems engineering",
-    workflowFocus: "production reliability, clean codebases, and measurable utility",
-    capabilities: [
-      "Full-stack AI engineering from system design to cloud deployment",
-      "Focus on real operational leverage rather than disposable demos",
-      "Deep integration expertise across web software, APIs, and databases",
-    ],
     stack: ["AI Agents", "RAG Search", "Automation", "Custom Software"],
+    pillars: [
+      "Full-stack engineering spanning product UX, APIs, and data pipelines",
+      "Focused on measurable operational reliability over fragile demos",
+      "Clean, maintainable repositories designed for long-term ownership",
+    ],
     metrics: [
-      { value: "Production", label: "First Engineering" },
-      { value: "Full-Stack", label: "API to Frontend" },
-      { value: "Reliable", label: "Maintainable Code" },
+      { value: "Production", label: "First Mindset" },
+      { value: "Full-Stack", label: "Engineering Craft" },
+      { value: "Maintainable", label: "Clean Architecture" },
+    ],
+    sectionSequence: [
+      "bento-capabilities",
+      "statement-card",
+      "architecture-loop",
+      "related-cards",
+      "motion-cta",
     ],
   },
-  "/company/our-approach": {
-    template: "template-b",
+  {
+    href: "/company/our-approach",
+    navbarTheme: "dark",
+    heroVariant: "split-3d-circuit",
+    accentHex: "#8BA2B7",
     eyebrow: "Company · Engineering Philosophy",
-    heroTitle: "Engineering Over Hype. Systems Over Prompts.",
-    heroSubtitle:
-      "We treat AI as one component inside a deterministic software architecture—pairing foundation models with strong schemas, tests, and observability.",
-    primaryCta: "Work With Us",
-    domainNoun: "systems-first AI methodology",
-    workflowFocus: "testable harnesses, failure modes, and clean separation of concerns",
-    capabilities: [
-      "Start with the workflow bottleneck and failure modes before picking models",
-      "Isolate probabilistic LLM calls behind strict validation layers",
-      "Build evaluation suites alongside every core capability",
+    title: "Engineering Over Hype. Systems Over Prompts.",
+    subtitle:
+      "We treat foundation models as one layer inside deterministic software—surrounded by typed contracts, evals, and full observability.",
+    ctaLabel: "Work With Our Team",
+    domainNoun: "systems-first engineering",
+    stack: ["Typed Contracts", "Eval Harnesses", "Observability", "Clean Code"],
+    pillars: [
+      "Start with bottleneck mechanics and failure modes before model selection",
+      "Isolate non-deterministic steps behind strict runtime validation",
+      "Ship evaluation benchmarks alongside every production capability",
     ],
-    stack: ["Deterministic Cores", "Eval Harnesses", "Observability", "Clean Code"],
     metrics: [
-      { value: "Test-Backed", label: "Prompt Specs" },
+      { value: "Test-Backed", label: "Workflow Specs" },
       { value: "Defensive", label: "Tool Boundaries" },
-      { value: "Modular", label: "Swappable Models" },
+      { value: "Modular", label: "Model Independence" },
+    ],
+    sectionSequence: [
+      "split-comparison",
+      "metrics-banner",
+      "alternating-showcase",
+      "inline-form",
     ],
   },
-  "/company/how-we-work": {
-    template: "template-c",
+  {
+    href: "/company/how-we-work",
+    navbarTheme: "dark",
+    heroVariant: "blueprint-grid",
+    accentHex: "#60A5FA",
     eyebrow: "Company · Delivery Process",
-    heroTitle: "From Architecture Scope to Live System",
-    heroSubtitle:
-      "A clear, collaborative four-stage delivery cadence—discovery, architecture specification, iterative engineering, and production hardening.",
-    primaryCta: "Book Discovery Call",
-    domainNoun: "structured engineering delivery",
-    workflowFocus: "milestone transparency, weekly working demos, and clean handoff",
-    capabilities: [
-      "Technical discovery mapping systems, data schemas, and security constraints",
+    title: "From Technical Discovery to Hardened Production.",
+    subtitle:
+      "A structured four-phase delivery cadence giving engineering and leadership teams total visibility at every milestone.",
+    ctaLabel: "Book Discovery Call",
+    domainNoun: "transparent delivery lifecycle",
+    stack: ["Discovery", "Architecture Spec", "Iterative Sprints", "Handover"],
+    pillars: [
+      "Hands-on system discovery mapping APIs, schemas, and edge cases",
       "Weekly staging builds with live telemetry and evaluation scorecards",
-      "Smooth production rollout, team training, and clean repository handover",
+      "Clean production rollout, operator runbooks, and team enablement",
     ],
-    stack: ["Discovery", "Architecture Spec", "Iterative Sprints", "Production Handoff"],
     metrics: [
-      { value: "Weekly", label: "Staging Reviews" },
-      { value: "Documented", label: "System Specs" },
-      { value: "Supported", label: "Launch & Beyond" },
+      { value: "Weekly", label: "Working Staging" },
+      { value: "Documented", label: "Architecture Specs" },
+      { value: "Clean", label: "Code Handover" },
+    ],
+    sectionSequence: [
+      "timeline-roadmap",
+      "interactive-pipeline",
+      "accordion-specs",
+      "motion-cta",
     ],
   },
-  "/company/partnerships": {
-    template: "template-b",
-    eyebrow: "Company · Partnerships",
-    heroTitle: "Partnering to Deliver Real AI Systems.",
-    heroSubtitle:
-      "We collaborate with technology consultancies, product studios, and SaaS teams that need dedicated AI systems and automation engineering.",
-    primaryCta: "Discuss Partnership",
-    domainNoun: "engineering partnerships",
-    workflowFocus: "embedded AI system delivery alongside your product or advisory team",
-    capabilities: [
-      "Co-delivery on complex RAG, agentic, and backend integration tracks",
-      "Transparent technical architecture ownership without channel conflict",
-      "Reliable engineering execution backed by clear communication",
+  {
+    href: "/company/partnerships",
+    navbarTheme: "light",
+    heroVariant: "editorial-asymmetric",
+    accentHex: "#8299AE",
+    eyebrow: "Company · Engineering Partnerships",
+    title: "Partnering to Deliver Complex AI Software.",
+    subtitle:
+      "We collaborate with advisory teams, product studios, and B2B platforms needing dedicated senior AI systems engineering.",
+    ctaLabel: "Discuss Partnership",
+    domainNoun: "technical partnerships",
+    stack: ["Joint Delivery", "Architecture Review", "Backend & RAG", "Enablement"],
+    pillars: [
+      "Co-delivery across agentic workflows, hybrid RAG, and integrations",
+      "Clear technical scope and milestone accountability without friction",
+      "Clean documentation empowering partner and client teams alike",
     ],
-    stack: ["Joint Delivery", "Architecture Review", "API Engineering", "Enablement"],
     metrics: [
-      { value: "Aligned", label: "Shared Goals" },
-      { value: "Senior", label: "Engineering Focus" },
-      { value: "Flexible", label: "Engagement Scope" },
+      { value: "Aligned", label: "Technical Scope" },
+      { value: "Senior", label: "Engineering Execution" },
+      { value: "Flexible", label: "Engagement Model" },
+    ],
+    sectionSequence: [
+      "taupe-cards",
+      "walkthrough-stage",
+      "inline-form",
     ],
   },
-  "/company/careers": {
-    template: "template-a",
+  {
+    href: "/company/careers",
+    navbarTheme: "light",
+    heroVariant: "bento-grid-mosaic",
+    accentHex: "#1E293B",
+    heroImage: "/images/page-collab-2.jpg",
     eyebrow: "Company · Careers at Kavya AI Solution",
-    heroTitle: "Build Systems That Actually Run in Production.",
-    heroSubtitle:
-      "We look for curious builders who care deeply about full-stack engineering, distributed systems, evaluation rigor, and thoughtful UX.",
-    primaryCta: "Reach Out to Our Team",
-    domainNoun: "engineering roles & culture",
-    workflowFocus: "high ownership, clean code, and shipping working AI software",
-    capabilities: [
-      "AI Systems Engineers working across Python, TypeScript, and vector pipelines",
-      "Full-Stack Product Engineers crafting crisp enterprise Next.js interfaces",
-      "Automation & Integration Architects connecting real-world APIs cleanly",
+    title: "Engineer Systems That Run in Production.",
+    subtitle:
+      "We value builders who care deeply about clean TypeScript and Python systems, retrieval quality, API craft, and thoughtful UI.",
+    ctaLabel: "Connect With Us",
+    domainNoun: "engineering culture & craft",
+    stack: ["TypeScript", "Python", "Next.js", "PostgreSQL", "Agent Systems"],
+    pillars: [
+      "AI Systems Engineers designing deterministic agent & RAG pipelines",
+      "Full-Stack Product Engineers crafting crisp enterprise Next.js apps",
+      "Integration Architects connecting real operational APIs reliably",
     ],
-    stack: ["TypeScript", "Python", "Next.js", "PostgreSQL", "AI Orchestration"],
     metrics: [
-      { value: "High", label: "Code Craft" },
-      { value: "Real", label: "Systems Built" },
-      { value: "Direct", label: "Team Collaboration" },
+      { value: "High", label: "Engineering Craft" },
+      { value: "Real", label: "Production Systems" },
+      { value: "Direct", label: "Builder Ownership" },
+    ],
+    sectionSequence: [
+      "sticky-catalog",
+      "statement-card",
+      "inline-form",
     ],
   },
-};
+];
 
 function findNavMeta(href: string) {
   for (const category of NAVIGATION_DATA) {
@@ -1024,7 +1308,6 @@ function findNavMeta(href: string) {
         if (item.href === href) {
           return {
             categoryTitle: category.label,
-            groupTitle: group.title || category.label,
             item,
             siblings: group.items.filter((s) => s.href !== href).slice(0, 3),
           };
@@ -1035,391 +1318,590 @@ function findNavMeta(href: string) {
   return null;
 }
 
-function buildTemplateA(override: RouteOverride, href: string): TemplateAContent {
-  const navMeta = findNavMeta(href);
-  const label = navMeta?.item.label || override.heroTitle;
-
+function buildHero(recipe: RouteRecipe): HeroConfig {
   return {
-    template: "template-a",
-    eyebrow: override.eyebrow,
-    heroTitle: override.heroTitle,
-    heroSubtitle: override.heroSubtitle,
-    heroCtaLabel: override.primaryCta,
-    heroPillars: [
+    variant: recipe.heroVariant,
+    eyebrow: recipe.eyebrow,
+    title: recipe.title,
+    subtitle: recipe.subtitle,
+    ctaLabel: recipe.ctaLabel,
+    ctaHref: "/demo",
+    secondaryLabel: "How We Work",
+    secondaryHref: "/company/how-we-work",
+    accentHex: recipe.accentHex,
+    image: recipe.heroImage || "/images/page-hero-night.jpg",
+    pillars: [
       {
-        title: "Built for Production",
-        description: `Every ${label} system is engineered with strict schema validation, clean error recovery, and zero disposable prototype shortcuts.`,
+        title: "Production Hardened",
+        description: recipe.pillars[0],
       },
       {
-        title: "Targeted at Real Bottlenecks",
-        description: `Focused on ${override.workflowFocus}, eliminating manual bottlenecks across your daily operations.`,
+        title: "Operational Fit",
+        description: recipe.pillars[1],
       },
       {
         title: "Clean Stack Ownership",
-        description: `Deployed cleanly with ${override.stack.slice(0, 3).join(", ")} so your team retains control of models, prompts, and infrastructure.`,
+        description: recipe.pillars[2],
       },
     ],
-    catalogGroups: [
+    stackBadges: recipe.stack,
+    terminalTabs: [
       {
-        id: "core-capabilities",
-        anchorLabel: "Core Capabilities",
-        title: `${label} Modules`,
-        description: `Modular building blocks for ${override.domainNoun} engineered to connect cleanly into your existing software environment.`,
-        ctaLabel: "Scope Modules",
-        cards: [
-          {
-            eyebrow: "PRIMARY ARCHITECTURE",
-            title: `${label} Execution Core`,
-            description: override.capabilities[0],
-            linkLabel: "Request Architecture Spec",
-            href: "/demo",
-          },
-          {
-            eyebrow: "TOOL & API LAYER",
-            title: "Deterministic Integration Bridge",
-            description: override.capabilities[1],
-            linkLabel: "Review Integrations",
-            href: "/services/third-party-api-integration",
-          },
-          {
-            eyebrow: "OBSERVABILITY & SAFETY",
-            title: "Guardrails & Execution Telemetry",
-            description: override.capabilities[2],
-            linkLabel: "Explore Approach",
-            href: "/company/our-approach",
-          },
+        label: "runtime.ts",
+        command: `kavya inspect --target ${recipe.href.split("/").pop()}`,
+        lines: [
+          `[init] wired stack: ${recipe.stack.slice(0, 3).join(" + ")}`,
+          `[check] ${recipe.pillars[0]}`,
+          `[guard] ${recipe.pillars[1]}`,
+          `[audit] telemetry active · zero unverified mutations`,
         ],
+        status: "VERIFIED · READY",
       },
       {
-        id: "architecture-patterns",
-        anchorLabel: "System Patterns",
-        title: "Production Integration Patterns",
-        description:
-          "Proven engineering patterns covering ingestion, schema validation, human-in-the-loop review, and downstream writes.",
-        ctaLabel: "Discuss Integration",
-        cards: [
-          {
-            eyebrow: "DATA & RETRIEVAL",
-            title: "Grounded Context Pipeline",
-            description:
-              "Connects structured SQL data and unstructured documents with permission-aware retrieval before generating responses or actions.",
-            linkLabel: "See RAG Architecture",
-            href: "/services/retrieval-augmented-generation",
-          },
-          {
-            eyebrow: "HUMAN-IN-LOOP",
-            title: "Approval & Exception Routing",
-            description:
-              "Confidence thresholds pause ambiguous actions and route crisp review cards to operators before executing state changes.",
-            linkLabel: "Explore Workflow Design",
-            href: "/services/workflow-automation",
-          },
-          {
-            eyebrow: "EVALUATION",
-            title: "Continuous Regression Harness",
-            description:
-              "Automated test suites evaluate accuracy, latency, and schema adherence whenever models or instructions evolve.",
-            linkLabel: "See How We Work",
-            href: "/company/how-we-work",
-          },
+        label: "contract.json",
+        command: "kavya schema --validate-strict",
+        lines: [
+          "{",
+          `  "domain": "${recipe.domainNoun}",`,
+          `  "metrics": "${recipe.metrics.map((m) => `${m.value} ${m.label}`).join(" | ")}",`,
+          `  "ownership": "100% client repository & cloud"`,
+          "}",
         ],
-      },
-      {
-        id: "technical-stack",
-        anchorLabel: "Deployment & Stack",
-        title: "Supported Stack & Environments",
-        description:
-          "Model-agnostic and cloud-flexible delivery tailored to your security posture and engineering preferences.",
-        ctaLabel: "Review Stack",
-        cards: [
-          {
-            eyebrow: "RUNTIME STACK",
-            title: override.stack.join(" · "),
-            description: `Engineered around battle-tested primitives (${override.stack.join(", ")}) for fast maintenance by internal engineering teams.`,
-            linkLabel: "Talk With Engineers",
-            href: "/demo",
-          },
-          {
-            eyebrow: "HOSTING & PRIVACY",
-            title: "Private Cloud & VPC Deployment",
-            description:
-              "Deploy into your managed cloud infrastructure with scoped secrets, private data boundaries, and zero third-party training exposure.",
-            linkLabel: "Check FAQs",
-            href: "/resources/faqs",
-          },
-        ],
+        status: "TYPED SCHEMA PASS",
       },
     ],
-    formHeading: `Planning ${label}?`,
-    formDescription: `Share the systems, workflows, or operational constraints behind your ${override.domainNoun} goals and we will map a clean engineering scope.`,
+    dossierStats: recipe.metrics.map((m, idx) => ({
+      label: m.label,
+      value: m.value,
+      note: recipe.pillars[idx] || recipe.subtitle,
+    })),
+    chatPrompts: [
+      {
+        user: `Walk through ${recipe.domainNoun} across our live tools and policy constraints.`,
+        steps: [
+          "Verify user RBAC scope",
+          `Execute ${recipe.stack[0]} lookup`,
+          "Validate structured output",
+        ],
+        reply: `${recipe.pillars[0]}. ${recipe.pillars[2]}.`,
+      },
+      {
+        user: "Show how ambiguous requests escalate to a human reviewer safely.",
+        steps: [
+          "Confidence threshold check",
+          "Bundle trace + citations",
+          "Queue operator approval card",
+        ],
+        reply: `${recipe.pillars[1]} — every escalation preserves full state and audit history.`,
+      },
+    ],
   };
 }
 
-function buildTemplateB(override: RouteOverride, href: string): TemplateBContent {
-  const navMeta = findNavMeta(href);
-  const label = navMeta?.item.label || override.heroTitle;
-
-  return {
-    template: "template-b",
-    eyebrow: override.eyebrow,
-    heroTitle: override.heroTitle,
-    heroSubtitle: override.heroSubtitle,
-    heroCtaLabel: override.primaryCta,
-    heroImage: "/images/page-hero-night.jpg",
-    taupeHeading: `${label}: Built for reliable production execution`,
-    taupeCards: [
-      {
-        title: "Engineered from real workflows",
-        description: override.capabilities[0],
-      },
-      {
-        title: "Validated outputs, clear guardrails",
-        description: override.capabilities[1],
-      },
-      {
-        title: "Contained execution environments",
-        description: override.capabilities[2],
-      },
-    ],
-    featureSectionHeading: "Core system workflows",
-    featureRows: [
-      {
-        title: "Live System Integration",
-        summary: `We architect ${label} directly around your real operational state—so models read live databases and trigger verified actions safely.`,
-        bulletGroups: [
-          {
-            heading: "Operational Scope",
-            items: [
-              override.capabilities[0],
-              override.capabilities[1],
-              "Idempotent webhook and queue-backed execution",
-            ],
-          },
-          {
-            heading: "Target Systems",
-            items: [
-              "CRMs, ERPs, and customer ticketing systems",
-              "Internal PostgreSQL and warehouse databases",
-              "Document stores and approval notification channels",
-            ],
-          },
-        ],
-      },
-      {
-        title: "Multi-Step Reasoning & Verification",
-        summary: `Complex workflows require clarification, schema checks, and auditability across ${override.workflowFocus}.`,
-        bulletGroups: [
-          {
-            heading: "Reliability Safeguards",
-            items: [
-              override.capabilities[2],
-              "Structured retry and fallback model routing",
-              "Human escalation queues for low-confidence cases",
-            ],
-          },
-          {
-            heading: "Supported Stack",
-            items: override.stack.slice(0, 4),
-          },
-        ],
-      },
-    ],
-    metricsHeading: "Architecture standards across every deployment",
-    metrics: override.metrics,
-    environmentsHeading: "Execution & Governance Layers",
-    environmentRows: [
-      {
-        monoTag: "BUILT FOR PRODUCTION CONTROL",
-        title: "Scoped Tool & API Access",
-        summary:
-          "Every autonomous or assisted step operates inside explicit role permissions with parameterized payloads and typed return validation.",
-        specs: [
-          "Strict read vs write permission separation",
-          "Dry-run staging sandbox before production cutover",
-          "Complete step-by-step execution traces and latency logs",
-        ],
-        stackNote: override.stack.join(", "),
-      },
-      {
-        monoTag: "EVALUATION & OBSERVABILITY",
-        title: "Continuous Quality Monitoring",
-        summary:
-          "Maintain dependable output quality over time with benchmark test sets, prompt versioning, and structured telemetry alerts.",
-        specs: [
-          "Regression evaluation suites on real anonymized edge cases",
-          "Token, latency, and cost breakdown by workflow step",
-          "Clean handover documentation and team runbooks",
-        ],
-        stackNote: "OpenTelemetry, Structured Evals, Automated Alerts",
-      },
-    ],
-    bottomCtaTitle: `Deploy ${label} with Kavya AI Solution`,
-    bottomCtaLabel: "Book a Demo",
-  };
-}
-
-function buildTemplateC(override: RouteOverride, href: string): TemplateCContent {
-  const navMeta = findNavMeta(href);
-  const label = navMeta?.item.label || override.heroTitle;
+function buildSection(
+  kind: SectionKind,
+  recipe: RouteRecipe
+): PageSectionBlock {
+  const navMeta = findNavMeta(recipe.href);
+  const label = navMeta?.item.label || recipe.title;
   const siblings = navMeta?.siblings || [];
 
-  const fallbackRelated = [
-    {
-      badge: "CAPABILITY",
-      systemPair: "Custom AI Agents",
-      category: "Architecture",
-      title: "Designing Tool-Calling Agents With Guardrails",
-      href: "/services/custom-ai-agents",
-    },
-    {
-      badge: "PIPELINE",
-      systemPair: "Hybrid RAG",
-      category: "Retrieval",
-      title: "Citation-Grounded Retrieval Over Internal Knowledge",
-      href: "/services/retrieval-augmented-generation",
-    },
-    {
-      badge: "DELIVERY",
-      systemPair: "How We Work",
-      category: "Process",
-      title: "From Technical Discovery to Production Hardening",
-      href: "/company/how-we-work",
-    },
-  ];
+  switch (kind) {
+    case "interactive-pipeline":
+      return {
+        kind: "interactive-pipeline",
+        eyebrow: `${label.toUpperCase()} PIPELINE`,
+        heading: `${label} Execution Topology`,
+        subtitle: `Inspect each node in our ${recipe.domainNoun} pipeline—from validated intake through guarded system writes.`,
+        accentHex: recipe.accentHex,
+        steps: [
+          {
+            id: "ingest",
+            title: "Validated Intake",
+            role: "Ingress Gate",
+            summary: recipe.pillars[0],
+            guardrail: "Strict schema validation rejects malformed requests upfront.",
+            samplePayload: `{\n  "pipeline": "${recipe.href.split("/").pop()}",\n  "auth_scope": "verified_rbac",\n  "schema_status": "valid"\n}`,
+          },
+          {
+            id: "context",
+            title: "Context Assembly",
+            role: "Retrieval Layer",
+            summary: `Assembles live permissions-checked data across ${recipe.stack.slice(0, 2).join(" and ")}.`,
+            guardrail: "Row-level tenant boundaries enforced before model invocation.",
+            samplePayload: `{\n  "sources_queried": ["postgres_core", "vector_index"],\n  "records_grounded": 4,\n  "acl_filtered": true\n}`,
+          },
+          {
+            id: "reason",
+            title: "Bounded AI Execution",
+            role: "Decision Core",
+            summary: recipe.pillars[1],
+            guardrail: "Confidence scoring routes low-certainty cases to human review.",
+            samplePayload: `{\n  "structured_action": "prepare_update",\n  "confidence": 0.96,\n  "escalation_needed": false\n}`,
+          },
+          {
+            id: "commit",
+            title: "Audited Write & Trace",
+            role: "Commit Gate",
+            summary: recipe.pillars[2],
+            guardrail: "Idempotency keys prevent duplicate side effects on retry.",
+            samplePayload: `{\n  "write_status": "committed",\n  "trace_id": "kv_98a41f",\n  "audit_logged": true\n}`,
+          },
+        ],
+      };
 
-  const relatedCards =
-    siblings.length >= 3
-      ? siblings.map((s) => ({
-          badge: "CAPABILITY",
-          systemPair: s.label,
-          category: navMeta?.categoryTitle || "Kavya AI",
-          title: s.description || `Explore ${s.label} engineering scope`,
-          href: s.href,
-        }))
-      : fallbackRelated;
+    case "interactive-rag-sandbox":
+      return {
+        kind: "interactive-rag-sandbox",
+        eyebrow: "RETRIEVAL & GROUNDING SANDBOX",
+        heading: `Grounded Accuracy for ${label}`,
+        subtitle:
+          "Test how hybrid vector + keyword retrieval surfaces permission-checked snippets before synthesizing a cited answer.",
+        queries: [
+          {
+            question: `How does ${label} prevent unverified claims or stale records?`,
+            latency: "112ms · Hybrid RRF",
+            chunks: [
+              {
+                source: "architecture/grounding-spec.md · §2.1",
+                score: "Score 0.96",
+                snippet: recipe.pillars[0],
+              },
+              {
+                source: "policies/acl-boundaries.md · §4.3",
+                score: "Score 0.93",
+                snippet: recipe.pillars[2],
+              },
+            ],
+            answer: `${recipe.pillars[0]}. In parallel, ${recipe.pillars[2]} — keeping every output verifiable back to indexed records.`,
+          },
+          {
+            question: `What happens when ${recipe.domainNoun} encounters missing data?`,
+            latency: "94ms · Policy Gate",
+            chunks: [
+              {
+                source: "runtime/escalation-rules.md · §1.4",
+                score: "Score 0.95",
+                snippet: recipe.pillars[1],
+              },
+            ],
+            answer: `Instead of guessing missing facts, the system halts downstream mutation and invokes the configured clarification or human review flow: ${recipe.pillars[1]}.`,
+          },
+        ],
+      };
 
-  return {
-    template: "template-c",
-    eyebrow: override.eyebrow,
-    heroTitle: override.heroTitle,
-    heroSubtitle: override.heroSubtitle,
-    heroCtaLabel: override.primaryCta,
-    heroImage: "/images/page-telemetry.jpg",
-    stackBadges: override.stack,
-    overviewHeading: label,
-    overviewSubtitle: `Production-grade ${override.domainNoun} built around ${override.workflowFocus}.`,
-    overviewItems: [
-      {
-        title: "Structured Ingestion & Context",
-        description: override.capabilities[0],
-      },
-      {
-        title: "Verified Logic & Execution",
-        description: override.capabilities[1],
-      },
-      {
-        title: "Traceable Monitoring & Governance",
-        description: override.capabilities[2],
-      },
-    ],
-    architectureHeading: `Reliability Is Engineered Into Every Layer`,
-    architectureSubtitle: `Precision comes from combining clean software architecture, grounded data retrieval, and human-verified exception paths.`,
-    architectureSteps: [
-      {
-        title: "Deterministic API & Data Layer",
-        description:
-          "Schema-enforced inputs, transactional writes, and strict role permissions ensure downstream software stays clean and consistent.",
-      },
-      {
-        title: "Context-Aware AI Reasoning",
-        description:
-          "Specialized models perform classification, synthesis, extraction, and planning grounded in verified records rather than open guesses.",
-      },
-      {
-        title: "Human-in-the-Loop Governance",
-        description:
-          "Clear approval queues, full trace logs, and continuous evaluation checks keep operators firmly in control.",
-      },
-    ],
-    principleStatement:
-      "We build AI software the way critical infrastructure should be built: deterministic boundaries around every model call, full trace visibility in production, and zero opaque vendor lock-in.",
-    principleAuthor: "Kavya AI Solution",
-    principleRole: "SYSTEMS ARCHITECTURE STANDARD",
-    walkthroughHeading: `${label} Execution Walkthrough`,
-    walkthroughs: [
-      {
-        tag: "intake-and-triage",
-        title: "Stage 1 · Structured Intake & Context Assembly",
-        stages: [
+    case "interactive-chat-preview":
+      return {
+        kind: "interactive-chat-preview",
+        heading: `Live ${label} Interaction Preview`,
+        subtitle: `Explore how conversational turns execute verified lookups and enforce strict policy rules.`,
+        scenarios: [
           {
-            label: "Input Normalized",
-            detail: "Incoming request validated against typed schema constraints.",
+            name: "Verified Lookup Flow",
+            channel: "Web & Messaging",
+            userMessage: `Need an immediate status breakdown and next action for ${recipe.domainNoun}.`,
+            toolTrace: `verify_scope(user) -> ok | query_system(${recipe.stack[0]}) -> 3 matched records | policy_check -> pass`,
+            botResponse: `Verified across live system records: ${recipe.pillars[0]}. Your workflow status is synchronized and ready for review.`,
+            escalationRule: "Auto-escalate on mismatch",
           },
           {
-            label: "Permissions Checked",
-            detail: "User role and tenant boundary verified prior to data fetch.",
-          },
-          {
-            label: "Context Retrieved",
-            detail: "Relevant database rows and cited records assembled.",
+            name: "Bounded Escalation Flow",
+            channel: "Internal Copilot",
+            userMessage: "Approve exception override above standard threshold.",
+            toolTrace: "check_authority_limit() -> requires_human_signoff | bundle_context() -> attached",
+            botResponse: `Exception exceeds automated policy limits. Prepared a full context brief with trace ID and routed cleanly to the on-call owner.`,
+            escalationRule: "Strict role gate enforced",
           },
         ],
-        traceOutput: "status: context_verified · latency: 118ms · acl_scope: matched",
-      },
-      {
-        tag: "policy-verified-action",
-        title: "Stage 2 · Grounded Reasoning & Validation",
-        stages: [
+      };
+
+    case "bento-capabilities":
+      return {
+        kind: "bento-capabilities",
+        dark: recipe.navbarTheme === "light",
+        accentHex: recipe.accentHex,
+        eyebrow: `${label.toUpperCase()} CAPABILITIES`,
+        heading: `Core Engineering Building Blocks`,
+        items: [
           {
-            label: "Model Execution",
-            detail: "Structured JSON output generated with confidence score.",
+            tag: "FOUNDATION",
+            title: "Deterministic Execution Core",
+            description: recipe.pillars[0],
           },
           {
-            label: "Rule Verification",
-            detail: "Business invariants and schema types checked deterministically.",
+            tag: "DATA LAYER",
+            title: recipe.stack[0] || "Typed APIs",
+            description: `Native integration built cleanly over ${recipe.stack.slice(0, 2).join(" & ")}.`,
           },
           {
-            label: "Action Routed",
-            detail: "Committed cleanly via API or queued for human approval.",
+            tag: "SECURITY",
+            title: "Scoped Permissions",
+            description: "Role-based access controls and zero-retention boundaries on every call.",
+          },
+          {
+            tag: "WORKFLOW FIT",
+            title: "Targeted Bottleneck Resolution",
+            description: recipe.pillars[1],
+          },
+          {
+            tag: "OBSERVABILITY",
+            title: "Traceable Logs",
+            description: "Inspect latency, token spend, and step payloads in real time.",
+          },
+          {
+            tag: "OWNERSHIP",
+            title: "Full Repo Control",
+            description: recipe.pillars[2],
           },
         ],
-        traceOutput: "status: validated_ok · schema_check: passed · fallback: none",
-      },
-      {
-        tag: "observability-and-evals",
-        title: "Stage 3 · Live Telemetry & Audit Trail",
-        stages: [
+      };
+
+    case "split-comparison":
+      return {
+        kind: "split-comparison",
+        heading: `Generic Wrappers vs. Engineered ${label}`,
+        subtitle: `See how Kavya AI Solution structures ${recipe.domainNoun} for dependable daily production.`,
+        tabs: [
           {
-            label: "Trace Logged",
-            detail: "Full prompt, retrieved context, and tool payload archived.",
+            label: "Reliability & Guardrails",
+            legacyTitle: "Ad-Hoc Prompt Chains",
+            legacyPoints: [
+              "Unvalidated free-text LLM outputs break downstream JSON parsers",
+              "Silent retries overwrite duplicate records across CRMs and ERPs",
+              "No structured visibility into why a workflow branched incorrectly",
+            ],
+            kavyaTitle: `${label} Systems`,
+            kavyaPoints: [
+              recipe.pillars[0],
+              "Idempotent queue workers with dead-letter recovery on upstream errors",
+              "Full request traces, citation links, and confidence review gates",
+            ],
           },
           {
-            label: "Cost & SLA Tracked",
-            detail: "Per-execution token usage and response latency recorded.",
-          },
-          {
-            label: "Eval Regression",
-            detail: "Edge cases promoted into continuous benchmark datasets.",
+            label: "Ownership & Stack",
+            legacyTitle: "Closed No-Code Glue",
+            legacyPoints: [
+              "Opaque SaaS subscription pricing scaling unpredictably per step",
+              "Difficult version control, code review, or automated CI testing",
+              "Tight vendor lock-in blocking custom security requirements",
+            ],
+            kavyaTitle: "Clean Owned Software",
+            kavyaPoints: [
+              recipe.pillars[2],
+              `Standard ${recipe.stack.slice(0, 3).join(", ")} architecture maintained in Git`,
+              "Model-agnostic gateways ready for commercial or open-weight LLMs",
+            ],
           },
         ],
-        traceOutput: "status: audited · retention: tenant_isolated · eval_pass: 100%",
-      },
-    ],
-    relatedCards,
-    bottomCtaTitle: `The future of your ${label.toLowerCase()} stack starts here`,
-    bottomCtaLabel: "Book A Demo",
-  };
+      };
+
+    case "accordion-specs":
+      return {
+        kind: "accordion-specs",
+        heading: `${label} Technical Specifications`,
+        subtitle: `Key engineering guarantees, integration patterns, and deployment standards for ${recipe.domainNoun}.`,
+        items: [
+          {
+            title: "Schema Validation & Error Recovery",
+            summary: `${recipe.pillars[0]} When upstream APIs throttle or return partial responses, durable retry queues and fallback routing preserve state without duplicating side effects.`,
+            tags: ["Typed JSON", "Idempotency", "Dead-Letter Queues"],
+          },
+          {
+            title: "Security, Access Control & Data Boundaries",
+            summary:
+              "Every retrieval index and tool invocation honors authenticated user permissions. Systems deploy cleanly inside your private cloud or managed environment with scoped secrets.",
+            tags: ["RBAC", "Private Cloud", "Zero Training Retention"],
+          },
+          {
+            title: "Evaluation Suites & Production Observability",
+            summary: `${recipe.pillars[1]} Continuous telemetry logs latency, accuracy checks, and escalation frequency so your engineering team maintains full confidence over time.`,
+            tags: recipe.stack.slice(0, 3),
+          },
+          {
+            title: "Repository Handover & Codebase Ownership",
+            summary: `${recipe.pillars[2]} Delivered with clean TypeScript/Python modules, automated tests, environment manifests, and operator documentation.`,
+            tags: ["100% Client IP", "CI/CD Ready", "Runbooks"],
+          },
+        ],
+      };
+
+    case "timeline-roadmap":
+      return {
+        kind: "timeline-roadmap",
+        heading: `How We Ship ${label}`,
+        subtitle: "Four focused delivery stages from discovery scope to production hardening.",
+        phases: [
+          {
+            phase: "PHASE 01",
+            title: "Workflow Discovery",
+            details: "Map trigger events, API schemas, data sensitivity, and edge cases.",
+            deliverable: "Architecture Spec",
+          },
+          {
+            phase: "PHASE 02",
+            title: "Core Pipeline Build",
+            details: `Implement ${recipe.stack.slice(0, 2).join(" & ")} backbone with strict tool contracts.`,
+            deliverable: "Staging Prototype",
+          },
+          {
+            phase: "PHASE 03",
+            title: "Eval & Guardrails",
+            details: "Run regression benchmarks, exception routing, and latency tuning.",
+            deliverable: "Eval Scorecard",
+          },
+          {
+            phase: "PHASE 04",
+            title: "Production Handover",
+            details: "Deploy cleanly into your stack with dashboards and team runbooks.",
+            deliverable: "Live Production Repo",
+          },
+        ],
+      };
+
+    case "taupe-cards":
+      return {
+        kind: "taupe-cards",
+        heading: `${label}: Built for reliable production execution`,
+        bgHex: "#A38F7A",
+        cards: [
+          { title: "Grounded in real workflows", description: recipe.pillars[0] },
+          { title: "Guarded against edge failures", description: recipe.pillars[1] },
+          { title: "Maintained like core software", description: recipe.pillars[2] },
+        ],
+      };
+
+    case "sticky-catalog":
+      return {
+        kind: "sticky-catalog",
+        cardBgHex: "#8BA2B7",
+        groups: [
+          {
+            id: "core-capabilities",
+            anchorLabel: "Core Modules",
+            title: `${label} Components`,
+            description: `Modular capabilities for ${recipe.domainNoun} built to plug directly into your software environment.`,
+            ctaLabel: "Scope Modules",
+            cards: [
+              {
+                eyebrow: "PRIMARY ARCHITECTURE",
+                title: `${label} Execution Core`,
+                description: recipe.pillars[0],
+                linkLabel: "Request Architecture Spec",
+                href: "/demo",
+              },
+              {
+                eyebrow: "WORKFLOW GUARDRAILS",
+                title: "Escalation & Policy Routing",
+                description: recipe.pillars[1],
+                linkLabel: "See Our Approach",
+                href: "/company/our-approach",
+              },
+              {
+                eyebrow: "STACK OWNERSHIP",
+                title: recipe.stack.slice(0, 3).join(" · "),
+                description: recipe.pillars[2],
+                linkLabel: "Check How We Work",
+                href: "/company/how-we-work",
+              },
+            ],
+          },
+          {
+            id: "integration-specs",
+            anchorLabel: "Integration & Security",
+            title: "API Bridges & Governance",
+            description:
+              "Connect securely into existing CRMs, relational databases, and identity providers with zero fragile scripts.",
+            ctaLabel: "Plan Integration",
+            cards: [
+              {
+                eyebrow: "CONNECTORS",
+                title: "Typed Third-Party API Wrappers",
+                description:
+                  "OAuth vaults, HMAC verification, and schema checks protect legacy endpoints from malformed inputs.",
+                linkLabel: "Explore API Bridges",
+                href: "/services/third-party-api-integration",
+              },
+              {
+                eyebrow: "PRIVATE HOSTING",
+                title: "Zero Vendor Lock-In",
+                description:
+                  "Deploy cleanly into your own cloud account with full repository ownership.",
+                linkLabel: "Read FAQs",
+                href: "/resources/faqs",
+              },
+            ],
+          },
+        ],
+      };
+
+    case "alternating-showcase":
+      return {
+        kind: "alternating-showcase",
+        heading: `Inside the ${label} Architecture`,
+        rows: [
+          {
+            monoTag: "LIVE SYSTEM EXECUTION",
+            title: "Connected to Real Operational State",
+            summary: `We wire ${label} directly into your real databases and operational APIs—combining structured SQL accuracy with generative reasoning.`,
+            bullets: [recipe.pillars[0], recipe.pillars[1]],
+            image: "/images/page-collab-1.jpg",
+          },
+          {
+            monoTag: "PRODUCTION GOVERNANCE",
+            title: "Audit Trails & Human Control",
+            summary: `Every autonomous decision or document extraction carries clear lineage, latency telemetry, and human approval checkpoints.`,
+            bullets: [
+              recipe.pillars[2],
+              `Built cleanly over ${recipe.stack.join(", ")}`,
+            ],
+            image: "/images/page-laptop.jpg",
+          },
+        ],
+      };
+
+    case "architecture-loop":
+      return {
+        kind: "architecture-loop",
+        heading: "Reliability Is Engineered Into Every Layer",
+        subtitle: `Precision in ${recipe.domainNoun} comes from uniting deterministic APIs, grounded AI reasoning, and human verification.`,
+        steps: [
+          {
+            title: "Deterministic API & Schema Gate",
+            description: recipe.pillars[0],
+          },
+          {
+            title: "Grounded AI Reasoning",
+            description: recipe.pillars[1],
+          },
+          {
+            title: "Human-in-the-Loop Governance",
+            description: recipe.pillars[2],
+          },
+        ],
+      };
+
+    case "metrics-banner":
+      return {
+        kind: "metrics-banner",
+        heading: `Engineering standards across ${label}`,
+        metrics: recipe.metrics,
+      };
+
+    case "statement-card":
+      return {
+        kind: "statement-card",
+        bgHex: "#8299AE",
+        statement:
+          "We build AI software the way critical infrastructure should be built: deterministic boundaries around every model call, full trace visibility in production, and zero opaque vendor lock-in.",
+        author: "Kavya AI Solution",
+        role: "SYSTEMS ARCHITECTURE STANDARD",
+      };
+
+    case "walkthrough-stage":
+      return {
+        kind: "walkthrough-stage",
+        heading: `${label} Execution Walkthrough`,
+        items: [
+          {
+            tag: "intake-and-triage",
+            title: "Stage 1 · Structured Intake & ACL Check",
+            stages: [
+              { label: "Input Normalized", detail: "Typed schema validated at ingress." },
+              { label: "Scope Verified", detail: "User permissions & tenant boundaries checked." },
+              { label: "Context Assembled", detail: "Live records + cited documents fetched." },
+            ],
+            traceOutput: "status: context_verified · latency: 118ms · acl_scope: matched",
+          },
+          {
+            tag: "policy-verified-action",
+            title: "Stage 2 · Grounded Reasoning & Validation",
+            stages: [
+              { label: "Structured Output", detail: "JSON payload generated with confidence score." },
+              { label: "Invariant Check", detail: "Deterministic rules verified before mutation." },
+              { label: "Action Routed", detail: "Committed cleanly via API or queued for approval." },
+            ],
+            traceOutput: "status: validated_ok · schema_check: passed · fallback: none",
+          },
+          {
+            tag: "observability-and-evals",
+            title: "Stage 3 · Live Telemetry & Regression Evals",
+            stages: [
+              { label: "Trace Archived", detail: "Prompt, citations, and tool args logged." },
+              { label: "SLA Tracked", detail: "Latency & token metrics recorded per run." },
+              { label: "Eval Promoted", detail: "Edge cases captured in benchmark suite." },
+            ],
+            traceOutput: "status: audited · retention: tenant_isolated · eval_pass: 100%",
+          },
+        ],
+      };
+
+    case "inline-form":
+      return {
+        kind: "inline-form",
+        bgHex: "#212A42",
+        heading: `Planning ${label}?`,
+        description: `Tell us about the workflows, integrations, and reliability goals behind your ${recipe.domainNoun} roadmap.`,
+        contextTitle: label,
+      };
+
+    case "related-cards": {
+      const cards =
+        siblings.length >= 3
+          ? siblings.map((s) => ({
+              badge: "CAPABILITY",
+              systemPair: s.label,
+              category: navMeta?.categoryTitle || "Kavya AI",
+              title: s.description || `Explore ${s.label} engineering scope`,
+              href: s.href,
+            }))
+          : [
+              {
+                badge: "CAPABILITY",
+                systemPair: "Custom AI Agents",
+                category: "Services",
+                title: "Tool-Calling Autonomous Agents With Strict Guardrails",
+                href: "/services/custom-ai-agents",
+              },
+              {
+                badge: "RETRIEVAL",
+                systemPair: "Production RAG",
+                category: "Services",
+                title: "Citation-Grounded Hybrid Search Over Internal Records",
+                href: "/services/retrieval-augmented-generation",
+              },
+              {
+                badge: "PROCESS",
+                systemPair: "How We Work",
+                category: "Company",
+                title: "From Technical Discovery to Production Hardening",
+                href: "/company/how-we-work",
+              },
+            ];
+      return {
+        kind: "related-cards",
+        heading: "Explore Related Capabilities",
+        cards,
+      };
+    }
+
+    case "motion-cta":
+      return {
+        kind: "motion-cta",
+        headline: `Deploy ${label} with Kavya AI Solution`,
+        ctaLabel: "Book A Demo",
+        ctaHref: "/demo",
+      };
+  }
 }
 
-export function getSubpageContent(href: string): SubpageConfig | null {
-  const override = ROUTE_OVERRIDES[href];
-  if (!override) return null;
+export function getSubpageContent(href: string): ModularPageConfig | null {
+  const recipe = ROUTE_RECIPES.find((r) => r.href === href);
+  if (!recipe) return null;
 
-  if (override.template === "template-a") {
-    return buildTemplateA(override, href);
-  }
-  if (override.template === "template-b") {
-    return buildTemplateB(override, href);
-  }
-  return buildTemplateC(override, href);
+  return {
+    href: recipe.href,
+    navbarTheme: recipe.navbarTheme,
+    hero: buildHero(recipe),
+    sections: recipe.sectionSequence.map((kind) => buildSection(kind, recipe)),
+  };
 }
