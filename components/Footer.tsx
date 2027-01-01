@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { FOOTER_COLUMNS } from "@/lib/content";
-import { ScaleLogoMark } from "./BrandLogos";
+import { BrandMark } from "./navigation/BrandMark";
 
 export function Footer() {
   return (
@@ -10,8 +10,8 @@ export function Footer() {
         {/* Top Row: Logo + 5 Columns */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-12 gap-10 pb-20">
           <div className="col-span-2 sm:col-span-3 lg:col-span-2">
-            <Link href="/" aria-label="Scale AI">
-              <ScaleLogoMark className="w-6 h-6 text-white" />
+            <Link href="/" aria-label="Kavya AI Solution">
+              <BrandMark light={false} />
             </Link>
           </div>
 
@@ -39,7 +39,7 @@ export function Footer() {
         {/* Display Tagline */}
         <div className="pt-8 pb-16">
           <h2 className="text-[clamp(40px,6.3vw,92px)] font-normal leading-[1.03] tracking-[-0.03em] text-white max-w-[1160px]">
-            Reliable AI for the world’s most important decisions
+            Reliable AI systems for real-world business operations
           </h2>
         </div>
 
@@ -66,19 +66,19 @@ export function Footer() {
 
           <div className="font-mono text-[10.5px] tracking-[0.06em] uppercase text-neutral-400 text-left sm:text-right space-y-1.5">
             <div>
-              MANAGE YOUR{" "}
-              <Link href="/demo" className="underline underline-offset-4 hover:text-white">
-                COOKIE PREFERENCES
+              ENGINEERED BY{" "}
+              <Link href="/company/about-us" className="underline underline-offset-4 hover:text-white">
+                KAVYA AI SOLUTION
               </Link>
             </div>
             <div>
-              COPYRIGHT © 2026 SCALE AI, INC. ALL RIGHTS RESERVED{" "}
-              <Link href="/demo" className="underline underline-offset-4 hover:text-white">
-                TERMS OF USE
+              COPYRIGHT © 2026 KAVYA AI SOLUTION. ALL RIGHTS RESERVED{" "}
+              <Link href="/resources/faqs" className="underline underline-offset-4 hover:text-white">
+                FAQS
               </Link>{" "}
               &amp;{" "}
               <Link href="/demo" className="underline underline-offset-4 hover:text-white">
-                PRIVACY POLICY
+                CONTACT
               </Link>
             </div>
           </div>

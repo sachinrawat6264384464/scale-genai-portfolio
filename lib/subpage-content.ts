@@ -372,7 +372,38 @@ const ROUTE_RECIPES: RouteRecipe[] = [
     ],
   },
 
-  // ── SERVICES: CUSTOM AI DEVELOPMENT (3 distinct architectures) ──────────
+  // ── SERVICES: CUSTOM AI DEVELOPMENT (4 distinct architectures) ──────────
+  {
+    href: "/services/saas-platform-development",
+    navbarTheme: "dark",
+    heroVariant: "centered-terminal",
+    accentHex: "#38BDF8",
+    eyebrow: "Services · Custom AI Development",
+    title: "Full-Stack SaaS Platform Engineering.",
+    subtitle:
+      "End-to-end multi-tenant SaaS products built from the ground up—complete with workspace isolation, Stripe billing, RBAC auth, metered AI usage, and admin consoles.",
+    ctaLabel: "Scope Your SaaS Build",
+    domainNoun: "multi-tenant SaaS platform development",
+    stack: ["Next.js", "TypeScript", "PostgreSQL RLS", "Stripe Billing", "Redis"],
+    pillars: [
+      "Multi-tenant workspace & organization isolation with role-based permissions",
+      "Automated subscription tiers, usage metering, Stripe webhooks & customer portals",
+      "Embedded AI copilots, background job workers, API keys, and clean repo ownership",
+    ],
+    metrics: [
+      { value: "Multi-Tenant", label: "Workspace Isolation" },
+      { value: "Billing-Ready", label: "Metered & Subscriptions" },
+      { value: "100%", label: "Full Codebase IP" },
+    ],
+    sectionSequence: [
+      "bento-capabilities",
+      "interactive-pipeline",
+      "split-comparison",
+      "timeline-roadmap",
+      "accordion-specs",
+      "inline-form",
+    ],
+  },
   {
     href: "/services/custom-ai-applications",
     navbarTheme: "light",
@@ -1335,6 +1366,7 @@ const ROUTE_HERO_VISUALS: Record<
   "/services/enterprise-knowledge-assistants": { image: "/images/page-collab-1.jpg", enable3D: true, threeDStyle: "neural-network" },
   "/services/semantic-hybrid-search": { image: "/images/nav-services.jpg", enable3D: true, threeDStyle: "neural-network" },
   "/services/document-intelligence": { image: "/images/page-laptop.jpg" },
+  "/services/saas-platform-development": { image: "/images/page-glass-studio.jpg", enable3D: true, threeDStyle: "orbital-core" },
   "/services/custom-ai-applications": { image: "/images/page-collab-2.jpg", enable3D: true, threeDStyle: "orbital-core" },
   "/services/ai-powered-web-applications": { image: "/images/page-glass-studio.jpg", enable3D: true, threeDStyle: "neural-network" },
   "/services/backend-api-development": { image: "/images/page-servers.jpg", enable3D: true, threeDStyle: "orbital-core" },

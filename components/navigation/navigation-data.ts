@@ -103,6 +103,7 @@ export const NAVIGATION_DATA: TopNavCategory[] = [
         title: "Custom AI Development",
         icon: Code2,
         items: [
+          { label: "SaaS Platform Development", href: "/services/saas-platform-development" },
           { label: "Custom AI Applications", href: "/services/custom-ai-applications" },
           { label: "AI-powered Web Applications", href: "/services/ai-powered-web-applications" },
           { label: "Backend & API Development", href: "/services/backend-api-development" },
