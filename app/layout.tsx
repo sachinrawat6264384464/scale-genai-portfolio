@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Scale GenAI Portfolio | Scale AI",
+  title: "Kavya AI Solution | Innovate • Automate • Grow",
   description:
-    "Scale GenerativeAI Portfolio gives teams the tools to build, deploy, and continuously improve agents that reason over your data, run reliably at scale, and get smarter every time they're used.",
+    "Kavya AI Solution engineers production AI agents, multi-tenant SaaS platforms, hybrid RAG systems, and intelligent automation wired directly into your stack.",
 };
 
 export default function RootLayout({

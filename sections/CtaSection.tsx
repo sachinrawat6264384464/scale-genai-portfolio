@@ -24,13 +24,13 @@ export function CtaSection() {
       <div className="max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left CTA Copy */}
         <div className="lg:col-span-5 z-10">
-          <h2 className="text-[38px] sm:text-[46px] lg:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-white max-w-[440px]">
-            See how SGP can transform your business
+          <h2 className="text-[38px] sm:text-[46px] lg:text-[52px] font-normal leading-[1.08] tracking-[-0.025em] text-white max-w-[460px]">
+            See what Kavya AI Solution can build for your business
           </h2>
 
-          <p className="mt-5 text-[15px] leading-[1.6] text-neutral-400 max-w-[360px]">
-            Our team will walk you through SGP in the context of your actual
-            environment not a generic demo.
+          <p className="mt-5 text-[15px] leading-[1.6] text-neutral-400 max-w-[380px]">
+            We will map your SaaS platform, agentic workflows, or RAG knowledge
+            architecture around your real APIs and operational stack.
           </p>
 
           <Link
@@ -38,7 +38,7 @@ export function CtaSection() {
             className="group mt-8 inline-flex items-center bg-white hover:bg-[#B8B8B8] text-black rounded-[6px] p-[3px] pl-5 gap-4 transition-colors duration-200"
           >
             <span className="text-[14px] font-medium tracking-[-0.01em]">
-              Talk To An Expert
+              Let&apos;s Talk
             </span>
             <span className="w-9 h-9 rounded-[4px] bg-black text-white flex items-center justify-center">
               <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -46,7 +46,7 @@ export function CtaSection() {
           </Link>
         </div>
 
-        {/* Right 3 Perspective-Stacked SGP App Mockups */}
+        {/* Right 3 Perspective-Stacked Kavya AI App Mockups */}
         <div
           className="lg:col-span-7 relative h-[460px] sm:h-[520px] flex items-center justify-end"
           style={{ perspective: "1300px" }}

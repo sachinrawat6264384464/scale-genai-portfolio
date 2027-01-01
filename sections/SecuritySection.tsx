@@ -13,8 +13,8 @@ export function SecuritySection() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
           {/* Left Heading + Trigger */}
           <div className="md:col-span-6">
-            <h2 className="text-[32px] sm:text-[38px] lg:text-[42px] font-normal leading-[1.14] tracking-[-0.025em] max-w-[440px]">
-              Security that holds up to government standards
+            <h2 className="text-[32px] sm:text-[38px] lg:text-[42px] font-normal leading-[1.14] tracking-[-0.025em] max-w-[460px]">
+              Security, privacy, and access control engineered from day one
             </h2>
 
             <button
@@ -22,12 +22,12 @@ export function SecuritySection() {
               onClick={() => setShowDetails((prev) => !prev)}
               className="mt-14 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#111111] hover:opacity-70 transition-opacity cursor-pointer"
             >
-              <span>View safety standards</span>
+              <span>View architecture safeguards</span>
               <span>{showDetails ? "−" : "+"}</span>
             </button>
           </div>
 
-          {/* Right Stacked Compliance Pills */}
+          {/* Right Stacked Security Architecture Pills */}
           <div className="md:col-span-5 md:col-start-8 flex flex-col items-start gap-2.5">
             {SECURITY_BADGES.map((badge) => (
               <span
@@ -40,7 +40,7 @@ export function SecuritySection() {
           </div>
         </div>
 
-        {/* Optional expandable compliance detail drawer */}
+        {/* Expandable Security Architecture Drawer */}
         <AnimatePresence>
           {showDetails && (
             <motion.div
@@ -49,33 +49,33 @@ export function SecuritySection() {
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden mt-8"
             >
-              <div className="bg-white/60 backdrop-blur-sm border border-black/10 rounded-[10px] p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-[13px]">
+              <div className="bg-white/70 backdrop-blur-sm border border-black/10 rounded-[10px] p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-[13px]">
                 <div>
-                  <div className="font-semibold mb-1">DoD IL4 Provisional</div>
+                  <div className="font-semibold mb-1">Private Cloud Deployment</div>
                   <p className="text-neutral-700">
-                    Authorized for Controlled Unclassified Information (CUI) in
-                    defense workloads.
+                    Deploy cleanly into your AWS, GCP, Azure, or Vercel account
+                    with scoped secrets and VPC isolation.
                   </p>
                 </div>
                 <div>
-                  <div className="font-semibold mb-1">SOC 2 Type II</div>
+                  <div className="font-semibold mb-1">Role-Based Access</div>
                   <p className="text-neutral-700">
-                    Continuous third-party audited security, availability, and
-                    confidentiality controls.
+                    Every RAG retrieval query and tool call respects workspace
+                    tenancy and authenticated user scopes.
                   </p>
                 </div>
                 <div>
-                  <div className="font-semibold mb-1">ISO 27001</div>
+                  <div className="font-semibold mb-1">Zero Training Retention</div>
                   <p className="text-neutral-700">
-                    Certified global information security management system
-                    across all SGP services.
+                    API configurations keep proprietary business records isolated
+                    from public foundation model training.
                   </p>
                 </div>
                 <div>
-                  <div className="font-semibold mb-1">FedRAMP High</div>
+                  <div className="font-semibold mb-1">Full Audit Traces</div>
                   <p className="text-neutral-700">
-                    Meets the federal government’s highest standard for sensitive
-                    cloud data protection.
+                    Inspect structured inputs, retrieved chunks, latency, and
+                    approved mutations per execution run.
                   </p>
                 </div>
               </div>
@@ -83,13 +83,18 @@ export function SecuritySection() {
           )}
         </AnimatePresence>
 
-        {/* Wide Rounded-Top Military Operations Photo */}
+        {/* Wide Rounded-Top Enterprise Infrastructure Image */}
         <div className="mt-14 rounded-t-[16px] overflow-hidden bg-black h-[320px] sm:h-[440px] lg:h-[520px] relative">
           <img
-            src="/images/security-ops.jpg"
-            alt="Defense communications specialist operating secure laptop"
+            src="/images/page-servers.jpg"
+            alt="Isolated enterprise infrastructure corridor engineered by Kavya AI Solution"
             className="w-full h-full object-cover object-center"
           />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-8 sm:p-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-300">
+              TENANT-ISOLATED INFRASTRUCTURE · PARAMETERIZED APIS · FULL CODE OWNERSHIP
+            </div>
+          </div>
         </div>
       </div>
     </section>

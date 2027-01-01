@@ -71,7 +71,7 @@ function ProcessPipelineDiagram({ activeStep }: { activeStep: number }) {
     <svg
       viewBox="0 0 820 470"
       className="w-full h-auto max-w-[820px] select-none overflow-visible"
-      aria-label="SGP 4-Step Pipeline Isometric Architecture"
+      aria-label="Kavya AI 4-Step Pipeline Isometric Architecture"
     >
       <defs>
         <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">

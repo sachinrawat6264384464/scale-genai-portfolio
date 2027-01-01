@@ -304,15 +304,14 @@ export function FlywheelSection() {
             className="hidden lg:block lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2 lg:w-[35%] z-0"
           >
             <h2 className="text-[38px] xl:text-[42px] font-normal leading-[1.12] tracking-[-0.025em] text-[#111111]">
-              The more you use it
+              Continuous telemetry.
               <br />
-              the smarter it gets.
+              Compounding reliability.
             </h2>
             <p className="mt-5 text-[14.5px] leading-[1.6] text-neutral-700 max-w-[360px]">
-              SGP captures behavioral data from institutional knowledge, encodes
-              expert judgement, continuously improves agent performance over
-              time. The result: agents that make better outputs, without
-              requiring manual retraining cycles.
+              Kavya AI Solution instruments every workflow with trace evaluation
+              and operator feedback—turning production edge cases into stronger
+              prompts, cleaner schemas, and higher agent reliability over time.
             </p>
           </motion.div>
 

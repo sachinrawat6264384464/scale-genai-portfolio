@@ -98,7 +98,7 @@ export function DialectSection() {
           <svg
             viewBox="0 0 1060 490"
             className="w-full h-full select-none"
-            aria-label="Scale AI Dialect Decision Map"
+            aria-label="Kavya AI Operational Decision Architecture Diagram"
           >
             {/* Curved Bezier Edges */}
             {nodes.map((node) => {
@@ -215,26 +215,25 @@ export function DialectSection() {
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-6">
             <h2 className="text-[30px] sm:text-[36px] font-normal leading-[1.18] tracking-[-0.02em] text-[#111111] max-w-[560px]">
-              Your Dialect emerges from the feedback loop. Shaping AI to think
-              like your best employees.
+              Your operational logic encoded cleanly—guiding AI agents to follow
+              how your business works.
             </h2>
 
             <Link
-              href="/demo"
+              href="/company/our-approach"
               className="group inline-flex items-center gap-2 mt-6 text-[14px] font-medium text-[#111111] hover:text-black"
             >
-              <span>Learn more</span>
+              <span>Explore our engineering approach</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 
           <div className="lg:col-span-5 lg:col-start-8">
             <p className="text-[14.5px] leading-[1.6] text-neutral-700">
-              At its core, Scale AI Dialect is a decision map that sets you
-              apart from the competition. It doesn’t just track how data flows,
-              but how decisions are made. As your decision layer improves, the
-              ‘why’ is learned and encoded by expert judgements, eventually
-              becoming as autonomous as your guardrails allow it.
+              At Kavya AI Solution, reliable AI means pairing reasoning models with
+              explicit business rules, structured branching workflows, and
+              human-in-the-loop checkpoints—so autonomous execution always stays
+              aligned with your policies and data permissions.
             </p>
           </div>
         </div>

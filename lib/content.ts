@@ -1,155 +1,3 @@
-export interface DropdownColumn {
-  label?: string;
-  links: { label: string; href: string }[];
-}
-
-export interface DropdownMedia {
-  type: "image" | "laptop-ui";
-  src?: string;
-  title?: string;
-  href?: string;
-}
-
-export interface NavItem {
-  id: string;
-  label: string;
-  columns: DropdownColumn[];
-  media: DropdownMedia[];
-}
-
-export const NAV_ITEMS: NavItem[] = [
-  {
-    id: "frontier-data",
-    label: "Frontier Data",
-    columns: [
-      {
-        links: [
-          { label: "RL Environments", href: "#process" },
-          { label: "Off The Shelf", href: "#stack" },
-          { label: "Experts", href: "#flywheel" },
-          { label: "For Physical AI", href: "#security" },
-          { label: "For Government", href: "#security" },
-        ],
-      },
-    ],
-    media: [
-      {
-        type: "image",
-        src: "/images/dropdown-frontier.jpg",
-        href: "#process",
-      },
-    ],
-  },
-  {
-    id: "solutions",
-    label: "Solutions",
-    columns: [
-      {
-        links: [
-          { label: "Enterprise", href: "#stack" },
-          { label: "US Public Sector", href: "#security" },
-          { label: "Global Public Sector", href: "#security" },
-        ],
-      },
-      {
-        label: "By Industry",
-        links: [
-          { label: "Insurance", href: "#testimonials" },
-          { label: "Healthcare", href: "#trust" },
-          { label: "National Security", href: "#security" },
-        ],
-      },
-    ],
-    media: [
-      {
-        type: "image",
-        src: "/images/dropdown-solutions.jpg",
-        href: "#stack",
-      },
-    ],
-  },
-  {
-    id: "test-evals",
-    label: "Test & Evals",
-    columns: [
-      {
-        links: [
-          { label: "Model Developers", href: "#differentiators" },
-          { label: "Public Sector", href: "#security" },
-          { label: "Enterprise", href: "#differentiators" },
-          { label: "Frontier Leaderboards", href: "#flywheel" },
-        ],
-      },
-    ],
-    media: [
-      {
-        type: "laptop-ui",
-        href: "#differentiators",
-      },
-    ],
-  },
-  {
-    id: "research",
-    label: "Research",
-    columns: [
-      {
-        label: "Research",
-        links: [
-          { label: "Research Papers", href: "#dialect" },
-          { label: "Labs", href: "#dialect" },
-          { label: "Research Blog", href: "#flywheel" },
-          { label: "Research Careers", href: "/demo" },
-        ],
-      },
-    ],
-    media: [
-      {
-        type: "image",
-        src: "/images/dropdown-research.jpg",
-        href: "#dialect",
-      },
-    ],
-  },
-  {
-    id: "company",
-    label: "Company",
-    columns: [
-      {
-        label: "Discover",
-        links: [
-          { label: "About", href: "#trust" },
-          { label: "Contact us", href: "/demo" },
-          { label: "Careers", href: "/demo" },
-          { label: "Blog", href: "#testimonials" },
-        ],
-      },
-      {
-        label: "Resources",
-        links: [
-          { label: "Security", href: "#security" },
-          { label: "Events", href: "/demo" },
-          { label: "Partnerships", href: "#testimonials" },
-          { label: "Documentation", href: "#differentiators" },
-        ],
-      },
-    ],
-    media: [
-      {
-        type: "image",
-        src: "/images/dropdown-tank.jpg",
-        title: "Read the Agentic Planning eBook",
-        href: "/demo",
-      },
-      {
-        type: "image",
-        src: "/images/dropdown-globe.jpg",
-        title: "Arabic-First AI: Building From the Ground Up",
-        href: "/demo",
-      },
-    ],
-  },
-];
-
 export interface ProcessStep {
   badge: string;
   title: string;
@@ -162,38 +10,38 @@ export interface ProcessStep {
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    badge: "SGP 1 OF 4",
-    title: "Connect Data",
+    badge: "KAVYA 1 OF 4",
+    title: "Connect Systems & Data",
     description:
-      "Connect to enterprise data from your sources, wherever they live. Our engine ingests, labels, and structures it, getting it AI-ready with your data staying right where it is.",
+      "Connect relational databases, CRMs, ERPs, PDFs, and messaging channels. Our ingestion layer indexes, normalizes, and scopes permissions while your data stays in your cloud.",
     badgeBg: "#282C4A",
     badgeText: "#C7D2FE",
     accentColor: "#636AA6",
   },
   {
-    badge: "SGP 2 OF 4",
-    title: "Build + Execute",
+    badge: "KAVYA 2 OF 4",
+    title: "Build SaaS & Agents",
     description:
-      "Deploy, host, and orchestrate agents that reason over your data. Implementation supports long-running async workflows, multi-agent coordination, and any model ",
-    highlight: "(again with no vendor lock-in).",
+      "Engineer multi-tenant SaaS platforms, tool-calling AI agents, and resilient API workflows with typed JSON contracts and ",
+    highlight: "zero vendor lock-in.",
     badgeBg: "#163523",
     badgeText: "#A7F3D0",
     accentColor: "#2F6844",
   },
   {
-    badge: "SGP 3 OF 4",
-    title: "Evaluate + Monitor",
+    badge: "KAVYA 3 OF 4",
+    title: "Validate + Monitor",
     description:
-      "Automated and human feedback is received to manage, debug, and improve agent performance through semantic layer monitoring, evaluation scoring, and full trace transparency, so you get visibility in real time.",
+      "Automated schema checks, CI evaluation suites, and human approval queues verify every action in staging and production with full step-by-step latency and cost telemetry.",
     badgeBg: "#C7B29B",
     badgeText: "#111111",
     accentColor: "#C7B29B",
   },
   {
-    badge: "SGP 4 OF 4",
-    title: "Learn + Improve",
+    badge: "KAVYA 4 OF 4",
+    title: "Automate + Scale",
     description:
-      "Human feedback is ingested back into the model engine as a learning signal. Operations telemetry becomes training data, making the agent self-improving over time, so your systems keep pace with the frontier without rebuilding from scratch.",
+      "Real edge cases and operator reviews feed back into your evaluation benchmarks and prompts—making workflows more dependable as usage scales across teams.",
     badgeBg: "#7D6496",
     badgeText: "#111111",
     accentColor: "#8A6EA6",
@@ -203,42 +51,45 @@ export const PROCESS_STEPS: ProcessStep[] = [
 export const STACK_CARDS = [
   {
     id: "data",
-    title: "Your data",
+    title: "Your Data & APIs",
     color: "#6D5A82",
     description:
-      "Connect to data sources like Confluence, SharePoint, S3, and more. SGP structures that data through optimized bespoke pipelines, not a generic one.",
+      "Connect directly to PostgreSQL, CRMs, ERPs, Google Drive, Notion, and webhook streams through parameterized, permission-aware retrieval pipelines.",
   },
   {
     id: "cloud",
-    title: "Your Cloud",
+    title: "Your SaaS & Cloud",
     color: "#AA957D",
     description:
-      "Deploy securely within your own VPC. Full support for AWS, Azure, and GCP with enterprise-grade governance at every layer.",
+      "Ship custom multi-tenant SaaS platforms and internal portals on Vercel, AWS, GCP, or Azure with full repository, database, and billing ownership.",
   },
   {
     id: "models",
-    title: "Your models",
+    title: "Your Models",
     color: "#6E8BA5",
     description:
-      "Test, fine-tune, and deploy across all major models — OpenAI, Google, Meta, Mistral, and more. Switch without rebuilding. Optimize without starting over.",
+      "Route across OpenAI, Anthropic, Gemini, or open-weight models through unified SDK gateways—switch models cleanly without rewriting business logic.",
   },
 ];
 
 export const TRUST_CARDS = [
   {
-    title: "All Your Data. AI-Ready.",
+    title: "Full-Stack SaaS Platforms",
+    image: "/images/page-glass-studio.jpg",
     description:
-      "Every agent is built and tested against your specific enterprise standards — your workflows, your rules, your definition of good — before it ever touches production.",
+      "Multi-tenant workspaces, role-based permissions, Stripe subscription billing, metered usage, admin dashboards, and embedded AI copilots engineered cleanly in Next.js and TypeScript.",
   },
   {
-    title: "Agent execution + operation",
+    title: "Autonomous AI Agents & Workflows",
+    image: "/images/page-hero-night.jpg",
     description:
-      "Scale manages the full complexity of running agents at enterprise scale — long running, async, and multi-agent workflows — so your team can focus on outcomes, not operations.",
+      "Goal-driven agents and durable automation pipelines with schema-validated tool calling, retries, and clean escalation into CRM, ERP, and support queues.",
   },
   {
-    title: "Reliable and trustworthy deployment",
+    title: "Grounded RAG & Reliable Integration",
+    image: "/images/page-laptop.jpg",
     description:
-      "Every agent that goes into production comes with a full audit trail, source-cited outputs, and enterprise-specific oversight built in so you always know what your AI did and why.",
+      "Hybrid vector + keyword search with inline source citations, access-control filtering, and full execution audit logs so you always know what your AI did and why.",
   },
 ];
 
@@ -252,35 +103,35 @@ export interface FlywheelStep {
 export const FLYWHEEL_STEPS: FlywheelStep[] = [
   {
     counter: "01  |  04",
-    label: "USAGE BECOMES DATA",
+    label: "PRODUCTION TELEMETRY",
     accent: "#7D6496",
     headline:
-      "Every query, decision, and outcome is captured and structured automatically. Nothing is wasted.",
+      "Every agent run, retrieval match, and API mutation is traced with clear latency and cost telemetry.",
   },
   {
     counter: "02  |  04",
     label: "HUMAN IN THE LOOP",
     accent: "#AA957D",
     headline:
-      "Capture human feedback and transform raw usage signals into structured, high-quality data.",
+      "Ambiguous cases pause for operator review and turn edge corrections into structured test datasets.",
   },
   {
     counter: "03  |  04",
-    label: "DATA FUELS IMPROVEMENT",
+    label: "EVAL-DRIVEN REFINEMENT",
     accent: "#193823",
     headline:
-      "Real usage data is converted into targeted improvements; no manual work, no waiting.",
+      "Prompts, retrieval weights, and schema rules are verified against real cases before every release.",
   },
   {
     counter: "04  |  04",
-    label: "IMPROVEMENT COMPOUNDS",
+    label: "DEPENDABLE SCALE",
     accent: "#6E8BA5",
     headline:
-      "Higher-quality agents get used more. More usage generates better data. The cycle continues.",
+      "Reliable automation earns team trust, unlocks higher workflow coverage, and compounds value.",
   },
 ];
 
-export type DiffProviderKey = "sgp" | "openSource" | "inHouse" | "modelBuilder";
+export type DiffProviderKey = "kavya" | "nocode" | "scripts" | "wrappers";
 
 export interface DiffCell {
   supported: boolean;
@@ -297,159 +148,187 @@ export const DIFFERENTIATOR_COLUMNS: {
   label: string;
   primary?: boolean;
 }[] = [
-  { key: "sgp", label: "Scale AI SGP", primary: true },
-  { key: "openSource", label: "Open Source" },
-  { key: "inHouse", label: "In House Builds" },
-  { key: "modelBuilder", label: "Model Builder" },
+  { key: "kavya", label: "Kavya AI Solution", primary: true },
+  { key: "nocode", label: "No-Code Glue" },
+  { key: "scripts", label: "Ad-Hoc Scripts" },
+  { key: "wrappers", label: "Thin Prompt UI" },
 ];
 
 export const DIFFERENTIATOR_ROWS: DiffRow[] = [
   {
-    capability: "Long-running async agents",
+    capability: "Full-stack SaaS & AI architecture",
     cells: {
-      sgp: {
+      kavya: {
         supported: true,
-        note: "SGP’s Agentic Infrastructure layer (Agentex and AgentOps) natively enables long-running agents designed for complex tasks.",
+        note: "Custom Next.js / Python platforms with multi-tenant workspaces, Stripe billing, RBAC, and embedded AI workflows.",
       },
-      openSource: {
+      nocode: {
         supported: false,
-        note: "Open source frameworks lack the managed infrastructure and enterprise support needed for reliable, long-running async agents at production scale.",
+        note: "No-code workflow builders cannot power custom multi-tenant SaaS products, relational schemas, or rich streaming UIs.",
       },
-      inHouse: {
+      scripts: {
         supported: true,
-        note: "Success depends on your team’s internal bandwidth and expertise to build and maintain this infrastructure.",
+        note: "Possible internally, but connecting auth, billing, queues, and AI observability cleanly requires months of boilerplate.",
       },
-      modelBuilder: {
+      wrappers: {
         supported: false,
-        note: "Model providers expose stateless inference APIs and lightweight assistants rather than durable enterprise agent orchestration.",
+        note: "Thin chat widgets expose prompts without database schemas, team isolation, or transactional APIs.",
       },
     },
   },
   {
-    capability: "Continuous learning flywheel",
+    capability: "Long-running deterministic agents",
     cells: {
-      sgp: {
+      kavya: {
         supported: true,
-        note: "SGP automatically captures telemetry and expert feedback into structured training signals so every workflow compounds accuracy over time.",
+        note: "Typed JSON tool contracts, idempotent background queues, retry safety, and explicit escalation gates.",
       },
-      openSource: {
-        supported: true,
-        note: "Requires stitching together separate logging, annotation, and fine-tuning pipelines manually.",
+      nocode: {
+        supported: false,
+        note: "Brittle multi-step zaps fail silently on API timeouts or unexpected LLM text formatting.",
       },
-      inHouse: {
+      scripts: {
         supported: true,
-        note: "Possible internally, but demands dedicated ML ops teams and continuous labeling infrastructure.",
+        note: "Often lacks queue durability, dead-letter recovery, and operator visibility into partial runs.",
       },
-      modelBuilder: {
-        supported: true,
-        note: "Limited to provider-specific ecosystems with minimal visibility into domain-specific decision trees.",
+      wrappers: {
+        supported: false,
+        note: "Single-turn chat wrappers drop state on complex multi-step business workflows.",
       },
     },
   },
   {
-    capability: "Built-in evaluation & benchmarking",
+    capability: "Hybrid RAG with strict permissions",
     cells: {
-      sgp: {
+      kavya: {
         supported: true,
-        note: "Backed by Scale’s industry-leading evaluation suites, automated rubric scoring, and real-time regression tracking before deployment.",
+        note: "Combines pgvector semantic recall + BM25 lexical precision with user-scoped ACL filters and inline citations.",
       },
-      openSource: {
+      nocode: {
+        supported: false,
+        note: "Generic file uploads frequently ignore document-level team permissions and scramble tables.",
+      },
+      scripts: {
         supported: true,
-        note: "Basic community eval harnesses exist, but lack curated enterprise rubrics and expert human calibration.",
+        note: "Basic vector similarity misses exact SKUs, policy codes, and permission boundaries.",
       },
-      inHouse: {
+      wrappers: {
         supported: false,
-        note: "Teams often ship without standardized evaluation datasets, leading to silent quality regressions.",
-      },
-      modelBuilder: {
-        supported: false,
-        note: "Focuses on general-purpose model benchmarks rather than your enterprise workflows and acceptance criteria.",
+        note: "Black-box file assistants lack custom chunking pipelines or evaluation control.",
       },
     },
   },
   {
-    capability: "Enterprise compliance & governance",
+    capability: "100% repository & cloud ownership",
     cells: {
-      sgp: {
+      kavya: {
         supported: true,
-        note: "Built for DoD IL4, FedRAMP High, SOC 2 Type II, and ISO 27001 with full audit trails and VPC deployment.",
+        note: "Clean Git repositories deployed inside your cloud with full source IP ownership and zero SaaS per-task lock-in.",
       },
-      openSource: {
+      nocode: {
         supported: false,
-        note: "No native RBAC, compliance attestations, or source-cited enterprise audit trails out of the box.",
+        note: "Workflows remain locked inside proprietary vendor dashboards with rising per-execution fees.",
       },
-      inHouse: {
+      scripts: {
         supported: true,
-        note: "Can meet internal controls, though certifying custom AI orchestration layers takes significant security engineering.",
+        note: "Code is owned, though undocumented one-off scripts become hard for teams to maintain.",
       },
-      modelBuilder: {
+      wrappers: {
         supported: false,
-        note: "Data governance stops at the API boundary without unified multi-model policy enforcement.",
+        note: "Tied to external widget providers with minimal architectural flexibility.",
       },
     },
   },
   {
-    capability: "Human-in-the-loop oversight",
+    capability: "Human-in-the-loop approval & traces",
     cells: {
-      sgp: {
+      kavya: {
         supported: true,
-        note: "Native annotation queues, escalation guardrails, and expert review loops integrated directly into AgentOps.",
+        note: "Built-in confidence thresholds, operator review queues, and inspectable logs for every model decision.",
       },
-      openSource: {
+      nocode: {
         supported: false,
-        note: "Lacks integrated expert review UIs and structured adjudication workflows.",
+        note: "Minimal execution traceability when automated triggers misfire downstream.",
       },
-      inHouse: {
+      scripts: {
         supported: false,
-        note: "Requires building custom review dashboards, routing rules, and feedback storage from scratch.",
+        note: "Usually requires building custom review UIs and trace storage later under pressure.",
       },
-      modelBuilder: {
-        supported: true,
-        note: "Offers basic prompt feedback thumbs-up/down without structured enterprise rubric workflows.",
+      wrappers: {
+        supported: false,
+        note: "No structured approval workflow for sensitive CRM, ERP, or financial writes.",
       },
     },
   },
 ];
 
 export const SECURITY_BADGES = [
-  "DoD IL4 Provisional Authorization",
-  "SOC 2 Type II",
-  "ISO 27001",
-  "FedRAMP High Authorized",
+  "Private Cloud & VPC Deployment",
+  "Role-Based Access Control (RBAC)",
+  "Zero Training Data Retention",
+  "Full Audit & Execution Traces",
 ];
 
-export interface TestimonialItem {
+export interface CapabilityShowcaseItem {
   id: string;
-  company: string;
-  quote: string;
-  author: string;
-  roleBadge: string;
+  tag: string;
+  shortLabel: string;
+  title: string;
+  summary: string;
+  deliverables: string[];
+  image: string;
+  href: string;
+  ctaLabel: string;
 }
 
-export const TESTIMONIALS: TestimonialItem[] = [
+export const DELIVERY_SHOWCASE: CapabilityShowcaseItem[] = [
   {
-    id: "time",
-    company: "TIME",
-    quote:
-      "“We have a lot more to do. We have an exciting roadmap ahead that we will be announcing shortly, and we're going to continue to be partnering with Scale AI, and I'm really excited about that.”",
-    author: "Jessica Sibley",
-    roleBadge: "CEO, TIME",
+    id: "saas",
+    tag: "01 / SAAS PLATFORMS",
+    shortLabel: "SaaS Platforms",
+    title: "Multi-Tenant SaaS & Web Platforms",
+    summary:
+      "We architect complete B2B and B2C SaaS applications from schema design through production launch—combining workspace isolation, Stripe billing, role permissions, real-time analytics, and embedded AI copilots inside one maintainable Next.js & PostgreSQL codebase.",
+    deliverables: [
+      "Multi-tenant RBAC, SSO, and scoped API keys",
+      "Subscriptions, tiered plans, and metered AI billing",
+      "Admin panels, customer portals, and CI/CD pipelines",
+    ],
+    image: "/images/page-glass-studio.jpg",
+    href: "/services/saas-platform-development",
+    ctaLabel: "Explore SaaS Engineering",
   },
   {
-    id: "global-atlantic",
-    company: "Global Atlantic",
-    quote:
-      "“We wanted to not just stand up a demo or POC, but deploy production-ready use cases and infrastructure. With Scale GenAI Platform, we were able to quickly launch our first use case: a GenAI solution that makes it easy for users across Global Atlantic to get information out of our Enterprise Data Hub. This is enabling data-driven decision making and shortening the time to insights from days or...”",
-    author: "Padma Elmgart",
-    roleBadge: "CTO, GLOBAL ATLANTIC",
+    id: "agents",
+    tag: "02 / AI AGENTS & AUTOMATION",
+    shortLabel: "AI Agents & Ops",
+    title: "Autonomous Agents & Workflow Automation",
+    summary:
+      "From inbound lead qualification and support resolution to multi-agent ERP reconciliation, we engineer deterministic automation pipelines that validate every schema, retry cleanly, and hand off ambiguous edge cases to human reviewers.",
+    deliverables: [
+      "Tool-calling agents wired to CRMs, ERPs, and webhooks",
+      "Bounded multi-agent orchestration with durable queues",
+      "Human approval flows and structured exception logs",
+    ],
+    image: "/images/page-collab-1.jpg",
+    href: "/services/custom-ai-agents",
+    ctaLabel: "Explore AI Agents",
   },
   {
-    id: "howard-hughes",
-    company: "Howard Hughes",
-    quote:
-      "“Scale AI is really the backbone of our AI success. It's critical and I'm excited to keep building forward that relationship and delivering more for Howard Hughes.”",
-    author: "Carlos Olea",
-    roleBadge: "CFO, HOWARD HUGHES",
+    id: "rag",
+    tag: "03 / RAG & INTEGRATIONS",
+    shortLabel: "RAG & APIs",
+    title: "Enterprise Knowledge, RAG & API Integration",
+    summary:
+      "Turn internal manuals, invoices, technical specs, and SQL warehouses into instant, citation-grounded knowledge assistants and structured document pipelines—connected cleanly across commercial or open-weight foundation models.",
+    deliverables: [
+      "Hybrid pgvector + BM25 search with inline citations",
+      "Document extraction for PDFs, tables, and forms",
+      "Multi-LLM gateways and legacy REST/GraphQL bridges",
+    ],
+    image: "/images/page-servers.jpg",
+    href: "/services/retrieval-augmented-generation",
+    ctaLabel: "Explore RAG Systems",
   },
 ];
 

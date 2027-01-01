@@ -74,11 +74,11 @@ export default function DemoPage() {
           {/* Left Form Column */}
           <div className="lg:col-span-6 max-w-[580px]">
             <h1 className="text-[36px] sm:text-[42px] font-normal leading-[1.12] tracking-[-0.025em] text-[#111111]">
-              Let&apos;s Scale Together
+              Let&apos;s Build Together
             </h1>
             <p className="mt-3 text-[15px] text-neutral-600">
-              Join leading enterprises partnering with Scale. Book a 1:1 intro
-              call with us to get started.
+              Planning a custom SaaS platform, AI agent system, RAG assistant, or
+              workflow automation? Book an engineering scope session with Kavya AI Solution.
             </p>
 
             {submitted ? (
@@ -92,12 +92,12 @@ export default function DemoPage() {
                   <span>Request Received</span>
                 </div>
                 <p className="text-[14.5px] text-neutral-700 leading-relaxed">
-                  Thank you, {formData.firstName || "there"}. A Scale AI SGP
-                  solutions architect will reach out to{" "}
+                  Thank you, {formData.firstName || "there"}. A Kavya AI Solution
+                  architect will reach out to{" "}
                   <span className="font-medium">
                     {formData.workEmail || "your work email"}
                   </span>{" "}
-                  shortly to schedule your 1:1 walkthrough.
+                  shortly to schedule your technical discovery walkthrough.
                 </p>
                 <button
                   type="button"
@@ -218,7 +218,7 @@ export default function DemoPage() {
                     className={selectClass}
                   >
                     <option value="" disabled>
-                      How did you hear about Scale?*
+                      How did you hear about Kavya AI Solution?*
                     </option>
                     {REFERRAL_SOURCES.map((r) => (
                       <option key={r} value={r}>
@@ -251,7 +251,7 @@ export default function DemoPage() {
             )}
           </div>
 
-          {/* Right Slate-Blue Quote + Logos Card */}
+          {/* Right Slate-Blue Engineering Principle + Tech Stack Card */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -261,26 +261,25 @@ export default function DemoPage() {
             <div>
               <blockquote className="text-[22px] sm:text-[26px] font-normal leading-[1.35] tracking-[-0.015em] text-[#1B222A]">
                 <span className="text-[#55697E] mr-1">&ldquo;</span>
-                We&apos;re going to need a lot more investment in high-quality
-                evals and benchmarks to help us understand the actual
-                comparative utility of the various models. This new set of
-                private evals and leaderboards from Scale are great to see
+                Real AI systems belong inside durable software architecture:
+                multi-tenant databases, schema-checked APIs, grounded hybrid
+                retrieval, and clean repository ownership from day one.
                 <span className="text-[#55697E] ml-1">&rdquo;</span>
               </blockquote>
 
               <div className="mt-7">
                 <div className="text-[13.5px] font-medium text-[#1B222A]">
-                  Nat Friedman
+                  Kavya AI Solution
                 </div>
                 <div className="text-[13px] text-[#354454]">
-                  Entrepreneur and Investor
+                  Innovate • Automate • Grow
                 </div>
               </div>
             </div>
 
             <div className="mt-10 pt-8 border-t border-[#1B222A]/15">
               <div className="font-mono text-[11px] tracking-[0.08em] uppercase text-center text-[#1B222A]/80 mb-8">
-                TRUSTED BY THE WORLD&apos;S MOST AMBITIOUS AI TEAMS
+                CORE ENGINEERING STACK &amp; CAPABILITIES
               </div>
               <DemoTrustedLogosGrid />
             </div>

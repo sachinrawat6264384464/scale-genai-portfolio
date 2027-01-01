@@ -24,9 +24,9 @@ export function DifferentiatorsSection() {
         <div className="grid grid-cols-12 mb-14">
           <div className="col-span-12 lg:col-span-5 lg:col-start-8">
             <h2 className="text-[44px] sm:text-[52px] font-normal leading-[1.06] tracking-[-0.03em] text-[#111111]">
-              SGP
+              Why
               <br />
-              Differentiators
+              Kavya AI
             </h2>
           </div>
         </div>
@@ -129,7 +129,7 @@ export function DifferentiatorsSection() {
                                   className={`w-[22px] h-[22px] rounded-[4px] inline-flex items-center justify-center ${
                                     col.primary
                                       ? "bg-[#193823] text-white"
-                                      : col.key === "inHouse"
+                                      : col.key === "scripts"
                                       ? "bg-[#111111] text-white"
                                       : "bg-white text-neutral-500"
                                   }`}
